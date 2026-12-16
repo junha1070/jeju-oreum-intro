@@ -51,6 +51,14 @@
   .theme .mini{height:6px;background:#edf2f1;border-radius:4px;margin:8px 0}
   .theme .mini div{height:100%;background:var(--c2);border-radius:4px}
   .theme ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#4b5d5a}
+  .insights{border-top:4px solid var(--c2)}
+  .ins{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .ins:first-of-type{border-top:0}
+  .ins-no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c2);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .ins h3{margin:0 0 6px;font-size:15.5px}
+  .ins p{margin:4px 0;font-size:13.5px}
+  .ins .ev{color:#4b5d5a}
+  .ins .act{background:#eef6f5;border-left:4px solid var(--c1);border-radius:6px;padding:8px 12px}
   footer{text-align:center;color:var(--sub);font-size:12px;padding:26px 0 40px}
   @media(max-width:560px){.hbar{grid-template-columns:1fr 1fr 60px}.hbar .lab{text-align:left;grid-column:1/-1}}
 </style>
@@ -66,6 +74,56 @@
 <div class="wrap">
   <div class="kpis" id="kpis"></div>
   <div class="note">※ 이 리포트는 자동 입력으로 만든 가상 응답을 포함한 예시 데이터를 기준으로 합니다. 실제 조사 결과로 인용하지 마세요.</div>
+  <section class="q insights">
+    <h2>핵심 인사이트 5가지</h2>
+    <div class="meta">아래 문항별 결과를 종합해 도출했습니다. 괄호 안은 응답자 50명 기준입니다.</div>
+
+    <div class="ins">
+      <div class="ins-no">1</div>
+      <div class="ins-body">
+        <h3>이야기·해설은 "있으면 좋은 것"이 아니라 채워지지 않은 수요다</h3>
+        <p class="ev"><b>근거</b> 이야기를 알고 싶다 74%(Q7) · 몰라서 사진만 찍고 지나친 경험 74%(Q6) · 이야기·신화 해설 원함 36%로 기능 2위(Q9) · 해설을 고른 18명 전원이 Q7에서 "알고 싶다" 이상</p>
+        <p class="act"><b>앱 반영</b> 장소 근처에 가면 1~2분 분량의 이야기 카드·오디오 해설을 자동으로 띄워 앱의 핵심 차별 기능으로 삼는다.</p>
+      </div>
+    </div>
+
+    <div class="ins">
+      <div class="ins-no">2</div>
+      <div class="ins-body">
+        <h3>"지금 이 순간"에 맞춘 추천이 기존 앱의 빈자리다</h3>
+        <p class="ev"><b>근거</b> 위치·날씨·시간 맞춤 추천 없음 50%, 제주 정보 부족·오래됨 48%(Q8) · 주변 볼거리 추천 42%로 기능 1위(Q9) · 날씨에 맞춘 일정 변경 불편 16%(Q5)</p>
+        <p class="act"><b>앱 반영</b> 홈 화면을 현재 위치·날씨·시각 기준 "지금 갈 만한 곳"으로 구성하고, 비가 오면 실내 코스로 자동 전환한다.</p>
+      </div>
+    </div>
+
+    <div class="ins">
+      <div class="ins-no">3</div>
+      <div class="ins-body">
+        <h3>가장 큰 불편은 이동과 붐빔이며, 렌터카가 없는 사람이 더 어렵다</h3>
+        <p class="ev"><b>근거</b> 이동·교통 36% · 예약·대기 32% · 관광지 혼잡 30%(Q5) · 교통 불편을 꼽은 18명 중 11명(61%)이 렌터카 비이용자 · 실시간 교통·혼잡도 안내 원함 32%(Q9)</p>
+        <p class="act"><b>앱 반영</b> 장소마다 실시간 혼잡·대기 현황을 보여 주고, 렌터카 없는 여행자를 위해 버스·택시를 이은 이동 동선을 함께 제안한다.</p>
+      </div>
+    </div>
+
+    <div class="ins">
+      <div class="ins-no">4</div>
+      <div class="ins-body">
+        <h3>정보는 온라인 후기에 몰려 있지만 믿지 못하고, 앱도 흩어져 있다</h3>
+        <p class="ev"><b>근거</b> SNS·블로그 후기로 정보 획득 각 54%, 관광안내소 14%(Q3) · 맛집·카페 정보를 믿기 어려움 20%(Q5) · 광고성 후기 20%, 앱이 너무 많아 번거로움 42%(Q8) · 믿을 수 있는 후기 원함 26%(Q9)</p>
+        <p class="act"><b>앱 반영</b> 광고성 글을 표시로 구분하고 방문 인증 후기만 우선 노출하며, 지도·예약·후기를 한 앱에서 이어서 쓰게 한다.</p>
+      </div>
+    </div>
+
+    <div class="ins">
+      <div class="ins-no">5</div>
+      <div class="ins-body">
+        <h3>외국어 지원은 번역 기능이 아니라 이야기 콘텐츠까지 포함해야 한다</h3>
+        <p class="ev"><b>근거</b> 언어·소통 불편 18%(Q5) · 다국어 안내 원함 20%, 이 10명 중 9명이 언어 불편 경험(Q9) · 자유 의견에서 외국어 안내가 6명으로 공동 3위(Q10), 영어·일본어·중국어 응답자는 설명 부족과 교통 앱 언어 문제를 함께 언급</p>
+        <p class="act"><b>앱 반영</b> 영어·일본어·중국어로 해설과 교통 안내를 함께 제공하고, 제주어 표현은 짧은 풀이를 붙여 준다.</p>
+      </div>
+    </div>
+  </section>
+
   <div id="charts"></div>
 </div>
 <footer>데이터 출처: docs/제주불편설문결과.xlsx · 복수 선택 문항의 비율은 응답자 수(50명) 기준이라 합이 100%를 넘을 수 있습니다.</footer>
