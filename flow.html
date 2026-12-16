@@ -78,6 +78,23 @@
   .issue h3 span { display:inline-block; background:#d33; color:#fff; border-radius:50%; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px; margin-right:6px; }
   .issue p { margin:0 0 3px; }
   .issue b { color:var(--ink); }
+  /* ---------- 제주 배경 ---------- */
+  .bg { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .bg svg { width:100%; height:100%; display:block; }
+  main { position:relative; z-index:1; padding-bottom:300px; }
+  .card, .why, .cmp, .issue { background-color:rgba(255,255,255,.94); }
+  .bg .cloud { animation:drift 26s ease-in-out infinite alternate; }
+  .bg .cloud.c2 { animation-duration:34s; animation-delay:-8s; }
+  .bg .cloud.c3 { animation-duration:30s; animation-delay:-15s; }
+  @keyframes drift { from { transform:translateX(-40px); } to { transform:translateX(70px); } }
+  .bg .wave { animation:sway 5s linear infinite; }
+  .bg .wave.w2 { animation-duration:7s; animation-direction:reverse; }
+  @keyframes sway { from { transform:translateX(0); } to { transform:translateX(-100px); } }
+  .bg .gyul { animation:hop 3.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center bottom; }
+  .bg .gyul.g2 { animation-delay:-1.2s; } .bg .gyul.g3 { animation-delay:-2.4s; }
+  @keyframes hop { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+  body.still .bg .cloud, body.still .bg .wave, body.still .bg .gyul { animation:none; }
+  @media (prefers-reduced-motion: reduce) { .bg .cloud, .bg .wave, .bg .gyul { animation:none; } }
   .solotbl th { width:auto; background:#efe9fb; color:#4b2c93; }
   .solotbl td:first-child { white-space:nowrap; font-weight:700; color:#6a3fc4; }
   .solotbl .addm { background:#f6f1ff; }
@@ -87,6 +104,54 @@
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" id="bgsvg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#cdeef1"/><stop offset=".65" stop-color="#fdf3dc"/><stop offset="1" stop-color="#fbf5e6"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <!-- 해 -->
+    <circle cx="1260" cy="120" r="74" fill="#ffe7a8" opacity=".55"/>
+    <circle cx="1260" cy="120" r="46" fill="#ffd166"/>
+    <!-- 구름 -->
+    <g class="cloud c1" fill="#fff" opacity=".9"><ellipse cx="240" cy="130" rx="72" ry="24"/><ellipse cx="200" cy="116" rx="36" ry="22"/><ellipse cx="282" cy="112" rx="42" ry="27"/></g>
+    <g class="cloud c2" fill="#fff" opacity=".85"><ellipse cx="760" cy="80" rx="60" ry="20"/><ellipse cx="730" cy="68" rx="30" ry="18"/><ellipse cx="788" cy="66" rx="34" ry="22"/></g>
+    <g class="cloud c3" fill="#fff" opacity=".8"><ellipse cx="1030" cy="230" rx="56" ry="18"/><ellipse cx="1004" cy="220" rx="26" ry="16"/><ellipse cx="1060" cy="216" rx="30" ry="20"/></g>
+    <!-- 한라산 (웃는 얼굴) -->
+    <path d="M-80,900 C100,770 230,650 330,610 Q420,580 510,610 C640,660 770,790 920,900 Z" fill="#b6dcc8"/>
+    <ellipse cx="420" cy="598" rx="50" ry="11" fill="#e3f4fa"/>
+    <g fill="#4b6b5b"><circle cx="385" cy="712" r="6"/><circle cx="455" cy="712" r="6"/></g>
+    <g fill="#ffb3b3" opacity=".7"><ellipse cx="360" cy="732" rx="14" ry="8"/><ellipse cx="480" cy="732" rx="14" ry="8"/></g>
+    <path d="M404,726 q16,16 32,0" fill="none" stroke="#4b6b5b" stroke-width="4" stroke-linecap="round"/>
+    <!-- 오름과 들판 -->
+    <ellipse cx="930" cy="905" rx="270" ry="112" fill="#a6d8b2"/>
+    <ellipse cx="1180" cy="915" rx="320" ry="92" fill="#94cca4"/>
+    <ellipse cx="110" cy="925" rx="250" ry="92" fill="#9fd4ae"/>
+    <!-- 유채꽃 -->
+    <g id="yuchae"></g>
+    <!-- 돌하르방 -->
+    <g transform="translate(1235,770) scale(1.25)">
+      <ellipse cx="0" cy="70" rx="44" ry="8" fill="#000" opacity=".08"/>
+      <rect x="-30" y="-4" width="60" height="72" rx="24" fill="#a7aeb5"/>
+      <ellipse cx="-8" cy="30" rx="9" ry="6" fill="#8c949b"/><ellipse cx="9" cy="24" rx="9" ry="6" fill="#8c949b"/>
+      <ellipse cx="0" cy="-30" rx="27" ry="29" fill="#a7aeb5"/>
+      <ellipse cx="0" cy="-54" rx="36" ry="9" fill="#8c949b"/>
+      <path d="M-25,-54 Q-25,-88 0,-88 Q25,-88 25,-54 Z" fill="#949ba2"/>
+      <ellipse cx="-10" cy="-34" rx="5" ry="3.3" fill="#4a4f55"/><ellipse cx="10" cy="-34" rx="5" ry="3.3" fill="#4a4f55"/>
+      <ellipse cx="0" cy="-24" rx="7" ry="9" fill="#8c949b"/>
+      <path d="M-8,-10 q8,7 16,0" fill="none" stroke="#4a4f55" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#ffb3b3" opacity=".6"><ellipse cx="-19" cy="-22" rx="5" ry="3"/><ellipse cx="19" cy="-22" rx="5" ry="3"/></g>
+      <g fill="#7f868d" opacity=".55"><circle cx="-14" cy="48" r="1.6"/><circle cx="12" cy="44" r="1.6"/><circle cx="-4" cy="56" r="1.6"/><circle cx="16" cy="58" r="1.6"/></g>
+    </g>
+    <!-- 귤 -->
+    <g id="gyuls"></g>
+    <!-- 바다 -->
+    <g class="wave w2" opacity=".75"><path id="wv2" fill="#a9dce3"/></g>
+    <g class="wave"><path id="wv1" fill="#80cbd6"/></g>
+  </svg>
+</div>
 <main>
   <h1>탐라길 메뉴 구조도 — 두 가지 안</h1>
   <p class="sub">「꼭 필요」 기능 4개로 만든 1단계 앱의 메뉴 · 핵심 페르소나: 오지훈·정다은(커플형) · 같은 기능, 다른 메뉴 구성</p>
@@ -497,6 +562,36 @@
     ];
     document.getElementById('issues').innerHTML = ISS.map(i => `<div class="issue"><h3><span>${i.n}</span>${i.at} — ${i.p}</h3>
       <p><b>왜 헤매나:</b> ${i.why}</p><p><b>고친다면:</b> ${i.fix}</p></div>`).join('');
+  })();
+
+  /* ================= 제주 배경: 파도·귤·유채꽃 ================= */
+  (() => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const wave = (id, y) => document.getElementById(id).setAttribute('d', `M-100,${y} q25,-14 50,0 ${'t50,0 '.repeat(32)} L1600,900 L-100,900 Z`);
+    wave('wv1', 862); wave('wv2', 846);
+    // 귤 (웃는 얼굴)
+    const gy = document.getElementById('gyuls');
+    [[120, 800, 1.25, ''], [1345, 790, 1, 'g2'], [585, 832, .8, 'g3'], [1005, 826, .72, '']].forEach(([x, y, s, c]) => {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('transform', `translate(${x},${y}) scale(${s})`);
+      g.innerHTML = `<g class="gyul ${c}">
+        <ellipse cx="0" cy="30" rx="26" ry="5" fill="#000" opacity=".08"/>
+        <circle cx="0" cy="0" r="27" fill="#ff9f1c"/><ellipse cx="-10" cy="-10" rx="8" ry="5" fill="#ffd08a" opacity=".7" transform="rotate(-30 -10 -10)"/>
+        <path d="M0,-27 q-2,-9 4,-13" fill="none" stroke="#6b8e23" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="12" cy="-34" rx="13" ry="6" fill="#5fb760" transform="rotate(-25 12 -34)"/>
+        <circle cx="-9" cy="2" r="3" fill="#5a3a1a"/><circle cx="9" cy="2" r="3" fill="#5a3a1a"/>
+        <ellipse cx="-16" cy="10" rx="5" ry="3" fill="#ff6b6b" opacity=".5"/><ellipse cx="16" cy="10" rx="5" ry="3" fill="#ff6b6b" opacity=".5"/>
+        <path d="M-6,10 q6,6 12,0" fill="none" stroke="#5a3a1a" stroke-width="2.4" stroke-linecap="round"/></g>`;
+      gy.appendChild(g);
+    });
+    // 유채꽃 (작은 노란 꽃)
+    const yc = document.getElementById('yuchae');
+    [[880, 838], [915, 852], [960, 840], [1010, 860], [1075, 842], [1120, 858], [1170, 846], [1300, 850], [40, 850], [95, 868], [170, 846], [235, 862], [690, 850], [740, 866]].forEach(([x, y]) => {
+      const f = document.createElementNS(NS, 'g');
+      f.setAttribute('transform', `translate(${x},${y})`);
+      f.innerHTML = '<g fill="#ffd23f"><circle cx="0" cy="-4" r="3.6"/><circle cx="0" cy="4" r="3.6"/><circle cx="-4" cy="0" r="3.6"/><circle cx="4" cy="0" r="3.6"/></g><circle r="2.2" fill="#f28c28"/>';
+      yc.appendChild(f);
+    });
   })();
 
   /* 움직임 끄기 */
