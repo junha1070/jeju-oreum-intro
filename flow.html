@@ -58,6 +58,27 @@
   td li { margin:0 0 4px; }
   .rec { margin-top:14px; background:#fff4cc; border-radius:10px; padding:12px 16px; font-size:14.5px; line-height:1.7; color:#4d3d00; }
   .note { margin-top:10px; font-size:12.5px; color:var(--muted); }
+  .chosen { display:inline-block; background:var(--teal); color:#fff; font-size:12px; border-radius:999px; padding:2px 10px; margin-left:8px; vertical-align:2px; }
+
+  /* ---------- 이용 흐름도 ---------- */
+  .flowsec { margin-top:22px; }
+  .flowsec h2 { font-size:20px; margin:0 0 2px; }
+  .scene { background:#eaf4f7; border-radius:12px; padding:10px 14px; font-size:14px; line-height:1.65; margin:8px 0 10px; }
+  .flowlegend { display:flex; flex-wrap:wrap; gap:6px 20px; font-size:13px; margin:0 0 8px; align-items:center; }
+  .flowlegend svg { width:26px; height:16px; display:inline-block; vertical-align:-3px; margin-right:6px; }
+  #flow .redpulse { transform-box:fill-box; transform-origin:center; animation:rp 1.8s ease-out infinite; }
+  @keyframes rp { 0% { transform:scale(.9); opacity:.7; } 100% { transform:scale(1.9); opacity:0; } }
+  #flow .go { stroke-dasharray:6 8; animation:flow 1.4s linear infinite; }
+  body.still #flow .redpulse, body.still #flow .go { animation:none; }
+  @media (prefers-reduced-motion: reduce) { #flow .redpulse, #flow .go { animation:none; } }
+  .issues { display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; }
+  @media (min-width: 900px) { .issues { grid-template-columns:1fr 1fr; } }
+  .issue { background:#fff; border-left:5px solid #d33; border-radius:10px; padding:10px 14px; box-shadow:0 1px 6px rgba(0,0,0,.08); font-size:14px; line-height:1.6; }
+  .issue h3 { font-size:14.5px; margin:0 0 4px; color:#b02222; }
+  .issue h3 span { display:inline-block; background:#d33; color:#fff; border-radius:50%; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px; margin-right:6px; }
+  .issue p { margin:0 0 3px; }
+  .issue b { color:var(--ink); }
+  .biggest { margin-top:12px; background:#fdeaea; border-radius:10px; padding:12px 16px; font-size:14.5px; line-height:1.7; color:#6e1414; }
 </style>
 </head>
 <body>
@@ -88,7 +109,7 @@
 
     <!-- B안 -->
     <section class="col">
-      <h2>B안 · 탭 없이 "지금 여기" 한 화면 + 겹쳐 올라오는 기능</h2>
+      <h2>B안 · 탭 없이 "지금 여기" 한 화면 + 겹쳐 올라오는 기능<span class="chosen">채택</span></h2>
       <p class="tag">모양: 지금 여기를 중심으로 퍼지는 방사형 (점을 누르거나 올려 보세요)</p>
       <div class="card"><svg id="mapB" viewBox="0 0 760 520" role="group" aria-label="B안 메뉴 구조도"></svg></div>
       <div class="detail" id="detail" aria-live="polite">점을 누르거나 올려 보면 그 기능과 이어진 줄기만 밝게 보입니다. 알갱이가 흘러가는 방향은 "화면 → 기능"입니다.</div>
@@ -99,6 +120,23 @@
       </div>
     </section>
   </div>
+
+  <section class="flowsec">
+    <div class="card" style="padding:16px 18px">
+      <h2>B안 이용 흐름 — 둘째 날 아침, 비 오는 날 오늘 일정을 정하기까지</h2>
+      <div class="scene"><b>상황:</b> 오지훈·정다은 부부가 제주 둘째 날 아침, 숙소에서 창밖의 비를 보고 있습니다. 어제 계획했던 야외 일정이 애매해져 오늘 어디를 갈지 새로 정해야 합니다. 두 사람은 앱을 열어 이야기가 있는 곳 중에서 고르려 합니다.<br><b>읽는 법:</b> 화살표를 따라가면 되고, 주황 마름모는 선택 지점, 빨간 번호는 헤맬 만한 지점입니다.</div>
+      <div class="flowlegend">
+        <span><svg viewBox="0 0 26 16"><rect x="1" y="1" width="24" height="14" rx="4" fill="#fff" stroke="#1f8a8a" stroke-width="2"/></svg>화면</span>
+        <span><svg viewBox="0 0 26 16"><path d="M13 1 L25 8 L13 15 L1 8Z" fill="#fff4cc" stroke="#f28c28" stroke-width="2"/></svg>선택 지점</span>
+        <span><svg viewBox="0 0 26 16"><rect x="1" y="1" width="24" height="14" rx="4" fill="#fff" stroke="#d33" stroke-width="3"/></svg><span style="color:#b02222">헤맬 만한 지점 (빨간 번호)</span></span>
+        <span><svg viewBox="0 0 26 16"><rect x="1" y="1" width="24" height="14" rx="4" fill="#fff" stroke="#f28c28" stroke-width="2" stroke-dasharray="4 3"/></svg>있으면 좋음 기능</span>
+      </div>
+      <svg id="flow" viewBox="0 0 1100 800" role="img" aria-label="비 오는 둘째 날 아침 이용 흐름도"></svg>
+      <div class="issues" id="issues"></div>
+      <div class="biggest"><b>가장 큰 구멍:</b> 4번입니다. 꼭 필요 기능 4개(이야기 카드, 선택지, 날씨·시간대 장면, 저전력)에는 "오늘 갈 곳을 정해 저장하는" 기능이 없어서, 이 흐름은 끝까지 가도 일정이 앱 안에 남지 않습니다. 「꼭 필요」에 새로 넣을지, 아니면 「오늘의 길」 지도·카드를 그 역할로 키울지 정해야 합니다.</div>
+      <p class="note">빨간 지점은 설계를 따라가며 제가 추정한 것입니다. 설문에는 비 오는 날이나 일정 짜기를 묻는 문항이 없고, 실제 사용 테스트도 하지 않았습니다. 5개 모두 사용자 테스트로 확인이 필요합니다.</p>
+    </div>
+  </section>
 
   <section class="cmp">
     <h2>두 구성 비교</h2>
@@ -300,6 +338,104 @@
     });
 
     txt(el, svg, 380, 498, '하단 탭 없음 — 기능은 지금 보고 있는 화면 위로 겹쳐 올라옵니다', 13, '#6b7177', 400, 'middle');
+  })();
+
+  /* ================= 이용 흐름도 (B안, 비 오는 둘째 날 아침) ================= */
+  (() => {
+    const svg = document.getElementById('flow'), el = mk(svg);
+    const defs = el('defs');
+    [['ar', '#7c868c'], ['arr', '#d33']].forEach(([id, c]) => {
+      const m = el('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse' }, defs);
+      el('path', { d: 'M0,0 L10,5 L0,10 z', fill: c }, m);
+    });
+    const RED = '#d33';
+    // 노드: kind = start | screen | decide | end | action | ghost(없는 기능) | nice
+    const N = {
+      A: { k: 'pill', x: 120, y: 70, w: 190, h: 60, l: ['둘째 날 아침', '비 오는 숙소'] },
+      B: { k: 'screen', x: 400, y: 70, w: 240, h: 86, l: ['「지금 여기」 열림', '비 오는 배경 · 내 위치 · 근처 카드'], chip: '④ 날씨·시간대 장면', red: 1 },
+      C: { k: 'decide', x: 680, y: 70, w: 230, h: 112, l: ['어떤 곳이 좋을까?', '카드 넘겨 보기'], sel: true },
+      D: { k: 'screen', x: 960, y: 70, w: 240, h: 86, l: ['이야기 카드 열림', '30초 해설 · 장소 소개'], chip: '① 이야기 카드+음성', red: 2 },
+      E: { k: 'decide', x: 960, y: 235, w: 230, h: 112, l: ['여기로 갈까?', '둘이 같이 판단'], sel: true },
+      F: { k: 'action', x: 680, y: 235, w: 210, h: 60, l: ['다른 카드 보기', '카드를 닫고 돌아감'] },
+      H: { k: 'decide', x: 960, y: 400, w: 230, h: 112, l: ['비 오는데', '걸어도 될까?'], sel: true, red: 3 },
+      L: { k: 'decide', x: 960, y: 565, w: 230, h: 112, l: ['둘 다 같은 곳?', '두 사람 의견'], sel: true },
+      M: { k: 'nice', x: 680, y: 565, w: 230, h: 76, l: ['커플 선택 비교', '서로 고른 곳 나란히 보기'], chip: '⑤ 있으면 좋음 · 지금은 없음' },
+      G: { k: 'ghost', x: 960, y: 730, w: 240, h: 86, l: ['오늘 갈 곳으로 정하기', '저장·일정 화면이 필요한 자리'], chip: '기능목록에 없음', red: 4 },
+      I: { k: 'screen', x: 680, y: 730, w: 240, h: 86, l: ['저전력·오프라인 켜기', '배터리·통신이 걱정될 때'], chip: '③ 저전력·오프라인', red: 5 },
+      K: { k: 'end', x: 400, y: 730, w: 230, h: 64, l: ['오늘 일정 정함', '길 안내 시작'] }
+    };
+    const t = (p, x, y, s, size, fill, w = 400, a = 'middle') => txt(el, p, x, y, s, size, fill, w, a);
+    const isRed = {};
+
+    // 연결선
+    const halo = { 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4, 'stroke-linejoin': 'round' };
+    const edge = (d, opt = {}) => {
+      el('path', { d, fill: 'none', stroke: opt.red ? RED : '#7c868c', 'stroke-width': opt.red ? 2.8 : 2.4, 'stroke-linecap': 'round',
+        'marker-end': `url(#${opt.red ? 'arr' : 'ar'})`, ...(opt.dash ? { 'stroke-dasharray': '6 5' } : {}), ...(opt.go ? { class: 'go' } : {}),
+        ...(opt.both ? { 'marker-start': 'url(#ar)' } : {}) });
+      if (opt.label) { const l = t(svg, opt.lx, opt.ly, opt.label, 12, opt.red ? RED : '#4d565c', 700); Object.entries(halo).forEach(([k, v]) => l.setAttribute(k, v)); }
+    };
+    edge('M215,70 L282,70', { go: 1 });
+    edge('M520,70 L565,70', { go: 1 });
+    edge('M795,70 L840,70', { go: 1, label: '카드 탭', lx: 818, ly: 58 });
+    edge('M960,113 L960,177', { go: 1 });
+    edge('M845,235 L785,235', { label: '아니요', lx: 815, ly: 224 });
+    edge('M680,205 L680,126');
+    edge('M960,291 L960,344', { go: 1, label: '예', lx: 976, ly: 322 });
+    edge('M845,400 L680,400 L680,266', { red: 1, label: '걱정돼요', lx: 762, ly: 389 });
+    edge('M960,456 L960,509', { go: 1, label: '괜찮아요', lx: 1010, ly: 488 });
+    edge('M845,565 L797,565', { dash: 1, both: 1 });
+    edge('M960,621 L960,686', { go: 1, label: '정했어요', lx: 1008, ly: 658 });
+    edge('M840,730 L802,730', { label: '출발 전', lx: 821, ly: 718 });
+    edge('M560,730 L517,730');
+    // 둘이 의견이 다를 때 (비교)
+    t(svg, 821, 553, '달라요', 12, '#4d565c', 700);
+
+    // 노드 그리기
+    Object.entries(N).forEach(([id, n]) => {
+      const g = el('g', { 'data-node': id });
+      const x0 = n.x - n.w / 2, y0 = n.y - n.h / 2;
+      const red = !!n.red;
+      if (n.k === 'decide') {
+        el('path', { d: `M${n.x},${y0} L${n.x + n.w / 2},${n.y} L${n.x},${y0 + n.h} L${x0},${n.y} Z`, fill: '#fff4cc', stroke: red ? RED : '#f28c28', 'stroke-width': red ? 3.5 : 2.5 }, g);
+        t(g, n.x, n.y - 3, n.l[0], 14, '#2b2f33', 700);
+        t(g, n.x, n.y + 16, n.l[1], 11.5, '#6b7177');
+      } else if (n.k === 'pill' || n.k === 'end') {
+        el('rect', { x: x0, y: y0, width: n.w, height: n.h, rx: n.h / 2, fill: n.k === 'pill' ? '#2b2f33' : '#f28c28' }, g);
+        t(g, n.x, n.y - 3, n.l[0], 15, '#fff', 700);
+        t(g, n.x, n.y + 16, n.l[1], 12, '#f1f1f1');
+      } else if (n.k === 'action') {
+        el('rect', { x: x0, y: y0, width: n.w, height: n.h, rx: 12, fill: '#e9eef0', stroke: '#c4ced3', 'stroke-width': 1.5 }, g);
+        t(g, n.x, n.y - 3, n.l[0], 14, '#2b2f33', 700);
+        t(g, n.x, n.y + 16, n.l[1], 11.5, '#6b7177');
+      } else {
+        const nice = n.k === 'nice', ghost = n.k === 'ghost';
+        el('rect', { x: x0, y: y0, width: n.w, height: n.h, rx: 12, fill: ghost ? '#fff5f5' : '#fff',
+          stroke: red ? RED : nice ? '#f28c28' : '#1f8a8a', 'stroke-width': red ? 3.5 : 2.5,
+          ...((nice || ghost) ? { 'stroke-dasharray': '7 5' } : {}) }, g);
+        t(g, n.x, y0 + 27, n.l[0], 14.5, '#2b2f33', 700);
+        t(g, n.x, y0 + 46, n.l[1], 11.5, '#6b7177');
+        if (n.chip) t(g, n.x, y0 + 68, n.chip, 11.5, ghost ? RED : nice ? '#c46d0e' : '#1f8a8a', 700);
+      }
+      if (red) {
+        // 번호 배지 (노드 오른쪽 위 모서리)
+        const bx = n.k === 'decide' ? n.x + n.w / 4 + 6 : x0 + n.w - 4, by = n.k === 'decide' ? y0 + n.h / 4 - 8 : y0 + 2;
+        el('circle', { cx: bx, cy: by, r: 13, fill: RED, class: 'redpulse', opacity: .5 }, g);
+        el('circle', { cx: bx, cy: by, r: 13, fill: RED }, g);
+        t(g, bx, by + 5, String(n.red), 14, '#fff', 700);
+      }
+    });
+
+    // 헤맬 만한 지점 목록
+    const ISS = [
+      { n: 1, at: '「지금 여기」 열림', p: '비 오는 날 갈 만한 곳이 한눈에 안 보인다.', why: '근처 카드가 거리순으로만 나오면 야외 오름이 먼저 나오고, 실내·짧게 걷는 곳을 찾으려고 카드를 계속 넘기게 된다.', fix: '카드에 "비 와도 괜찮음·걷는 시간"을 표시하고, 비 오는 날에는 그런 곳을 앞에 세운다.' },
+      { n: 2, at: '이야기 카드 열림', p: '숙소에서 카드를 미리 열어 볼 수 있는지 모른다.', why: '기능 정의가 "장소에 가까워지면 카드가 올라온다"여서, 도착 전에는 안 열린다면 일정을 정하는 데 쓸 수 없다.', fix: '지도에서 카드를 탭하면 도착 전에도 미리듣기를 열 수 있게 한다.' },
+      { n: 3, at: '비 오는데 걸어도 될까?', p: '비 때문에 걸어도 될지 알려 주는 곳이 없다.', why: '날씨·시간대 장면은 이야기 배경을 바꿀 뿐이라, 우산·젖은 길·이동 시간 같은 판단 정보가 없다. 그러면 사용자가 앱 밖(날씨 앱, 지도)으로 나가 비교하고 다시 돌아온다.', fix: '카드에 실내 여부·도보 분을 넣거나, "비 오는 날 코스" 묶음 카드를 만든다.' },
+      { n: 4, at: '오늘 갈 곳으로 정하기', p: '정한 일정을 저장하는 화면이 없다.', why: '꼭 필요 기능 4개에 일정·코스 저장이 없어서, 둘이 합의해도 앱에 남는 게 없다. 캡처나 메모로 우회하게 된다.', fix: '"오늘 담기" 하나만 있는 가벼운 일정 목록을 꼭 필요 후보로 올린다.' },
+      { n: 5, at: '저전력·오프라인 켜기', p: '상단 스위치를 못 찾는다.', why: '비 오는 날은 휴대폰을 오래 쓰고 통신도 약한데, 스위치가 화면 위쪽에 작게 있으면 필요한 순간에 눈에 안 띈다.', fix: '배터리가 낮아지거나 비 오는 날 첫 진입 때 안내 문구로 먼저 권한다.' }
+    ];
+    document.getElementById('issues').innerHTML = ISS.map(i => `<div class="issue"><h3><span>${i.n}</span>${i.at} — ${i.p}</h3>
+      <p><b>왜 헤매나:</b> ${i.why}</p><p><b>고친다면:</b> ${i.fix}</p></div>`).join('');
   })();
 
   /* 움직임 끄기 */
