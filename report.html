@@ -59,6 +59,21 @@
   .ins p{margin:4px 0;font-size:13.5px}
   .ins .ev{color:#4b5d5a}
   .ins .act{background:#eef6f5;border-left:4px solid var(--c1);border-radius:6px;padding:8px 12px}
+  .segs{border-top:4px solid var(--c3)}
+  .sharebar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:6px 0 8px;font-size:12.5px;color:#fff;font-weight:700}
+  .sharebar div{display:flex;align-items:center;justify-content:center}
+  .sharelegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--sub);margin-bottom:14px}
+  .sharelegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+  .seggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+  .seg{border:1px solid var(--line);border-top:5px solid var(--sc);border-radius:12px;padding:14px 16px}
+  .seghead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .seghead h3{margin:0;font-size:15.5px}
+  .segpct{flex:none;background:var(--sc);color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+  .seg dl{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;margin:12px 0 8px;font-size:13.5px}
+  .seg dt{color:var(--sub)}
+  .seg dd{margin:0}
+  .segnote{margin:6px 0 0;padding:8px 10px;background:#f4f7f6;border-radius:6px;font-size:12.8px;color:#4b5d5a}
+  @media(max-width:460px){.seggrid{grid-template-columns:1fr}}
   footer{text-align:center;color:var(--sub);font-size:12px;padding:26px 0 40px}
   @media(max-width:560px){.hbar{grid-template-columns:1fr 1fr 60px}.hbar .lab{text-align:left;grid-column:1/-1}}
 </style>
@@ -122,6 +137,71 @@
         <p class="act"><b>앱 반영</b> 영어·일본어·중국어로 해설과 교통 안내를 함께 제공하고, 제주어 표현은 짧은 풀이를 붙여 준다.</p>
       </div>
     </div>
+  </section>
+
+  <section class="q segs">
+    <h2>응답자 대표 그룹 4가지</h2>
+    <div class="meta">비슷한 특징끼리 묶은 4개 그룹입니다. 아래 순서로 나눴습니다: ① 자유 의견을 외국어로 쓴 응답자 → ② 가족 여행 → ③ 20~30대 → ④ 나머지(40대 이상). 그룹 안 비율은 해당 그룹 인원 기준입니다.</div>
+
+    <div class="sharebar" aria-label="그룹별 비율">
+      <div style="width:36%;background:var(--c1)">36%</div>
+      <div style="width:30%;background:var(--c3)">30%</div>
+      <div style="width:22%;background:var(--c2)">22%</div>
+      <div style="width:12%;background:var(--c4)">12%</div>
+    </div>
+    <div class="sharelegend"><span><i style="background:var(--c1)"></i>① 젊은 자유여행자</span><span><i style="background:var(--c3)"></i>② 중장년·단체</span><span><i style="background:var(--c2)"></i>③ 렌터카 가족</span><span><i style="background:var(--c4)"></i>④ 외국인</span></div>
+
+    <div class="seggrid">
+      <div class="seg" style="--sc:var(--c1)">
+        <div class="seghead"><h3>① SNS 보고 찾아가는 젊은 자유여행자</h3><span class="segpct">36% · 18명</span></div>
+        <dl>
+          <dt>동행</dt><dd>연인·부부 8명, 친구 6명, 혼자 4명</dd>
+          <dt>연령</dt><dd>20대 10명, 30대 8명</dd>
+          <dt>이동 수단</dt><dd>렌터카 61%(11명), 대중교통 4명</dd>
+          <dt>가장 큰 불편</dt><dd><b>이동·교통 44%</b>(8명), 예약·대기 33%</dd>
+          <dt>가장 원하는 기능</dt><dd><b>주변 볼거리 추천 44%</b>(8명), 날씨 맞춤 일정 39%</dd>
+        </dl>
+        <p class="segnote">정보는 SNS에서 얻고(89%), 앱에 위치·날씨 맞춤 추천이 없다고 느낀 비율이 72%로 가장 높습니다. 94%가 "몰라서 지나친" 경험이 있습니다.</p>
+      </div>
+
+      <div class="seg" style="--sc:var(--c3)">
+        <div class="seghead"><h3>② 지인 추천에 기대는 중장년·단체 여행자</h3><span class="segpct">30% · 15명</span></div>
+        <dl>
+          <dt>동행</dt><dd>직장 동료·단체 5명, 친구 4명, 연인·부부 3명, 혼자 3명</dd>
+          <dt>연령</dt><dd>40대·50대·60대 이상 각 5명</dd>
+          <dt>이동 수단</dt><dd>투어 상품 5명, 렌터카 4명, 택시 4명, 대중교통 2명</dd>
+          <dt>가장 큰 불편</dt><dd><b>이동·교통 40%</b>(6명)과 <b>예약·대기 40%</b>(6명)</dd>
+          <dt>가장 원하는 기능</dt><dd><b>실시간 교통·혼잡도 안내 53%</b>(8명)</dd>
+        </dl>
+        <p class="segnote">가족·지인 추천을 정보원으로 꼽은 비율이 67%로 가장 높고, 앱이 너무 많고(60%) 지역 정보가 부족하다(60%)는 불만이 큽니다.</p>
+      </div>
+
+      <div class="seg" style="--sc:var(--c2)">
+        <div class="seghead"><h3>③ 렌터카로 다니는 가족 여행자</h3><span class="segpct">22% · 11명</span></div>
+        <dl>
+          <dt>동행</dt><dd>가족(아이 동반 포함) 11명</dd>
+          <dt>연령</dt><dd>40~50대 8명(73%), 그 외 3명</dd>
+          <dt>이동 수단</dt><dd><b>렌터카 82%</b>(9명)</dd>
+          <dt>가장 큰 불편</dt><dd><b>관광지 혼잡 45%</b>(5명), 이야기·설명 부족 36%</dd>
+          <dt>가장 원하는 기능</dt><dd><b>주변 볼거리 추천 55%</b>(6명), 이야기·신화 해설 45%</dd>
+        </dl>
+        <p class="segnote">블로그 후기(82%)와 지인 추천(64%)에 의존하고, 아이에게 설명해 줄 수 있는 이야기 콘텐츠를 원하는 응답이 눈에 띕니다.</p>
+      </div>
+
+      <div class="seg" style="--sc:var(--c4)">
+        <div class="seghead"><h3>④ 언어 장벽을 겪는 외국인 여행자</h3><span class="segpct">12% · 6명</span></div>
+        <dl>
+          <dt>동행</dt><dd>연인·부부 2명, 혼자 2명, 가족 1명, 친구 1명</dd>
+          <dt>연령</dt><dd>30대 3명, 20대 2명, 40대 1명</dd>
+          <dt>이동 수단</dt><dd>택시·렌터카·대중교통 각 2명</dd>
+          <dt>가장 큰 불편</dt><dd><b>언어·소통 100%</b>(6명 전원)</dd>
+          <dt>가장 원하는 기능</dt><dd><b>다국어 안내 100%</b>(6명 전원), 이야기·신화 해설 50%</dd>
+        </dl>
+        <p class="segnote">SNS로 정보를 얻은 비율이 83%이고, 6명 모두 장소를 몰라 지나친 경험이 있으며 알고 싶다고 답했습니다. 인원이 적어 경향을 참고하는 수준으로 보세요.</p>
+      </div>
+    </div>
+
+    <div class="analysis"><b>그룹별로 앱의 첫 화면과 우선 기능이 달라야 합니다.</b> 젊은 층에게는 지금 상황에 맞춘 추천을, 중장년·단체에게는 이동·혼잡 정보를, 가족에게는 아이와 함께 즐길 이야기 콘텐츠를, 외국인에게는 다국어 해설을 먼저 보여 주는 식으로 시작하는 것이 좋습니다.</div>
   </section>
 
   <div id="charts"></div>
