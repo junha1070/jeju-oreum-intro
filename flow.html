@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탐라길 메뉴 구조도</title>
+<style>
+  :root { --teal:#1f8a8a; --orange:#f28c28; --ink:#2b2f33; --muted:#6b7177; --line:#b9c2c7; --bg:#faf7f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:28px 20px 40px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 14px; }
+  .legend { display:flex; flex-wrap:wrap; gap:18px; font-size:13px; margin:0 0 10px; align-items:center; }
+  .legend i { display:inline-block; width:26px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:6px; }
+  .card { background:#fff; border-radius:14px; padding:10px; box-shadow:0 1px 6px rgba(0,0,0,.08); }
+  svg { width:100%; height:auto; display:block; }
+  svg text { font-family:inherit; }
+  .why { background:#fff; border-radius:14px; padding:16px 20px; margin-top:16px; box-shadow:0 1px 6px rgba(0,0,0,.08); line-height:1.75; font-size:15px; }
+  .why h2 { font-size:16px; margin:0 0 6px; }
+  .why p { margin:0 0 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>탐라길 메뉴 구조도</h1>
+  <p class="sub">「꼭 필요」 기능 4개로 만든 1단계 앱의 메뉴 · 핵심 페르소나: 오지훈·정다은(커플형) · 모양: 길 따라 갈라지는 나무</p>
+  <div class="legend">
+    <span><i style="background:#1f8a8a"></i>꼭 필요 (번호는 기능목록.md 순서)</span>
+    <span><i style="background:#fff;border:2px dashed #f28c28"></i>있으면 좋음 (나중에 붙이는 자리)</span>
+    <span><i style="background:#e9eef0;border:1px solid #c4ced3"></i>화면 구성 (기능이 아닌 기본 화면)</span>
+  </div>
+  <div class="card"><svg id="map" viewBox="0 0 960 700" role="img" aria-label="탐라길 메뉴 구조도"></svg></div>
+
+  <div class="why">
+    <h2>왜 이렇게 구성했나</h2>
+    <p>첫 화면이 "오늘의 길"인 이유는, 커플이 여행 중 앱을 가장 자주 여는 순간이 "지금 어디로 가지?"와 "여기 이야기 들려줘"이기 때문입니다. 메뉴는 오늘의 길 → 이야기 → 내 여행으로 여행 순서대로 놓았고, 걷는 도중에는 가운데 「이야기」 하나만 쓰면 되게 했습니다.</p>
+    <p>핵심 기능 4개를 각각 한 자리에 고정했습니다. 날씨·시간대 장면은 홈에, 이야기 카드와 선택지는 한 화면 안에 이어서, 저전력·오프라인은 출발 전에 켜는 「준비·설정」에 둡니다. 선택 기록·커플 비교·미니 과업·음성 모드는 점선 자리로 비워 두어, 나중에 붙여도 메뉴가 바뀌지 않습니다.</p>
+    <p>나무 모양을 고른 건 이 앱이 "길 하나에서 장소별 이야기가 갈라지는" 구조라서입니다. 줄기(앱) → 큰 가지(메뉴 4개) → 잎(기능)으로 읽으면 어디에 무엇이 있는지 한눈에 보입니다.</p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('map');
+  const el = (n, a = {}, p = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+
+  // type: must | nice | base
+  const MENUS = [
+    { name: '① 오늘의 길', note: '홈 · 앱을 열면 처음 보이는 화면', leaves: [
+      { t: '근처 이야기 장소 지도·카드', s: '지금 갈 만한 오름·마을을 지도와 카드로', type: 'base' },
+      { t: '날씨·시간대에 따라 달라지는 장면', s: '노을·안개·바람에 따라 장면이 바뀜', type: 'must', no: 4 } ] },
+    { name: '② 이야기', note: '장소에 도착하면 열리는 화면', leaves: [
+      { t: '짧은 이야기 카드 + 음성 해설', s: '30초~1분, 할망이 들려주는 신화', type: 'must', no: 1 },
+      { t: '선택지 고르기 (절충형 분기)', s: '결말은 원작대로, 장면 선택만 갈라짐', type: 'must', no: 2 },
+      { t: '미니 과업 (건너뛰기 가능)', s: '장마다 1~2분짜리 가벼운 과업', type: 'nice', no: 7 },
+      { t: '음성 중심 듣기 모드', s: '화면 없이 이어폰·차량으로 듣기', type: 'nice', no: 8 } ] },
+    { name: '③ 내 여행', note: '여행을 마치고 돌아보는 화면', leaves: [
+      { t: '선택 기록 타임라인 (여행 일기)', s: '걸어온 장소와 내 선택이 쌓임', type: 'nice', no: 6 },
+      { t: '커플 선택 비교', s: '둘이 갈라진 이야기를 나란히 보기', type: 'nice', no: 5 } ] },
+    { name: '④ 준비·설정', note: '출발 전에 켜 두는 화면', leaves: [
+      { t: '저전력·오프라인 모드', s: '밝기·위치 갱신 줄이기, 카드 미리 받기', type: 'must', no: 3 } ] }
+  ];
+
+  const X_ROOT = 20, W_ROOT = 120, X_MENU = 215, W_MENU = 200, X_LEAF = 520, W_LEAF = 420;
+  const H_LEAF = 54, GAP = 12, GROUP_GAP = 26, TOP = 22;
+
+  // 위치 계산
+  let y = TOP; const menuCenters = [];
+  MENUS.forEach(m => {
+    m.leaves.forEach(l => { l.y = y; y += H_LEAF + GAP; });
+    y += GROUP_GAP - GAP;
+    const first = m.leaves[0].y, last = m.leaves[m.leaves.length - 1].y + H_LEAF;
+    m.cy = (first + last) / 2; menuCenters.push(m.cy);
+  });
+  const totalH = y;
+  svg.setAttribute('viewBox', `0 0 960 ${Math.ceil(totalH)}`);
+  const rootCy = (menuCenters[0] + menuCenters[menuCenters.length - 1]) / 2;
+
+  const curve = (x1, y1, x2, y2, dash) => {
+    const mx = (x1 + x2) / 2;
+    el('path', { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, fill: 'none', stroke: dash ? '#f0b27a' : '#b9c2c7', 'stroke-width': 3, 'stroke-linecap': 'round', ...(dash ? { 'stroke-dasharray': '6 6' } : {}) });
+  };
+  const text = (x, yy, s, size, fill, weight = 400, anchor = 'start') => { const t = el('text', { x, y: yy, 'font-size': size, fill, 'font-weight': weight, 'text-anchor': anchor }); t.textContent = s; return t; };
+
+  // 연결선 먼저
+  MENUS.forEach(m => {
+    curve(X_ROOT + W_ROOT, rootCy, X_MENU, m.cy, false);
+    m.leaves.forEach(l => curve(X_MENU + W_MENU, m.cy, X_LEAF, l.y + H_LEAF / 2, l.type === 'nice'));
+  });
+
+  // 뿌리
+  const rh = 90;
+  el('rect', { x: X_ROOT, y: rootCy - rh / 2, width: W_ROOT, height: rh, rx: 16, fill: '#f28c28' });
+  text(X_ROOT + W_ROOT / 2, rootCy - 6, '탐라길', 22, '#fff', 700, 'middle');
+  text(X_ROOT + W_ROOT / 2, rootCy + 18, '설문대할망과 걷는 길', 11, '#fff', 400, 'middle');
+
+  // 메뉴
+  MENUS.forEach(m => {
+    const h = 64;
+    el('rect', { x: X_MENU, y: m.cy - h / 2, width: W_MENU, height: h, rx: 14, fill: '#2b2f33' });
+    text(X_MENU + 16, m.cy - 4, m.name, 18, '#fff', 700);
+    text(X_MENU + 16, m.cy + 17, m.note, 11.5, '#c9d1d6');
+  });
+
+  // 잎
+  MENUS.forEach(m => m.leaves.forEach(l => {
+    const must = l.type === 'must', nice = l.type === 'nice';
+    el('rect', { x: X_LEAF, y: l.y, width: W_LEAF, height: H_LEAF, rx: 12,
+      fill: must ? '#1f8a8a' : nice ? '#fff' : '#e9eef0',
+      stroke: must ? '#1f8a8a' : nice ? '#f28c28' : '#c4ced3', 'stroke-width': nice ? 2.5 : 1.5,
+      ...(nice ? { 'stroke-dasharray': '7 5' } : {}) });
+    const tx = l.no ? X_LEAF + 46 : X_LEAF + 16;
+    if (l.no) {
+      el('circle', { cx: X_LEAF + 24, cy: l.y + H_LEAF / 2, r: 13, fill: must ? '#fff' : '#f28c28' });
+      text(X_LEAF + 24, l.y + H_LEAF / 2 + 5, String(l.no), 14, must ? '#1f8a8a' : '#fff', 700, 'middle');
+    }
+    text(tx, l.y + 23, l.t, 15, must ? '#fff' : '#2b2f33', 700);
+    text(tx, l.y + 42, l.s, 12, must ? '#d7f0ee' : '#6b7177');
+  }));
+})();
+</script>
+</body>
+</html>
