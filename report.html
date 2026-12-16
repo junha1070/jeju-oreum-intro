@@ -1,395 +1,501 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제주 여행자 불편 조사 설문 리포트</title>
+<title>「신들의 섬, 탐라」 사전 조사 설문 결과</title>
 <style>
-  :root{
-    --bg:#f4f7f6; --card:#fff; --ink:#1d2b2a; --sub:#5c6f6c; --line:#e1e9e7;
-    --c1:#0f8b8d; --c2:#ee8c3a; --c3:#3d6fb6; --c4:#c8547a; --c5:#7a9a3a; --c6:#8a6bbf; --c7:#b9a24a;
+  :root {
+    --tang: #f28c28; --sea: #1f8a8a; --canola: #f6c945; --basalt: #2b2f33; --cream: #fff8ec;
+    --line: #eadcc4; --muted: #6b6f73; --card: #ffffff; --red: #c9503c;
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.6}
-  header{background:linear-gradient(135deg,#0f8b8d,#17615f);color:#fff;padding:48px 20px 40px}
-  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
-  header h1{margin:0 0 8px;font-size:30px}
-  header p{margin:4px 0;opacity:.92}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:-28px auto 8px}
-  .kpi{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
-  .kpi b{display:block;font-size:28px;color:var(--c1)}
-  .kpi span{font-size:13px;color:var(--sub)}
-  .note{background:#fff8e8;border:1px solid #f1dfae;border-radius:10px;padding:10px 14px;font-size:13px;color:#6b5a1f;margin:16px 0}
-  section.q{background:var(--card);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-  section.q h2{font-size:17px;margin:0 0 4px}
-  section.q .meta{font-size:12px;color:var(--sub);margin-bottom:14px}
-  .analysis{margin-top:16px;padding:12px 14px;background:#eef6f5;border-left:4px solid var(--c1);border-radius:6px;font-size:14px}
-  .analysis b{color:#0b5f61}
-  /* bars */
-  .hbar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 74px;gap:8px 10px;align-items:center;font-size:13.5px}
-  .hbar .lab{text-align:right;color:#33403f}
-  .hbar .track{background:#edf2f1;border-radius:6px;height:20px;overflow:hidden}
-  .hbar .fill{height:100%;border-radius:6px;background:var(--c1)}
-  .hbar .val{color:var(--sub);font-variant-numeric:tabular-nums}
-  .vbar{display:flex;align-items:flex-end;gap:14px;height:220px;padding:0 6px;border-bottom:1px solid var(--line)}
-  .vbar .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
-  .vbar .bar{width:100%;max-width:70px;border-radius:6px 6px 0 0;background:var(--c1)}
-  .vbar .num{font-size:12.5px;margin-bottom:4px;color:var(--sub)}
-  .vlabels{display:flex;gap:14px;padding:6px 6px 0;font-size:13px;text-align:center}
-  .vlabels div{flex:1}
-  .donutbox{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
-  .donutbox svg{width:190px;height:190px;flex:none}
-  .legend{flex:1;min-width:220px;font-size:13.5px}
-  .legend div{display:flex;align-items:center;gap:8px;margin:5px 0}
-  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
-  .legend span.v{margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums}
-  /* free text */
-  .theme{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
-  .theme .top{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px}
-  .theme .rank{background:var(--c1);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
-  .theme .cnt{margin-left:auto;color:var(--c2);font-weight:700;white-space:nowrap}
-  .theme .mini{height:6px;background:#edf2f1;border-radius:4px;margin:8px 0}
-  .theme .mini div{height:100%;background:var(--c2);border-radius:4px}
-  .theme ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#4b5d5a}
-  .insights{border-top:4px solid var(--c2)}
-  .ins{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
-  .ins:first-of-type{border-top:0}
-  .ins-no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c2);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-  .ins h3{margin:0 0 6px;font-size:15.5px}
-  .ins p{margin:4px 0;font-size:13.5px}
-  .ins .ev{color:#4b5d5a}
-  .ins .act{background:#eef6f5;border-left:4px solid var(--c1);border-radius:6px;padding:8px 12px}
-  .segs{border-top:4px solid var(--c3)}
-  .sharebar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:6px 0 8px;font-size:12.5px;color:#fff;font-weight:700}
-  .sharebar div{display:flex;align-items:center;justify-content:center}
-  .sharelegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--sub);margin-bottom:14px}
-  .sharelegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
-  .seggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
-  .seg{border:1px solid var(--line);border-top:5px solid var(--sc);border-radius:12px;padding:14px 16px}
-  .seghead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .seghead h3{margin:0;font-size:15.5px}
-  .segpct{flex:none;background:var(--sc);color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
-  .seg dl{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;margin:12px 0 8px;font-size:13.5px}
-  .seg dt{color:var(--sub)}
-  .seg dd{margin:0}
-  .segnote{margin:6px 0 0;padding:8px 10px;background:#f4f7f6;border-radius:6px;font-size:12.8px;color:#4b5d5a}
-  @media(max-width:460px){.seggrid{grid-template-columns:1fr}}
-  .pdfbtn{margin-top:14px;background:#fff;color:#0b5f61;border:0;border-radius:999px;padding:10px 20px;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);font-family:inherit}
-  .pdfbtn:hover{background:#eef6f5}
-  a.pdfbtn{display:inline-block;text-decoration:none;line-height:1.3}
-  .btnrow{display:flex;flex-wrap:wrap;gap:10px}
-  .btnrow .pdfbtn{margin-top:0}
-  .btnrow{margin-top:14px}
-  .pdfhint{display:block;margin-top:8px;font-size:12.5px;opacity:.85}
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--basalt);
+    font: 16px/1.65 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  header { background: linear-gradient(135deg, #1f8a8a, #2b2f33); color: #fff; padding: 36px 20px 30px; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.5px; }
+  header p { margin: 0; opacity: .85; }
+  .notice { background: #fff4cc; border-left: 6px solid var(--canola); padding: 12px 16px; margin: 18px 0 0;
+    border-radius: 8px; color: #5a4600; font-size: 15px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 22px 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .kpi b { display: block; font-size: 30px; color: var(--tang); line-height: 1.2; }
+  .kpi span { color: var(--muted); font-size: 14px; }
+  section.q { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 18px; margin: 18px 0; }
+  section.q h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.45; }
+  section.q h2 .no { display: inline-block; background: var(--tang); color: #fff; border-radius: 8px; padding: 0 9px; margin-right: 8px; font-size: 15px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .analysis { margin-top: 16px; padding: 12px 16px; background: #f1f8f7; border-left: 5px solid var(--sea); border-radius: 8px; font-size: 15px; }
+  .analysis p { margin: 3px 0; }
+  .analysis .tip { color: var(--sea); font-weight: 700; }
 
-  /* ---------- 인쇄(PDF) 설정: A4, 그래프·카드가 페이지 중간에서 잘리지 않게 ---------- */
-  @page{size:A4;margin:12mm}
-  @media print{
-    html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    body{background:#fff;font-size:12.5px}
-    .btnrow,.pdfbtn,.pdfhint{display:none !important}  /* 버튼은 PDF에 나오지 않음 */
-    header{padding:22px 0 26px;border-radius:0}
-    .wrap{max-width:none;padding:0}
-    .kpis{margin:-14px 0 8px}
-    .kpi,section.q,.seg,.ins,.theme{box-shadow:none}
-    section.q{border:1px solid var(--line)}
-    #charts section.q,.kpis,.kpi,.note,.ins,.seg,.theme,.sharebar,.sharelegend,.analysis,.donutbox,.hbar,.vbar,.vlabels{
-      break-inside:avoid;page-break-inside:avoid}
-    section.q h2,section.q .meta{break-after:avoid;page-break-after:avoid}
-    .seggrid{grid-template-columns:1fr 1fr}
-    .vbar{height:170px}
-    footer{padding:14px 0 0}
+  /* 가로 막대 */
+  .hbar { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: 7px 12px; align-items: center; }
+  .hbar .lab { font-size: 14px; line-height: 1.35; }
+  .hbar .track { background: #f3ead9; border-radius: 8px; height: 26px; position: relative; overflow: hidden; }
+  .hbar .fill { height: 100%; background: var(--tang); border-radius: 8px; min-width: 2px; }
+  .hbar .fill.sea { background: var(--sea); }
+  .hbar .val { position: absolute; right: 8px; top: 0; line-height: 26px; font-size: 13px; font-weight: 700; color: var(--basalt); }
+  /* 세로 막대 */
+  .vbar { display: flex; align-items: flex-end; gap: 14px; height: 210px; padding: 6px 4px 0; border-bottom: 2px solid var(--line); }
+  .vbar .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .vbar .bar { width: 100%; max-width: 90px; background: var(--sea); border-radius: 8px 8px 0 0; min-height: 2px; }
+  .vbar .num { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .vlabels { display: flex; gap: 14px; padding: 6px 4px 0; }
+  .vlabels div { flex: 1; text-align: center; font-size: 13px; line-height: 1.3; }
+  /* 도넛 */
+  .donut-wrap { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+  .donut { width: 190px; height: 190px; flex: none; }
+  .donut text { font-size: 6px; fill: var(--basalt); text-anchor: middle; }
+  .legend { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 220px; }
+  .legend li { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 14px; }
+  .legend i { width: 13px; height: 13px; border-radius: 4px; flex: none; }
+  .legend span.n { margin-left: auto; font-weight: 700; white-space: nowrap; padding-left: 8px; }
+  /* 누적 막대 */
+  .stack { display: flex; height: 40px; border-radius: 10px; overflow: hidden; background: #f3ead9; }
+  .stack div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; min-width: 0; overflow: hidden; }
+  .sub { margin-top: 18px; font-weight: 700; font-size: 14px; }
+  /* 주관식 */
+  .theme { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; background: #fffdf8; }
+  .theme .top { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+  .theme .top .c { color: var(--tang); white-space: nowrap; }
+  .theme .track { background: #f3ead9; border-radius: 6px; height: 8px; margin: 7px 0 8px; }
+  .theme .fill { height: 100%; background: var(--tang); border-radius: 6px; }
+  .theme ul { margin: 0; padding-left: 18px; font-size: 14px; color: #44484c; }
+  .theme li small { color: var(--muted); }
+  /* 핵심 인사이트 */
+  .insights h2 { font-size: 22px; margin: 28px 0 4px; }
+  .insights .lead { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .ins { display: flex; gap: 14px; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--tang);
+    border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+  .ins .badge { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--tang); color: #fff; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; }
+  .ins h3 { margin: 2px 0 8px; font-size: 17px; line-height: 1.4; }
+  .ins .row { margin: 5px 0; font-size: 15px; }
+  .ins .row b { display: inline-block; min-width: 3.2em; color: var(--sea); }
+  .ins .row.act { background: #f1f8f7; border-radius: 8px; padding: 7px 10px; }
+  /* 응답자 그룹 */
+  .groups h2 { font-size: 22px; margin: 30px 0 4px; }
+  .groups .lead { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .ggrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; margin-top: 14px; }
+  .grp { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; border-top: 6px solid var(--tang); }
+  .grp .gh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .grp .gn { font-size: 18px; font-weight: 800; }
+  .grp .gp { color: var(--tang); font-weight: 800; white-space: nowrap; }
+  .grp .track { background: #f3ead9; border-radius: 6px; height: 8px; margin: 8px 0 10px; }
+  .grp .fill { height: 100%; border-radius: 6px; }
+  .grp h4 { margin: 12px 0 4px; font-size: 14px; color: var(--sea); }
+  .grp ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+  .grp p { margin: 0; font-size: 14.5px; }
+  .grp .q { color: var(--muted); font-size: 13px; }
+  .gnote { background: #fff4cc; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; color: #5a4600; margin-top: 12px; }
+  footer { max-width: 920px; margin: 24px auto 40px; padding: 0 20px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) { .hbar { grid-template-columns: 1fr; gap: 3px; } .hbar .lab { margin-top: 6px; } header h1 { font-size: 23px; } }
+  .toolbar { background: var(--basalt); padding: 8px 20px; }
+  .toolbar .wrap { display: flex; justify-content: flex-end; }
+  .pdf-btn { background: var(--tang); color: #fff; border: 0; border-radius: 8px; padding: 8px 16px; font: 700 14px "Malgun Gothic", system-ui, sans-serif; cursor: pointer; }
+  .pdf-hint { color: #cfd3d6; font-size: 12px; align-self: center; margin-right: 12px; }
+  .dl-btn { background: #fff; color: var(--basalt); text-decoration: none; border-radius: 8px; padding: 8px 16px; font: 700 14px "Malgun Gothic", system-ui, sans-serif; margin-right: 8px; }
+  .dl-btn:hover { background: var(--canola); }
+  .toolbar .wrap { flex-wrap: wrap; row-gap: 6px; }
+  .persona-note { background: #fff4cc; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; color: #5a4600; margin: 8px 0 0; }
+  .grp dt { color: var(--sea); font-weight: 700; font-size: 13.5px; margin-top: 8px; }
+  .grp dd { margin: 0; font-size: 14.5px; }
+  .pdf-btn:hover { filter: brightness(1.08); }
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .toolbar, .pdf-hint { display: none !important; }
+    body { font-size: 13px; }
+    header { background: #1f8a8a !important; padding: 20px 16px; }
+    section.q, .ins, .grp, .theme, .kpi, .analysis, .stack, .hbar, .vbar, .donut-wrap, .gnote { break-inside: avoid; page-break-inside: avoid; }
+    .insights h2, .groups h2, section.q h2 { break-after: avoid; page-break-after: avoid; }
+    .ggrid { grid-template-columns: 1fr 1fr; }
+    section.q, .ins, .grp { box-shadow: none; }
   }
-  footer{text-align:center;color:var(--sub);font-size:12px;padding:26px 0 40px}
-  @media(max-width:560px){.hbar{grid-template-columns:1fr 1fr 60px}.hbar .lab{text-align:left;grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>제주 여행자 불편 조사 설문 리포트</h1>
-    <p>제주 여행 중 겪는 불편과 여행 앱에 바라는 점을 정리했습니다.</p>
-    <p id="sub"></p>
-    <div class="btnrow">
-      <a class="pdfbtn" href="report.docx" download="report.docx">📝 Word로 받기</a>
-      <a class="pdfbtn" href="report.xlsx" download="report.xlsx">📊 Excel로 받기</a>
-      <button type="button" class="pdfbtn" onclick="window.print()">📄 PDF로 저장</button>
-    </div>
-    <span class="pdfhint">Word·Excel 파일은 이 페이지와 같은 폴더의 report.docx, report.xlsx를 내려받습니다. PDF는 인쇄 창에서 대상을 "PDF로 저장"으로 선택하세요.</span>
-  </div>
-</header>
-<div class="wrap">
-  <div class="kpis" id="kpis"></div>
-  <div class="note">※ 이 리포트는 자동 입력으로 만든 가상 응답을 포함한 예시 데이터를 기준으로 합니다. 실제 조사 결과로 인용하지 마세요.</div>
-  <section class="q insights" id="insights">
-    <h2>핵심 인사이트 5가지</h2>
-    <div class="meta">아래 문항별 결과를 종합해 도출했습니다. 괄호 안은 응답자 50명 기준입니다.</div>
+<div class="toolbar"><div class="wrap"><span class="pdf-hint">인쇄 창이 안 뜨면 Ctrl+P (또는 크롬·엣지로 열기)</span><a class="dl-btn" href="report.docx" download>📝 Word로 받기</a><a class="dl-btn" href="report.xlsx" download>📊 Excel로 받기</a><button type="button" class="pdf-btn" onclick="window.print()">📄 PDF로 저장</button></div></div>
+<header><div class="wrap">
+  <h1>「신들의 섬, 탐라」 사전 조사 설문</h1>
+  <p id="sub"></p>
+  <div class="notice"><b>※ 가상 시험 데이터입니다.</b> 이 리포트는 실제 여행자가 아니라 코드로 만든 시험용 응답 50개로 작성했습니다. 화면과 분석 방식을 확인하기 위한 것이므로, 실제 수요 결과나 근거 자료로 쓰지 마세요.</div>
+</div></header>
 
-    <div class="ins">
-      <div class="ins-no">1</div>
-      <div class="ins-body">
-        <h3>이야기·해설은 "있으면 좋은 것"이 아니라 채워지지 않은 수요다</h3>
-        <p class="ev"><b>근거</b> 이야기를 알고 싶다 74%(Q7) · 몰라서 사진만 찍고 지나친 경험 74%(Q6) · 이야기·신화 해설 원함 36%로 기능 2위(Q9) · 해설을 고른 18명 전원이 Q7에서 "알고 싶다" 이상</p>
-        <p class="act"><b>앱 반영</b> 장소 근처에 가면 1~2분 분량의 이야기 카드·오디오 해설을 자동으로 띄워 앱의 핵심 차별 기능으로 삼는다.</p>
-      </div>
-    </div>
-
-    <div class="ins">
-      <div class="ins-no">2</div>
-      <div class="ins-body">
-        <h3>"지금 이 순간"에 맞춘 추천이 기존 앱의 빈자리다</h3>
-        <p class="ev"><b>근거</b> 위치·날씨·시간 맞춤 추천 없음 50%, 제주 정보 부족·오래됨 48%(Q8) · 주변 볼거리 추천 42%로 기능 1위(Q9) · 날씨에 맞춘 일정 변경 불편 16%(Q5)</p>
-        <p class="act"><b>앱 반영</b> 홈 화면을 현재 위치·날씨·시각 기준 "지금 갈 만한 곳"으로 구성하고, 비가 오면 실내 코스로 자동 전환한다.</p>
-      </div>
-    </div>
-
-    <div class="ins">
-      <div class="ins-no">3</div>
-      <div class="ins-body">
-        <h3>가장 큰 불편은 이동과 붐빔이며, 렌터카가 없는 사람이 더 어렵다</h3>
-        <p class="ev"><b>근거</b> 이동·교통 36% · 예약·대기 32% · 관광지 혼잡 30%(Q5) · 교통 불편을 꼽은 18명 중 11명(61%)이 렌터카 비이용자 · 실시간 교통·혼잡도 안내 원함 32%(Q9)</p>
-        <p class="act"><b>앱 반영</b> 장소마다 실시간 혼잡·대기 현황을 보여 주고, 렌터카 없는 여행자를 위해 버스·택시를 이은 이동 동선을 함께 제안한다.</p>
-      </div>
-    </div>
-
-    <div class="ins">
-      <div class="ins-no">4</div>
-      <div class="ins-body">
-        <h3>정보는 온라인 후기에 몰려 있지만 믿지 못하고, 앱도 흩어져 있다</h3>
-        <p class="ev"><b>근거</b> SNS·블로그 후기로 정보 획득 각 54%, 관광안내소 14%(Q3) · 맛집·카페 정보를 믿기 어려움 20%(Q5) · 광고성 후기 20%, 앱이 너무 많아 번거로움 42%(Q8) · 믿을 수 있는 후기 원함 26%(Q9)</p>
-        <p class="act"><b>앱 반영</b> 광고성 글을 표시로 구분하고 방문 인증 후기만 우선 노출하며, 지도·예약·후기를 한 앱에서 이어서 쓰게 한다.</p>
-      </div>
-    </div>
-
-    <div class="ins">
-      <div class="ins-no">5</div>
-      <div class="ins-body">
-        <h3>외국어 지원은 번역 기능이 아니라 이야기 콘텐츠까지 포함해야 한다</h3>
-        <p class="ev"><b>근거</b> 언어·소통 불편 18%(Q5) · 다국어 안내 원함 20%, 이 10명 중 9명이 언어 불편 경험(Q9) · 자유 의견에서 외국어 안내가 6명으로 공동 3위(Q10), 영어·일본어·중국어 응답자는 설명 부족과 교통 앱 언어 문제를 함께 언급</p>
-        <p class="act"><b>앱 반영</b> 영어·일본어·중국어로 해설과 교통 안내를 함께 제공하고, 제주어 표현은 짧은 풀이를 붙여 준다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="q segs" id="groups">
-    <h2>응답자 대표 그룹 4가지</h2>
-    <div class="meta">비슷한 특징끼리 묶은 4개 그룹입니다. 아래 순서로 나눴습니다: ① 자유 의견을 외국어로 쓴 응답자 → ② 가족 여행 → ③ 20~30대 → ④ 나머지(40대 이상). 그룹 안 비율은 해당 그룹 인원 기준입니다.</div>
-
-    <div class="sharebar" aria-label="그룹별 비율">
-      <div style="width:36%;background:var(--c1)">36%</div>
-      <div style="width:30%;background:var(--c3)">30%</div>
-      <div style="width:22%;background:var(--c2)">22%</div>
-      <div style="width:12%;background:var(--c4)">12%</div>
-    </div>
-    <div class="sharelegend"><span><i style="background:var(--c1)"></i>① 젊은 자유여행자</span><span><i style="background:var(--c3)"></i>② 중장년·단체</span><span><i style="background:var(--c2)"></i>③ 렌터카 가족</span><span><i style="background:var(--c4)"></i>④ 외국인</span></div>
-
-    <div class="seggrid">
-      <div class="seg" style="--sc:var(--c1)">
-        <div class="seghead"><h3>① SNS 보고 찾아가는 젊은 자유여행자</h3><span class="segpct">36% · 18명</span></div>
-        <dl>
-          <dt>동행</dt><dd>연인·부부 8명, 친구 6명, 혼자 4명</dd>
-          <dt>연령</dt><dd>20대 10명, 30대 8명</dd>
-          <dt>이동 수단</dt><dd>렌터카 61%(11명), 대중교통 4명</dd>
-          <dt>가장 큰 불편</dt><dd><b>이동·교통 44%</b>(8명), 예약·대기 33%</dd>
-          <dt>가장 원하는 기능</dt><dd><b>주변 볼거리 추천 44%</b>(8명), 날씨 맞춤 일정 39%</dd>
-        </dl>
-        <p class="segnote">정보는 SNS에서 얻고(89%), 앱에 위치·날씨 맞춤 추천이 없다고 느낀 비율이 72%로 가장 높습니다. 94%가 "몰라서 지나친" 경험이 있습니다.</p>
-      </div>
-
-      <div class="seg" style="--sc:var(--c3)">
-        <div class="seghead"><h3>② 지인 추천에 기대는 중장년·단체 여행자</h3><span class="segpct">30% · 15명</span></div>
-        <dl>
-          <dt>동행</dt><dd>직장 동료·단체 5명, 친구 4명, 연인·부부 3명, 혼자 3명</dd>
-          <dt>연령</dt><dd>40대·50대·60대 이상 각 5명</dd>
-          <dt>이동 수단</dt><dd>투어 상품 5명, 렌터카 4명, 택시 4명, 대중교통 2명</dd>
-          <dt>가장 큰 불편</dt><dd><b>이동·교통 40%</b>(6명)과 <b>예약·대기 40%</b>(6명)</dd>
-          <dt>가장 원하는 기능</dt><dd><b>실시간 교통·혼잡도 안내 53%</b>(8명)</dd>
-        </dl>
-        <p class="segnote">가족·지인 추천을 정보원으로 꼽은 비율이 67%로 가장 높고, 앱이 너무 많고(60%) 지역 정보가 부족하다(60%)는 불만이 큽니다.</p>
-      </div>
-
-      <div class="seg" style="--sc:var(--c2)">
-        <div class="seghead"><h3>③ 렌터카로 다니는 가족 여행자</h3><span class="segpct">22% · 11명</span></div>
-        <dl>
-          <dt>동행</dt><dd>가족(아이 동반 포함) 11명</dd>
-          <dt>연령</dt><dd>40~50대 8명(73%), 그 외 3명</dd>
-          <dt>이동 수단</dt><dd><b>렌터카 82%</b>(9명)</dd>
-          <dt>가장 큰 불편</dt><dd><b>관광지 혼잡 45%</b>(5명), 이야기·설명 부족 36%</dd>
-          <dt>가장 원하는 기능</dt><dd><b>주변 볼거리 추천 55%</b>(6명), 이야기·신화 해설 45%</dd>
-        </dl>
-        <p class="segnote">블로그 후기(82%)와 지인 추천(64%)에 의존하고, 아이에게 설명해 줄 수 있는 이야기 콘텐츠를 원하는 응답이 눈에 띕니다.</p>
-      </div>
-
-      <div class="seg" style="--sc:var(--c4)">
-        <div class="seghead"><h3>④ 언어 장벽을 겪는 외국인 여행자</h3><span class="segpct">12% · 6명</span></div>
-        <dl>
-          <dt>동행</dt><dd>연인·부부 2명, 혼자 2명, 가족 1명, 친구 1명</dd>
-          <dt>연령</dt><dd>30대 3명, 20대 2명, 40대 1명</dd>
-          <dt>이동 수단</dt><dd>택시·렌터카·대중교통 각 2명</dd>
-          <dt>가장 큰 불편</dt><dd><b>언어·소통 100%</b>(6명 전원)</dd>
-          <dt>가장 원하는 기능</dt><dd><b>다국어 안내 100%</b>(6명 전원), 이야기·신화 해설 50%</dd>
-        </dl>
-        <p class="segnote">SNS로 정보를 얻은 비율이 83%이고, 6명 모두 장소를 몰라 지나친 경험이 있으며 알고 싶다고 답했습니다. 인원이 적어 경향을 참고하는 수준으로 보세요.</p>
-      </div>
-    </div>
-
-    <div class="analysis"><b>그룹별로 앱의 첫 화면과 우선 기능이 달라야 합니다.</b> 젊은 층에게는 지금 상황에 맞춘 추천을, 중장년·단체에게는 이동·혼잡 정보를, 가족에게는 아이와 함께 즐길 이야기 콘텐츠를, 외국인에게는 다국어 해설을 먼저 보여 주는 식으로 시작하는 것이 좋습니다.</div>
-  </section>
-
-  <div id="charts"></div>
-</div>
-<footer>데이터 출처: docs/제주불편설문결과.xlsx · 복수 선택 문항의 비율은 응답자 수(50명) 기준이라 합이 100%를 넘을 수 있습니다.</footer>
+<main class="wrap">
+  <div class="cards" id="kpis"></div>
+  <div class="insights" id="insights"></div>
+  <div class="groups" id="groups"></div>
+  <div class="groups" id="personas"></div>
+  <div id="sections"></div>
+</main>
+<footer>
+  원본: docs/탐라설문결과.xlsx (탐라 게임 사전 조사 설문 · 구글 폼 응답 내보내기) (구글 폼 응답 내보내기) · 집계 기준: 응답자 수 대비 비율(복수 선택 문항은 합이 100%를 넘을 수 있음) · 분석 문장은 숫자를 바탕으로 자동 작성되었습니다.
+</footer>
 
 <script>
-const ROWS = [["50대","직장 동료·단체","인스타그램, 유튜브 등 SNS, 가족·지인의 추천","관광 투어 상품","예약과 대기 (웨이팅, 예약 방법), 관광지 혼잡","자주 있다","매우 알고 싶다","제주 지역 정보가 부족하거나 오래됨, 현재 위치와 날씨·시간에 맞는 추천이 없음","실시간 교통·혼잡도 안내, 이야기를 따라 걷는 체험형 게임",""],["10대","가족 (아이 동반 포함)","인스타그램, 유튜브 등 SNS, 가족·지인의 추천","택시","맛집·카페 정보를 믿기 어려움, 날씨 변화에 맞춘 일정 변경","전혀 없다","알고 싶다","아쉬운 점 없음","장소에 얽힌 이야기와 신화 해설",""],["20대","연인 또는 부부","인스타그램, 유튜브 등 SNS, 지도 앱의 리뷰","렌터카","이동과 교통 (배차 간격, 주차, 택시 잡기), 맛집·카페 정보를 믿기 어려움","가끔 있다","알고 싶다","제주 지역 정보가 부족하거나 오래됨, 현재 위치와 날씨·시간에 맞는 추천이 없음","현재 위치 주변의 볼거리 추천, 장소에 얽힌 이야기와 신화 해설","커플 여행이라 인스타에서 본 곳 위주로 다녔는데, 막상 가 보면 사진만 찍고 나오게 돼요. 장소에 얽힌 이야기를 같이 알려주면 훨씬 의미 있을 것 같아요."],["20대","연인 또는 부부","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","렌터카","맛집·카페 정보를 믿기 어려움, 예약과 대기 (웨이팅, 예약 방법)","자주 있다","매우 알고 싶다","광고성 후기가 많아 믿기 어려움, 현재 위치와 날씨·시간에 맞는 추천이 없음","장소에 얽힌 이야기와 신화 해설, 믿을 수 있는 맛집·숙소 후기","웨이팅이 너무 길었고 후기가 광고인지 진짜인지 구분이 안 돼서 맛집 고르기가 제일 힘들었습니다."],["20대","연인 또는 부부","인스타그램, 유튜브 등 SNS, 지도 앱의 리뷰","택시","길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함), 관광지 혼잡","가끔 있다","알고 싶다","앱이 너무 많아 하나하나 확인하기 번거로움, 현재 위치와 날씨·시간에 맞는 추천이 없음","현재 위치 주변의 볼거리 추천, 실시간 교통·혼잡도 안내","성수기라 어딜 가나 사람이 많았어요. 지금 덜 붐비는 곳을 바로 알려주는 기능이 있으면 좋겠어요."],["20대","연인 또는 부부","인스타그램, 유튜브 등 SNS","렌터카","날씨 변화에 맞춘 일정 변경, 관광지 혼잡","가끔 있다","보통이다","현재 위치와 날씨·시간에 맞는 추천이 없음, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","날씨에 맞춘 일정 추천, 이야기를 따라 걷는 체험형 게임","비가 와서 일정이 다 꼬였어요. 날씨에 맞춰 실내 코스로 바꿔주면 좋겠습니다."],["20대","연인 또는 부부","네이버·구글 블로그와 후기, 지도 앱의 리뷰","렌터카","맛집·카페 정보를 믿기 어려움, 길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함)","거의 없다","보통이다","광고성 후기가 많아 믿기 어려움, 앱이 너무 많아 하나하나 확인하기 번거로움","믿을 수 있는 맛집·숙소 후기, 현재 위치 주변의 볼거리 추천","지도 앱마다 정보가 달라서 문 닫은 카페를 두 번이나 갔어요."],["30대","연인 또는 부부","인스타그램, 유튜브 등 SNS, 가족·지인의 추천","렌터카","관광지의 이야기와 설명 부족, 예약과 대기 (웨이팅, 예약 방법)","자주 있다","매우 알고 싶다","제주 지역 정보가 부족하거나 오래됨, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","장소에 얽힌 이야기와 신화 해설, 이야기를 따라 걷는 체험형 게임","신혼여행으로 왔어요. 삼성혈 같은 이야기가 있는 곳은 설명이 없어서 아쉬웠어요. 걸으면서 이야기를 들려주는 게임 같은 앱이면 재밌겠네요."],["20대","연인 또는 부부","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","렌터카","이동과 교통 (배차 간격, 주차, 택시 잡기), 예약과 대기 (웨이팅, 예약 방법)","가끔 있다","알고 싶다","앱이 너무 많아 하나하나 확인하기 번거로움, 현재 위치와 날씨·시간에 맞는 추천이 없음","날씨에 맞춘 일정 추천, 믿을 수 있는 맛집·숙소 후기","예약을 앱마다 따로 해야 해서 번거로웠습니다."],["20대","연인 또는 부부","인스타그램, 유튜브 등 SNS, 지도 앱의 리뷰","버스 등 대중교통","이동과 교통 (배차 간격, 주차, 택시 잡기), 날씨 변화에 맞춘 일정 변경","가끔 있다","알고 싶다","현재 위치와 날씨·시간에 맞는 추천이 없음, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","현재 위치 주변의 볼거리 추천, 날씨에 맞춘 일정 추천","렌터카 없이 자전거로 다녔는데 바람이 심해서 힘들었어요. 날씨 정보를 시간대별로 알려주면 좋겠어요."],["40대","가족 (아이 동반 포함)","네이버·구글 블로그와 후기, 가족·지인의 추천","렌터카","이동과 교통 (배차 간격, 주차, 택시 잡기), 관광지 혼잡","자주 있다","알고 싶다","제주 지역 정보가 부족하거나 오래됨, 앱이 너무 많아 하나하나 확인하기 번거로움","실시간 교통·혼잡도 안내, 현재 위치 주변의 볼거리 추천","아이 둘이랑 왔는데 주차 자리 찾는 게 제일 스트레스였어요. 관광지 주차 혼잡도를 미리 알면 좋겠어요."],["40대","가족 (아이 동반 포함)","네이버·구글 블로그와 후기, 지도 앱의 리뷰","렌터카","관광지 혼잡, 관광지의 이야기와 설명 부족","자주 있다","매우 알고 싶다","제주 지역 정보가 부족하거나 오래됨, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","장소에 얽힌 이야기와 신화 해설, 이야기를 따라 걷는 체험형 게임","아이가 \"이게 뭐야?\" 하고 자주 물어보는데 설명 안내판이 어려워서 대답을 못 해줬어요. 아이 눈높이 설명이 있으면 좋겠어요."],["50대","가족 (아이 동반 포함)","네이버·구글 블로그와 후기, 가족·지인의 추천","렌터카","예약과 대기 (웨이팅, 예약 방법), 날씨 변화에 맞춘 일정 변경","가끔 있다","알고 싶다","광고성 후기가 많아 믿기 어려움, 현재 위치와 날씨·시간에 맞는 추천이 없음","날씨에 맞춘 일정 추천, 믿을 수 있는 맛집·숙소 후기","아이 낮잠 시간 때문에 일정 짜기가 어려워요. 날씨와 아이 컨디션에 맞춘 일정 추천을 원합니다."],["40대","가족 (아이 동반 포함)","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","렌터카","맛집·카페 정보를 믿기 어려움, 관광지 혼잡","가끔 있다","알고 싶다","광고성 후기가 많아 믿기 어려움, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","믿을 수 있는 맛집·숙소 후기, 현재 위치 주변의 볼거리 추천","아이 동반이라 믿을 수 있는 식당 후기가 중요한데 광고가 너무 많아요."],["50대","가족 (아이 동반 포함)","네이버·구글 블로그와 후기, 가족·지인의 추천","렌터카","이동과 교통 (배차 간격, 주차, 택시 잡기), 길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함)","거의 없다","보통이다","앱이 너무 많아 하나하나 확인하기 번거로움, 제주 지역 정보가 부족하거나 오래됨","현재 위치 주변의 볼거리 추천, 실시간 교통·혼잡도 안내","지도에 나오는 입장 시간이 실제와 달라서 헛걸음했어요."],["30대","가족 (아이 동반 포함)","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","렌터카","관광지 혼잡, 관광지의 이야기와 설명 부족","가끔 있다","알고 싶다","현재 위치와 날씨·시간에 맞는 추천이 없음, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","장소에 얽힌 이야기와 신화 해설, 이야기를 따라 걷는 체험형 게임","체험형 콘텐츠가 부족해요. 아이들이 지루해해서 중간에 카페로 도망갔습니다."],["50대","가족 (아이 동반 포함)","가족·지인의 추천, 관광안내소, 안내 책자","관광 투어 상품","이동과 교통 (배차 간격, 주차, 택시 잡기), 언어와 소통 (제주어, 외국어 안내)","거의 없다","보통이다","제주 지역 정보가 부족하거나 오래됨, 아쉬운 점 없음","실시간 교통·혼잡도 안내, 다국어 안내","부모님 모시고 투어 상품으로 다녔어요. 편하긴 한데 자유롭게 다니기 어려웠어요."],["40대","가족 (아이 동반 포함)","네이버·구글 블로그와 후기, 지도 앱의 리뷰","렌터카","예약과 대기 (웨이팅, 예약 방법), 관광지 혼잡","가끔 있다","보통이다","앱이 너무 많아 하나하나 확인하기 번거로움, 광고성 후기가 많아 믿기 어려움","현재 위치 주변의 볼거리 추천, 믿을 수 있는 맛집·숙소 후기","인기 장소는 주말에 예약 없이는 못 들어가요. 실시간 대기 현황이 보이면 좋겠습니다."],["50대","가족 (아이 동반 포함)","가족·지인의 추천, 네이버·구글 블로그와 후기","렌터카","관광지의 이야기와 설명 부족, 맛집·카페 정보를 믿기 어려움","자주 있다","알고 싶다","제주 지역 정보가 부족하거나 오래됨, 현재 위치와 날씨·시간에 맞는 추천이 없음","장소에 얽힌 이야기와 신화 해설, 현재 위치 주변의 볼거리 추천","제주 신화(설문대할망 등)를 아이에게 설명해주고 싶었는데 현장에 자료가 거의 없었어요."],["30대","혼자","인스타그램, 유튜브 등 SNS, 지도 앱의 리뷰","버스 등 대중교통","이동과 교통 (배차 간격, 주차, 택시 잡기), 길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함)","가끔 있다","알고 싶다","앱이 너무 많아 하나하나 확인하기 번거로움, 현재 위치와 날씨·시간에 맞는 추천이 없음","현재 위치 주변의 볼거리 추천, 실시간 교통·혼잡도 안내","뚜벅이 여행인데 버스 배차 간격이 너무 길어서 하루에 갈 수 있는 곳이 몇 곳 안 돼요. 실시간 버스·혼잡도 안내가 필요합니다."],["30대","혼자","네이버·구글 블로그와 후기, 지도 앱의 리뷰","버스 등 대중교통","이동과 교통 (배차 간격, 주차, 택시 잡기), 예약과 대기 (웨이팅, 예약 방법)","가끔 있다","매우 알고 싶다","광고성 후기가 많아 믿기 어려움, 앱이 너무 많아 하나하나 확인하기 번거로움","장소에 얽힌 이야기와 신화 해설, 현재 위치 주변의 볼거리 추천","혼자 다니면 장소 이야기를 읽을 시간이 많아서 오히려 알고 싶어요. 오디오 해설이 있으면 좋겠어요."],["40대","혼자","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","택시","맛집·카페 정보를 믿기 어려움, 예약과 대기 (웨이팅, 예약 방법)","거의 없다","보통이다","광고성 후기가 많아 믿기 어려움, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","믿을 수 있는 맛집·숙소 후기, 날씨에 맞춘 일정 추천","혼밥 가능한 식당 정보가 부족하고 후기를 믿기 어려워요."],["30대","혼자","인스타그램, 유튜브 등 SNS, 지도 앱의 리뷰","자전거·전동 킥보드","길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함), 날씨 변화에 맞춘 일정 변경","가끔 있다","알고 싶다","현재 위치와 날씨·시간에 맞는 추천이 없음, 앱이 너무 많아 하나하나 확인하기 번거로움","현재 위치 주변의 볼거리 추천, 날씨에 맞춘 일정 추천","자전거길 정보가 지도 앱에 잘 안 나와요. 길 찾기가 부정확해서 돌아간 적이 있어요."],["20대","혼자","인스타그램, 유튜브 등 SNS","버스 등 대중교통","이동과 교통 (배차 간격, 주차, 택시 잡기), 관광지 혼잡","가끔 있다","알고 싶다","현재 위치와 날씨·시간에 맞는 추천이 없음, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","실시간 교통·혼잡도 안내, 이야기를 따라 걷는 체험형 게임","학교 방학에 혼자 왔어요. 대중교통 환승이 어려웠어요."],["60대 이상","혼자","네이버·구글 블로그와 후기, 관광안내소, 안내 책자","버스 등 대중교통","이동과 교통 (배차 간격, 주차, 택시 잡기), 언어와 소통 (제주어, 외국어 안내)","가끔 있다","알고 싶다","제주 지역 정보가 부족하거나 오래됨, 앱이 너무 많아 하나하나 확인하기 번거로움","실시간 교통·혼잡도 안내, 다국어 안내","나이가 들수록 글씨 작은 앱이 불편해요. 크고 단순한 화면이면 좋겠어요."],["20대","혼자","인스타그램, 유튜브 등 SNS, 기타","버스 등 대중교통","언어와 소통 (제주어, 외국어 안내), 길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함)","자주 있다","매우 알고 싶다","제주 지역 정보가 부족하거나 오래됨, 앱이 너무 많아 하나하나 확인하기 번거로움","다국어 안내, 장소에 얽힌 이야기와 신화 해설","I could not read most signs and the bus app was only in Korean. A multilingual guide with the story of each place would help a lot."],["30대","연인 또는 부부","인스타그램, 유튜브 등 SNS, 지도 앱의 리뷰","렌터카","언어와 소통 (제주어, 외국어 안내), 관광지의 이야기와 설명 부족","자주 있다","매우 알고 싶다","제주 지역 정보가 부족하거나 오래됨, 현재 위치와 날씨·시간에 맞는 추천이 없음","다국어 안내, 장소에 얽힌 이야기와 신화 해설","Beautiful island, but at many sites there was no English explanation. We just took photos. I want to know the legends behind them."],["30대","친구","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","택시","언어와 소통 (제주어, 외국어 안내), 예약과 대기 (웨이팅, 예약 방법)","가끔 있다","알고 싶다","제주 지역 정보가 부족하거나 오래됨, 현재 위치와 날씨·시간에 맞는 추천이 없음","다국어 안내, 믿을 수 있는 맛집·숙소 후기","Hard to book restaurants without a Korean phone number. Need an app in English or Chinese that works for tourists."],["20대","혼자","인스타그램, 유튜브 등 SNS, 기타","버스 등 대중교통","언어와 소통 (제주어, 외국어 안내), 이동과 교통 (배차 간격, 주차, 택시 잡기)","자주 있다","알고 싶다","앱이 너무 많아 하나하나 확인하기 번거로움, 제주 지역 정보가 부족하거나 오래됨","다국어 안내, 실시간 교통·혼잡도 안내","Taxi drivers did not speak English and I could not use the Korean taxi app. Real-time bus info in English please!"],["40대","가족 (아이 동반 포함)","네이버·구글 블로그와 후기, 지도 앱의 리뷰","렌터카","언어와 소통 (제주어, 외국어 안내), 관광지의 이야기와 설명 부족","가끔 있다","매우 알고 싶다","제주 지역 정보가 부족하거나 오래됨, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","다국어 안내, 장소에 얽힌 이야기와 신화 해설","We are visiting from Japan with kids. 日本語の案内があれば嬉しいです。 Story-based walking games would be great for children."],["30대","연인 또는 부부","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","택시","길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함), 언어와 소통 (제주어, 외국어 안내)","가끔 있다","알고 싶다","제주 지역 정보가 부족하거나 오래됨, 현재 위치와 날씨·시간에 맞는 추천이 없음","현재 위치 주변의 볼거리 추천, 다국어 안내","旅行中、地図アプリが不正確で迷いました。中国語・日本語の案内があると助かります。"],["20대","친구","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","렌터카","맛집·카페 정보를 믿기 어려움, 예약과 대기 (웨이팅, 예약 방법)","가끔 있다","알고 싶다","광고성 후기가 많아 믿기 어려움, 앱이 너무 많아 하나하나 확인하기 번거로움","믿을 수 있는 맛집·숙소 후기, 현재 위치 주변의 볼거리 추천","친구들이랑 맛집 투어 했는데 웨이팅 때문에 시간을 너무 썼어요."],["30대","친구","인스타그램, 유튜브 등 SNS, 지도 앱의 리뷰","렌터카","이동과 교통 (배차 간격, 주차, 택시 잡기), 관광지 혼잡","가끔 있다","알고 싶다","현재 위치와 날씨·시간에 맞는 추천이 없음, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","실시간 교통·혼잡도 안내, 이야기를 따라 걷는 체험형 게임","오름 올라갔는데 사람이 너무 많았어요. 혼잡도 알려주면 좋겠어요."],["30대","친구","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","렌터카","날씨 변화에 맞춘 일정 변경, 관광지의 이야기와 설명 부족","자주 있다","매우 알고 싶다","현재 위치와 날씨·시간에 맞는 추천이 없음, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","날씨에 맞춘 일정 추천, 장소에 얽힌 이야기와 신화 해설","날씨 때문에 계획 다 바뀌고, 실내에서도 갈 만한 문화 장소가 어딘지 잘 몰랐어요."],["40대","친구","네이버·구글 블로그와 후기, 지도 앱의 리뷰","택시","길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함), 맛집·카페 정보를 믿기 어려움","거의 없다","보통이다","광고성 후기가 많아 믿기 어려움, 제주 지역 정보가 부족하거나 오래됨","믿을 수 있는 맛집·숙소 후기, 현재 위치 주변의 볼거리 추천","후기에 광고가 너무 많아요."],["50대","친구","네이버·구글 블로그와 후기, 가족·지인의 추천","렌터카","예약과 대기 (웨이팅, 예약 방법), 이동과 교통 (배차 간격, 주차, 택시 잡기)","거의 없다","보통이다","제주 지역 정보가 부족하거나 오래됨, 앱이 너무 많아 하나하나 확인하기 번거로움","현재 위치 주변의 볼거리 추천, 실시간 교통·혼잡도 안내","동창들이랑 왔어요. 단체 예약이 어려웠고 이동하기 불편했어요."],["20대","친구","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","자전거·전동 킥보드","날씨 변화에 맞춘 일정 변경, 이동과 교통 (배차 간격, 주차, 택시 잡기)","가끔 있다","알고 싶다","현재 위치와 날씨·시간에 맞는 추천이 없음, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","날씨에 맞춘 일정 추천, 이야기를 따라 걷는 체험형 게임","전동 킥보드로 다니다 비 와서 곤란했어요."],["30대","친구","인스타그램, 유튜브 등 SNS, 지도 앱의 리뷰","렌터카","관광지의 이야기와 설명 부족, 관광지 혼잡","자주 있다","알고 싶다","제주 지역 정보가 부족하거나 오래됨, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","장소에 얽힌 이야기와 신화 해설, 이야기를 따라 걷는 체험형 게임","친구가 제주 신화 덕후라서 같이 다녔는데, 앱에서는 이런 정보를 찾을 수가 없었어요."],["40대","친구","지도 앱의 리뷰, 인스타그램, 유튜브 등 SNS","렌터카","길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함), 관광지 혼잡","가끔 있다","보통이다","앱이 너무 많아 하나하나 확인하기 번거로움, 현재 위치와 날씨·시간에 맞는 추천이 없음","현재 위치 주변의 볼거리 추천, 날씨에 맞춘 일정 추천","네비가 알려주는 주차장이 실제로는 없었어요."],["30대","친구","인스타그램, 유튜브 등 SNS, 네이버·구글 블로그와 후기","렌터카","맛집·카페 정보를 믿기 어려움, 예약과 대기 (웨이팅, 예약 방법)","가끔 있다","알고 싶다","광고성 후기가 많아 믿기 어려움, 현재 위치와 날씨·시간에 맞는 추천이 없음","믿을 수 있는 맛집·숙소 후기, 날씨에 맞춘 일정 추천","리뷰가 다 비슷비슷해서 진짜 현지인 맛집을 찾기 어려워요."],["40대","직장 동료·단체","가족·지인의 추천, 관광안내소, 안내 책자","관광 투어 상품","이동과 교통 (배차 간격, 주차, 택시 잡기), 예약과 대기 (웨이팅, 예약 방법)","거의 없다","보통이다","제주 지역 정보가 부족하거나 오래됨, 앱이 너무 많아 하나하나 확인하기 번거로움","실시간 교통·혼잡도 안내, 현재 위치 주변의 볼거리 추천","워크숍으로 왔어요. 단체 이동과 예약이 가장 어려웠어요."],["50대","직장 동료·단체","가족·지인의 추천, 네이버·구글 블로그와 후기","택시","예약과 대기 (웨이팅, 예약 방법), 관광지 혼잡","거의 없다","별로 알고 싶지 않다","앱이 너무 많아 하나하나 확인하기 번거로움, 아쉬운 점 없음","실시간 교통·혼잡도 안내, 믿을 수 있는 맛집·숙소 후기","점심 식당 예약이 힘들었습니다."],["40대","직장 동료·단체","네이버·구글 블로그와 후기, 가족·지인의 추천","관광 투어 상품","날씨 변화에 맞춘 일정 변경, 관광지의 이야기와 설명 부족","가끔 있다","알고 싶다","제주 지역 정보가 부족하거나 오래됨, 현재 위치와 날씨·시간에 맞는 추천이 없음","날씨에 맞춘 일정 추천, 장소에 얽힌 이야기와 신화 해설","비가 와서 일정이 취소됐고 대체할 장소 추천이 없었어요. 투어 가이드 설명은 좋았지만 개인 여행 때는 설명이 부족해요."],["50대","직장 동료·단체","가족·지인의 추천, 기타","관광 투어 상품","특별히 불편한 점 없음","거의 없다","별로 알고 싶지 않다","아쉬운 점 없음","날씨에 맞춘 일정 추천, 믿을 수 있는 맛집·숙소 후기","투어라서 크게 불편한 건 없었습니다."],["60대 이상","연인 또는 부부","가족·지인의 추천, 관광안내소, 안내 책자","렌터카","길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함), 언어와 소통 (제주어, 외국어 안내)","가끔 있다","매우 알고 싶다","제주 지역 정보가 부족하거나 오래됨, 앱이 너무 많아 하나하나 확인하기 번거로움","장소에 얽힌 이야기와 신화 해설, 다국어 안내","지도 앱이 복잡해서 아내가 길을 못 찾았어요. 글씨가 크고 목소리로 설명해주면 좋겠어요."],["60대 이상","연인 또는 부부","가족·지인의 추천, 관광안내소, 안내 책자","택시","이동과 교통 (배차 간격, 주차, 택시 잡기), 길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함)","거의 없다","알고 싶다","제주 지역 정보가 부족하거나 오래됨, 앱이 너무 많아 하나하나 확인하기 번거로움","장소에 얽힌 이야기와 신화 해설, 실시간 교통·혼잡도 안내","택시 잡기가 어렵고, 가는 곳마다 역사 이야기를 들을 수 있다면 좋겠습니다."],["60대 이상","연인 또는 부부","관광안내소, 안내 책자, 가족·지인의 추천","관광 투어 상품","관광지의 이야기와 설명 부족, 관광지 혼잡","가끔 있다","매우 알고 싶다","앱이 너무 많아 하나하나 확인하기 번거로움, 현재 위치와 날씨·시간에 맞는 추천이 없음","장소에 얽힌 이야기와 신화 해설, 현재 위치 주변의 볼거리 추천","제주 4·3, 해녀 문화 같은 이야기를 현장에서 제대로 듣고 싶었어요."],["50대","친구","가족·지인의 추천, 지도 앱의 리뷰","렌터카","이동과 교통 (배차 간격, 주차, 택시 잡기), 관광지 혼잡","거의 없다","보통이다","현재 위치와 날씨·시간에 맞는 추천이 없음, 보는 것 말고 직접 즐기거나 체험할 거리가 없음","현재 위치 주변의 볼거리 추천, 실시간 교통·혼잡도 안내","오랜 친구들과 왔어요. 사람 많은 곳을 피해서 갈 수 있는 정보가 필요해요."],["60대 이상","혼자","관광안내소, 안내 책자, 네이버·구글 블로그와 후기","버스 등 대중교통","이동과 교통 (배차 간격, 주차, 택시 잡기), 예약과 대기 (웨이팅, 예약 방법)","거의 없다","알고 싶다","앱이 너무 많아 하나하나 확인하기 번거로움, 제주 지역 정보가 부족하거나 오래됨","실시간 교통·혼잡도 안내, 다국어 안내","혼자 왔고 대중교통을 이용했습니다. 앱이 너무 많아서 어렵습니다."],["60대 이상","가족 (아이 동반 포함)","가족·지인의 추천, 네이버·구글 블로그와 후기","렌터카","관광지의 이야기와 설명 부족, 예약과 대기 (웨이팅, 예약 방법)","가끔 있다","매우 알고 싶다","제주 지역 정보가 부족하거나 오래됨, 현재 위치와 날씨·시간에 맞는 추천이 없음","장소에 얽힌 이야기와 신화 해설, 현재 위치 주변의 볼거리 추천","손주들과 왔는데 설명판 글씨가 작고 이해하기 어려웠어요."]];            // [Q1..Q10] × 50
-const N = ROWS.length;
-const PAL = ['#0f8b8d','#ee8c3a','#3d6fb6','#c8547a','#7a9a3a','#8a6bbf','#b9a24a'];
+/* 응답 원본: [타임스탬프(엑셀 일련번호), Q1 … Q10] */
+const HEADERS = ["타임스탬프","Q1. 제주 여행을 주로 누구와 함께 하시나요?","Q2. 최근 3년 이내 제주 방문 횟수는 어떻게 되나요?","Q3. 제주 신화를 얼마나 알고 계신가요?","Q4. 여행지에서 그 장소의 유래나 이야기를 알게 되면 여행이 더 기억에 남는다고 생각하시나요?","Q5. 위 서비스 소개를 보셨을 때, 이 게임을 여행 중에 직접 해 보고 싶으신가요?","Q6. 가장 해 보고 싶은 신화를 골라 주세요. (최대 2개)","Q7. 장마다 재료를 찾고 신물을 만드는 \u0027과업\u0027이 있다면 어떠신가요?","Q8. 이야기의 결말에 대해 어느 쪽이 더 끌리시나요?","Q9. 아래 추가 기능 중 가장 끌리는 것 2가지를 골라 주세요.","Q10. 이 게임에서 가장 기대되는 점, 또는 걱정되는 점을 자유롭게 적어 주세요.** (주관식)"];
+const RAW = [[46371.693189583333,"혼자","2~3회","이름만 들어 봤다 (설문대할망 등)","매우 그렇다","해 보고 싶다","백주또 (제주 당신의 어머니 신), 자청비 (사랑과 모험 끝에 농경신이 된 여신)","과업은 있되 간단하고 짧았으면 좋겠다","내 선택에 따라 결말이 달라지는 이야기","내가 걸어온 선택 기록 타임라인","밤길에 쓰는 경우 안전한 코스 안내도 같이 있었으면 해요."],[46371.6932121412,"연인·부부","방문한 적 없음 (여행 계획 있음)","이름만 들어 봤다 (설문대할망 등)","보통이다","해 보고 싶다","백주또 (제주 당신의 어머니 신)","잘 모르겠다","내 선택에 따라 결말이 달라지는 이야기","내가 걸어온 선택 기록 타임라인","배터리가 빨리 닳을까 봐 걱정돼요."],[46371.69322666667,"친구·지인","4회 이상","이름만 들어 봤다 (설문대할망 등)","보통이다","보통이다","자청비 (사랑과 모험 끝에 농경신이 된 여신), 영등할망 (바람의 여신, 바다와 해녀를 지킴)","잘 모르겠다","상관없다","신의 목소리 음성 대사, 제주어 모드","단체로 같이 플레이할 수 있는 모드가 있으면 좋겠어요."],[46371.693241261572,"연인·부부","1회","전혀 모른다","매우 그렇다","해 보고 싶다","삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움)","과업은 있되 간단하고 짧았으면 좋겠다","상관없다","제휴 상점·식당 방문 보상","제주 신화를 처음 들어 봐서 기대돼요. 간단한 소개부터 해 주면 좋겠어요."],[46371.693256087965,"혼자","방문한 적 없음 (여행 계획 있음)","전혀 모른다","보통이다","꼭 해 보고 싶다","백주또 (제주 당신의 어머니 신)","과업이 있으면 더 재미있을 것 같다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","축제 연계 한정 스토리","한국어를 잘 몰라서 다국어 지원이 꼭 필요해요. 번역이 자연스러웠으면 좋겠습니다."],[46371.693270370371,"연인·부부","4회 이상","1~2개 이야기를 안다","매우 그렇다","해 보고 싶다","삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움), 설문대할망 (한라산과 오름을 만든 거인 여신)","과업은 있되 간단하고 짧았으면 좋겠다","원작 신화의 결말을 그대로 따라가는 이야기","내가 걸어온 선택 기록 타임라인","원작 신화를 왜곡하지 않고 잘 전해 주면 좋겠습니다."],[46371.693285127316,"가족(성인 위주)","1회","이름만 들어 봤다 (설문대할망 등)","그렇다","별로 해 보고 싶지 않다","삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움)","잘 모르겠다","내 선택에 따라 결말이 달라지는 이야기","엔딩 후 나만의 본풀이 그림책·영상","길 안내와 이야기가 같이 나오면 편하겠어요."],[46371.693298888888,"연인·부부","방문한 적 없음 (여행 계획 있음)","이름만 들어 봤다 (설문대할망 등)","그렇다","해 보고 싶다","자청비 (사랑과 모험 끝에 농경신이 된 여신), 설문대할망 (한라산과 오름을 만든 거인 여신)","과업 없이 이야기 선택만 즐기고 싶다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","날씨·시간대에 따라 달라지는 장면",""],[46371.693312881944,"연인·부부","방문한 적 없음 (여행 계획 있음)","전혀 모른다","그렇다","꼭 해 보고 싶다","삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움), 백주또 (제주 당신의 어머니 신)","과업은 있되 간단하고 짧았으면 좋겠다","상관없다","축제 연계 한정 스토리","한국어를 잘 몰라서 다국어 지원이 꼭 필요해요. 번역이 자연스러웠으면 좋겠습니다."],[46371.693327233792,"친구·지인","1회","전혀 모른다","매우 그렇다","꼭 해 보고 싶다","자청비 (사랑과 모험 끝에 농경신이 된 여신), 삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움)","과업은 있되 간단하고 짧았으면 좋겠다","내 선택에 따라 결말이 달라지는 이야기","신의 목소리 음성 대사, 제주어 모드","한국어를 잘 몰라서 다국어 지원이 꼭 필요해요. 번역이 자연스러웠으면 좋겠습니다."],[46371.693343125,"혼자","방문한 적 없음 (여행 계획 있음)","이름만 들어 봤다 (설문대할망 등)","그렇다","보통이다","설문대할망 (한라산과 오름을 만든 거인 여신), 자청비 (사랑과 모험 끝에 농경신이 된 여신)","과업이 있으면 더 재미있을 것 같다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","신의 목소리 음성 대사, 제주어 모드","제주어 음성이 기대됩니다!"],[46371.693360381949,"가족(아이 동반)","방문한 적 없음 (여행 계획 있음)","이름만 들어 봤다 (설문대할망 등)","그렇다","해 보고 싶다","영등할망 (바람의 여신, 바다와 해녀를 지킴)","과업은 있되 간단하고 짧았으면 좋겠다","내 선택에 따라 결말이 달라지는 이야기","엔딩 후 나만의 본풀이 그림책·영상","화면만 보느라 풍경을 놓칠까 걱정돼요."],[46371.693374988427,"혼자","방문한 적 없음 (여행 계획 있음)","3개 이상 이야기를 안다","그렇다","해 보고 싶다","삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움), 영등할망 (바람의 여신, 바다와 해녀를 지킴)","과업은 있되 간단하고 짧았으면 좋겠다","내 선택에 따라 결말이 달라지는 이야기","날씨·시간대에 따라 달라지는 장면","제주어 음성이 기대됩니다!"],[46371.693388784726,"친구·지인","2~3회","이름만 들어 봤다 (설문대할망 등)","그렇다","해 보고 싶다","자청비 (사랑과 모험 끝에 농경신이 된 여신), 백주또 (제주 당신의 어머니 신)","잘 모르겠다","내 선택에 따라 결말이 달라지는 이야기","신의 목소리 음성 대사, 제주어 모드","제휴 식당 보상이 있으면 코스 짜기 쉬울 것 같아요."],[46371.693403090278,"가족(아이 동반)","1회","전혀 모른다","그렇다","보통이다","설문대할망 (한라산과 오름을 만든 거인 여신), 삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움)","과업은 있되 간단하고 짧았으면 좋겠다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","신 카드 수집과 도감","체험학습 느낌이라 아이와 함께 하기 좋아 보여요."],[46371.693417106479,"연인·부부","1회","이름만 들어 봤다 (설문대할망 등)","그렇다","해 보고 싶다","영등할망 (바람의 여신, 바다와 해녀를 지킴)","과업은 있되 간단하고 짧았으면 좋겠다","내 선택에 따라 결말이 달라지는 이야기","축제 연계 한정 스토리","커플끼리 같이 선택하면서 이야기가 갈리는 게 재밌을 것 같아요."],[46371.693431238426,"친구·지인","4회 이상","전혀 모른다","그렇다","해 보고 싶다","영등할망 (바람의 여신, 바다와 해녀를 지킴), 자청비 (사랑과 모험 끝에 농경신이 된 여신)","잘 모르겠다","내 선택에 따라 결말이 달라지는 이야기","축제 연계 한정 스토리","제휴 식당 보상이 있으면 코스 짜기 쉬울 것 같아요."],[46371.693444756944,"가족(성인 위주)","2~3회","3개 이상 이야기를 안다","보통이다","꼭 해 보고 싶다","설문대할망 (한라산과 오름을 만든 거인 여신)","잘 모르겠다","상관없다","날씨·시간대에 따라 달라지는 장면","길 안내와 이야기가 같이 나오면 편하겠어요."],[46371.693458518523,"친구·지인","1회","이름만 들어 봤다 (설문대할망 등)","보통이다","해 보고 싶다","영등할망 (바람의 여신, 바다와 해녀를 지킴)","잘 모르겠다","상관없다","제휴 상점·식당 방문 보상","인스타에 올릴 만한 결과 화면이 있으면 좋겠어요."],[46371.693476215281,"연인·부부","2~3회","3개 이상 이야기를 안다","그렇다","해 보고 싶다","자청비 (사랑과 모험 끝에 농경신이 된 여신)","잘 모르겠다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","내가 걸어온 선택 기록 타임라인",""],[46371.6934896412,"친구·지인","2~3회","이름만 들어 봤다 (설문대할망 등)","그렇다","보통이다","영등할망 (바람의 여신, 바다와 해녀를 지킴)","과업은 있되 간단하고 짧았으면 좋겠다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","축제 연계 한정 스토리","친구들끼리 누가 더 신 카드를 모으나 내기하면 재밌을 듯!"],[46371.693503483795,"혼자","4회 이상","전혀 모른다","그렇다","해 보고 싶다","삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움), 설문대할망 (한라산과 오름을 만든 거인 여신)","과업은 있되 간단하고 짧았으면 좋겠다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","내가 걸어온 선택 기록 타임라인","신화 해설이 너무 길면 지루할 것 같아요. 짧게 끊어 주세요."],[46371.693517719905,"가족(아이 동반)","4회 이상","전혀 모른다","그렇다","해 보고 싶다","영등할망 (바람의 여신, 바다와 해녀를 지킴)","과업은 있되 간단하고 짧았으면 좋겠다","내 선택에 따라 결말이 달라지는 이야기","신 카드 수집과 도감","화면만 보느라 풍경을 놓칠까 걱정돼요."],[46371.69353167824,"가족(성인 위주)","2~3회","3개 이상 이야기를 안다","보통이다","해 보고 싶다","설문대할망 (한라산과 오름을 만든 거인 여신), 삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움)","과업 없이 이야기 선택만 즐기고 싶다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","축제 연계 한정 스토리","제주에 자주 오는데 몰랐던 이야기를 알 수 있어 좋을 듯합니다."],[46371.69354699074,"가족(아이 동반)","4회 이상","이름만 들어 봤다 (설문대할망 등)","그렇다","보통이다","백주또 (제주 당신의 어머니 신)","과업이 있으면 더 재미있을 것 같다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","제휴 상점·식당 방문 보상","운전 중에는 쓸 수 없으니 이동 중 음성으로 들을 수 있으면 좋겠어요."],[46371.6935615625,"가족(아이 동반)","2~3회","이름만 들어 봤다 (설문대할망 등)","그렇다","해 보고 싶다","영등할망 (바람의 여신, 바다와 해녀를 지킴), 설문대할망 (한라산과 오름을 만든 거인 여신)","과업은 있되 간단하고 짧았으면 좋겠다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","신 카드 수집과 도감","아이 나이에 맞는 쉬운 말 모드가 있으면 좋겠어요."],[46371.693575138888,"가족(성인 위주)","2~3회","전혀 모른다","그렇다","별로 해 보고 싶지 않다","자청비 (사랑과 모험 끝에 농경신이 된 여신), 백주또 (제주 당신의 어머니 신)","잘 모르겠다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","신 카드 수집과 도감","부모님도 함께 쓸 수 있게 글씨가 크고 조작이 쉬웠으면 좋겠습니다."],[46371.693589907409,"가족(아이 동반)","방문한 적 없음 (여행 계획 있음)","이름만 들어 봤다 (설문대할망 등)","그렇다","보통이다","자청비 (사랑과 모험 끝에 농경신이 된 여신)","과업은 있되 간단하고 짧았으면 좋겠다","내 선택에 따라 결말이 달라지는 이야기","엔딩 후 나만의 본풀이 그림책·영상","아이 나이에 맞는 쉬운 말 모드가 있으면 좋겠어요."],[46371.693603946755,"연인·부부","방문한 적 없음 (여행 계획 있음)","전혀 모른다","매우 그렇다","꼭 해 보고 싶다","삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움)","과업은 있되 간단하고 짧았으면 좋겠다","내 선택에 따라 결말이 달라지는 이야기","내가 걸어온 선택 기록 타임라인","한국어를 잘 몰라서 다국어 지원이 꼭 필요해요. 번역이 자연스러웠으면 좋겠습니다."],[46371.693617442128,"혼자","4회 이상","이름만 들어 봤다 (설문대할망 등)","매우 그렇다","꼭 해 보고 싶다","자청비 (사랑과 모험 끝에 농경신이 된 여신)","과업 없이 이야기 선택만 즐기고 싶다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","신 카드 수집과 도감","혼자 걷는 여행에 이야기 동행이 생기는 느낌이라 기대돼요."],[46371.693631145834,"연인·부부","1회","1~2개 이야기를 안다","보통이다","해 보고 싶다","설문대할망 (한라산과 오름을 만든 거인 여신)","과업이 있으면 더 재미있을 것 같다","내 선택에 따라 결말이 달라지는 이야기","축제 연계 한정 스토리","오름 올라가면서 신화 이야기 듣는 거 낭만적일 듯해요."],[46371.693645300926,"연인·부부","4회 이상","이름만 들어 봤다 (설문대할망 등)","매우 그렇다","보통이다","설문대할망 (한라산과 오름을 만든 거인 여신)","잘 모르겠다","내 선택에 따라 결말이 달라지는 이야기","날씨·시간대에 따라 달라지는 장면","원작 신화를 왜곡하지 않고 잘 전해 주면 좋겠습니다."],[46371.693666724532,"친구·지인","1회","1~2개 이야기를 안다","그렇다","해 보고 싶다","자청비 (사랑과 모험 끝에 농경신이 된 여신), 삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움)","잘 모르겠다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","날씨·시간대에 따라 달라지는 장면","인스타에 올릴 만한 결과 화면이 있으면 좋겠어요."],[46371.693680856479,"연인·부부","1회","전혀 모른다","그렇다","해 보고 싶다","자청비 (사랑과 모험 끝에 농경신이 된 여신)","과업이 있으면 더 재미있을 것 같다","상관없다","날씨·시간대에 따라 달라지는 장면","배터리가 빨리 닳을까 봐 걱정돼요."],[46371.693698090283,"가족(성인 위주)","2~3회","1~2개 이야기를 안다","매우 그렇다","보통이다","삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움), 백주또 (제주 당신의 어머니 신)","과업은 있되 간단하고 짧았으면 좋겠다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","내가 걸어온 선택 기록 타임라인",""],[46371.693711168977,"연인·부부","1회","이름만 들어 봤다 (설문대할망 등)","매우 그렇다","보통이다","영등할망 (바람의 여신, 바다와 해녀를 지킴), 자청비 (사랑과 모험 끝에 농경신이 된 여신)","과업이 있으면 더 재미있을 것 같다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","엔딩 후 나만의 본풀이 그림책·영상","결말이 달라지면 다시 하고 싶을 것 같아요. 둘이 다른 선택하면 더 재밌겠네요."],[46371.693724965276,"연인·부부","2~3회","이름만 들어 봤다 (설문대할망 등)","그렇다","해 보고 싶다","영등할망 (바람의 여신, 바다와 해녀를 지킴), 자청비 (사랑과 모험 끝에 농경신이 된 여신)","과업이 있으면 더 재미있을 것 같다","내 선택에 따라 결말이 달라지는 이야기","제휴 상점·식당 방문 보상","커플끼리 같이 선택하면서 이야기가 갈리는 게 재밌을 것 같아요."],[46371.693738425922,"친구·지인","2~3회","이름만 들어 봤다 (설문대할망 등)","그렇다","해 보고 싶다","자청비 (사랑과 모험 끝에 농경신이 된 여신), 영등할망 (바람의 여신, 바다와 해녀를 지킴)","과업이 있으면 더 재미있을 것 같다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","신 카드 수집과 도감",""],[46371.693752418985,"연인·부부","2~3회","전혀 모른다","보통이다","꼭 해 보고 싶다","자청비 (사랑과 모험 끝에 농경신이 된 여신)","과업은 있되 간단하고 짧았으면 좋겠다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","제휴 상점·식당 방문 보상","결말이 달라지면 다시 하고 싶을 것 같아요. 둘이 다른 선택하면 더 재밌겠네요."],[46371.69376625,"혼자","방문한 적 없음 (여행 계획 있음)","이름만 들어 봤다 (설문대할망 등)","매우 그렇다","해 보고 싶다","삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움), 영등할망 (바람의 여신, 바다와 해녀를 지킴)","과업이 있으면 더 재미있을 것 같다","내 선택에 따라 결말이 달라지는 이야기","신 카드 수집과 도감","신화 해설이 너무 길면 지루할 것 같아요. 짧게 끊어 주세요."],[46371.693779155088,"가족(아이 동반)","2~3회","전혀 모른다","매우 그렇다","해 보고 싶다","영등할망 (바람의 여신, 바다와 해녀를 지킴), 설문대할망 (한라산과 오름을 만든 거인 여신)","과업이 있으면 더 재미있을 것 같다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","엔딩 후 나만의 본풀이 그림책·영상",""],[46371.693792268517,"연인·부부","1회","이름만 들어 봤다 (설문대할망 등)","보통이다","꼭 해 보고 싶다","영등할망 (바람의 여신, 바다와 해녀를 지킴)","과업이 있으면 더 재미있을 것 같다","내 선택에 따라 결말이 달라지는 이야기","날씨·시간대에 따라 달라지는 장면","배터리가 빨리 닳을까 봐 걱정돼요."],[46371.693805925926,"혼자","방문한 적 없음 (여행 계획 있음)","1~2개 이야기를 안다","매우 그렇다","해 보고 싶다","영등할망 (바람의 여신, 바다와 해녀를 지킴), 삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움)","과업은 있되 간단하고 짧았으면 좋겠다","내 선택에 따라 결말이 달라지는 이야기","날씨·시간대에 따라 달라지는 장면",""],[46371.693819560183,"혼자","방문한 적 없음 (여행 계획 있음)","전혀 모른다","매우 그렇다","꼭 해 보고 싶다","자청비 (사랑과 모험 끝에 농경신이 된 여신)","잘 모르겠다","상관없다","내가 걸어온 선택 기록 타임라인","Offline mode would be useful because roaming data is expensive."],[46371.693833321755,"혼자","2~3회","이름만 들어 봤다 (설문대할망 등)","그렇다","해 보고 싶다","백주또 (제주 당신의 어머니 신)","과업이 있으면 더 재미있을 것 같다","원작 신화의 결말을 그대로 따라가는 이야기","날씨·시간대에 따라 달라지는 장면","선택 기록이 남아서 여행 일기처럼 볼 수 있으면 좋겠어요."],[46371.693846759255,"연인·부부","1회","1~2개 이야기를 안다","보통이다","보통이다","자청비 (사랑과 모험 끝에 농경신이 된 여신)","과업은 있되 간단하고 짧았으면 좋겠다","내 선택에 따라 결말이 달라지는 이야기","엔딩 후 나만의 본풀이 그림책·영상","데이트 코스로 쓸 수 있으면 좋겠어요. 사진 찍기 좋은 장소 연계 기대됩니다."],[46371.693860763888,"가족(아이 동반)","방문한 적 없음 (여행 계획 있음)","전혀 모른다","매우 그렇다","보통이다","백주또 (제주 당신의 어머니 신)","과업은 있되 간단하고 짧았으면 좋겠다","큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기","날씨·시간대에 따라 달라지는 장면","화면만 보느라 풍경을 놓칠까 걱정돼요."],[46371.693874236109,"친구·지인","4회 이상","전혀 모른다","보통이다","꼭 해 보고 싶다","삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움)","과업 없이 이야기 선택만 즐기고 싶다","내 선택에 따라 결말이 달라지는 이야기","날씨·시간대에 따라 달라지는 장면","친구들끼리 누가 더 신 카드를 모으나 내기하면 재밌을 듯!"],[46371.693889027782,"친구·지인","2~3회","이름만 들어 봤다 (설문대할망 등)","매우 그렇다","보통이다","백주또 (제주 당신의 어머니 신), 영등할망 (바람의 여신, 바다와 해녀를 지킴)","과업 없이 이야기 선택만 즐기고 싶다","상관없다","신 카드 수집과 도감","제휴 식당 보상이 있으면 코스 짜기 쉬울 것 같아요."],[46371.693904097221,"가족(성인 위주)","방문한 적 없음 (여행 계획 있음)","1~2개 이야기를 안다","보통이다","보통이다","자청비 (사랑과 모험 끝에 농경신이 된 여신)","과업이 있으면 더 재미있을 것 같다","상관없다","내가 걸어온 선택 기록 타임라인",""]];
 
-const OPT = {
-  q1:['10대','20대','30대','40대','50대','60대 이상'],
-  q2:['혼자','가족 (아이 동반 포함)','연인 또는 부부','친구','직장 동료·단체'],
-  q3:['인스타그램, 유튜브 등 SNS','네이버·구글 블로그와 후기','지도 앱의 리뷰','가족·지인의 추천','관광안내소, 안내 책자','기타'],
-  q4:['렌터카','택시','버스 등 대중교통','자전거·전동 킥보드','관광 투어 상품'],
-  q5:['이동과 교통 (배차 간격, 주차, 택시 잡기)','길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함)','맛집·카페 정보를 믿기 어려움','예약과 대기 (웨이팅, 예약 방법)','날씨 변화에 맞춘 일정 변경','관광지 혼잡','언어와 소통 (제주어, 외국어 안내)','관광지의 이야기와 설명 부족','특별히 불편한 점 없음'],
-  q6:['자주 있다','가끔 있다','거의 없다','전혀 없다'],
-  q7:['매우 알고 싶다','알고 싶다','보통이다','별로 알고 싶지 않다','전혀 알고 싶지 않다'],
-  q8:['제주 지역 정보가 부족하거나 오래됨','광고성 후기가 많아 믿기 어려움','앱이 너무 많아 하나하나 확인하기 번거로움','현재 위치와 날씨·시간에 맞는 추천이 없음','보는 것 말고 직접 즐기거나 체험할 거리가 없음','아쉬운 점 없음'],
-  q9:['현재 위치 주변의 볼거리 추천','날씨에 맞춘 일정 추천','실시간 교통·혼잡도 안내','장소에 얽힌 이야기와 신화 해설','이야기를 따라 걷는 체험형 게임','믿을 수 있는 맛집·숙소 후기','다국어 안내']
+/* ---------- 문항 정의 ---------- */
+const Q = {
+  1: { opts: ['혼자', '연인·부부', '가족(아이 동반)', '가족(성인 위주)', '친구·지인'] },
+  2: { opts: ['방문한 적 없음 (여행 계획 있음)', '1회', '2~3회', '4회 이상'] },
+  3: { opts: ['전혀 모른다', '이름만 들어 봤다 (설문대할망 등)', '1~2개 이야기를 안다', '3개 이상 이야기를 안다'] },
+  4: { opts: ['전혀 그렇지 않다', '그렇지 않다', '보통이다', '그렇다', '매우 그렇다'] },
+  5: { opts: ['전혀 해 보고 싶지 않다', '별로 해 보고 싶지 않다', '보통이다', '해 보고 싶다', '꼭 해 보고 싶다'] },
+  6: { multi: true, opts: ['설문대할망 (한라산과 오름을 만든 거인 여신)', '자청비 (사랑과 모험 끝에 농경신이 된 여신)',
+       '삼성신화 (땅에서 솟은 세 신인이 탐라국을 세움)', '영등할망 (바람의 여신, 바다와 해녀를 지킴)', '백주또 (제주 당신의 어머니 신)'] },
+  7: { opts: ['과업 없이 이야기 선택만 즐기고 싶다', '과업이 있으면 더 재미있을 것 같다', '과업은 있되 간단하고 짧았으면 좋겠다', '잘 모르겠다'] },
+  8: { opts: ['원작 신화의 결말을 그대로 따라가는 이야기', '내 선택에 따라 결말이 달라지는 이야기', '큰 줄거리는 원작대로, 장면 속 선택만 달라지는 이야기', '상관없다'] },
+  9: { multi: true, opts: ['신 카드 수집과 도감', '내가 걸어온 선택 기록 타임라인', '날씨·시간대에 따라 달라지는 장면', '축제 연계 한정 스토리',
+       '신의 목소리 음성 대사, 제주어 모드', '엔딩 후 나만의 본풀이 그림책·영상', '제휴 상점·식당 방문 보상', '다국어 지원'] }
 };
-// 표시용 짧은 라벨
-const SHORT = {
-  '이동과 교통 (배차 간격, 주차, 택시 잡기)':'이동·교통 (배차, 주차, 택시)',
-  '길 찾기와 지도 (위치가 헷갈림, 정보가 부정확함)':'길 찾기·지도 정보 부정확',
-  '언어와 소통 (제주어, 외국어 안내)':'언어·소통 (제주어, 외국어)',
-  '제주 지역 정보가 부족하거나 오래됨':'제주 지역 정보 부족·오래됨',
-  '앱이 너무 많아 하나하나 확인하기 번거로움':'앱이 너무 많아 확인이 번거로움',
-  '현재 위치와 날씨·시간에 맞는 추천이 없음':'위치·날씨·시간 맞춤 추천 없음',
-  '보는 것 말고 직접 즐기거나 체험할 거리가 없음':'직접 체험할 거리가 없음',
-  '인스타그램, 유튜브 등 SNS':'SNS (인스타그램·유튜브)',
-  '가족 (아이 동반 포함)':'가족 (아이 동반)'
-};
-const sh = s => SHORT[s] || s;
+const N = RAW.length;
+const col = i => RAW.map(r => String(r[i] == null ? '' : r[i]).trim());
+const P = n => Math.round(n / N * 100);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const short = s => s.replace(/\s*\(.*\)\s*$/, '');           // 괄호 설명 제거한 짧은 이름
+const qTitle = i => (HEADERS[i] || '').replace(/^Q\d+\.\s*/, '').replace(/\*+\s*\(주관식\)\s*$/, '').replace(/\*+$/, '').trim();
 
-// 집계: single=정확히 일치, multi=포함 여부
-const col = i => ROWS.map(r => r[i] || '');
-const countSingle = (i, opts) => opts.map(o => col(i).filter(v => v === o).length);
-const countMulti  = (i, opts) => opts.map(o => col(i).filter(v => v.includes(o)).length);
-const pct = n => Math.round(n / N * 100);
+/* ---------- 집계 ---------- */
+function tally(q) {
+  const def = Q[q], vals = col(q);
+  const items = def.opts.map(label => ({
+    label,
+    n: vals.filter(v => def.multi ? v.includes(label) : v === label).length
+  }));
+  return items;
+}
+const sum = (items, idxs) => idxs.reduce((s, i) => s + items[i].n, 0);
+const sortedDesc = items => items.slice().sort((a, b) => b.n - a.n);
 
-/* ---------- 차트 렌더러 ---------- */
-function hbar(labels, counts, color){
-  const max = Math.max(...counts);
-  return '<div class="hbar">' + labels.map((l,i) =>
-    `<div class="lab">${sh(l)}</div><div class="track"><div class="fill" style="width:${counts[i]/max*100}%;background:${color||''}"></div></div><div class="val">${counts[i]}명 (${pct(counts[i])}%)</div>`
-  ).join('') + '</div>';
-}
-function vbar(labels, counts){
-  const max = Math.max(...counts);
-  return '<div class="vbar">' + counts.map((c,i)=>
-    `<div class="col"><div class="num">${c}명 (${pct(c)}%)</div><div class="bar" style="height:${c/max*82}%;background:${PAL[i%PAL.length]}"></div></div>`).join('') +
-    '</div><div class="vlabels">' + labels.map(l=>`<div>${sh(l)}</div>`).join('') + '</div>';
-}
-function donut(labels, counts){
-  const total = counts.reduce((a,b)=>a+b,0), R=70, C=2*Math.PI*R;
-  let off = 0, arcs = '';
-  counts.forEach((c,i)=>{
-    const len = c/total*C;
-    arcs += `<circle r="${R}" cx="100" cy="100" fill="none" stroke="${PAL[i%PAL.length]}" stroke-width="34" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;
-    off += len;
-  });
-  const leg = labels.map((l,i)=>`<div><i style="background:${PAL[i%PAL.length]}"></i>${sh(l)}<span class="v">${counts[i]}명 (${pct(counts[i])}%)</span></div>`).join('');
-  return `<div class="donutbox"><svg viewBox="0 0 200 200" role="img" aria-label="원형 그래프">${arcs}<text x="100" y="105" text-anchor="middle" font-size="22" font-weight="700" fill="#1d2b2a">${total}명</text></svg><div class="legend">${leg}</div></div>`;
-}
-// 복수 선택 문항: 많은 순으로 정렬
-function sorted(opts, counts){
-  const idx = opts.map((_,i)=>i).sort((a,b)=>counts[b]-counts[a]);
-  return [idx.map(i=>opts[i]), idx.map(i=>counts[i])];
-}
+/* ---------- 그래프 조각 ---------- */
+const PALETTE = ['#f28c28', '#1f8a8a', '#f6c945', '#2b2f33', '#c9503c', '#8fb9a8', '#b58b5a', '#9aa4ad'];
+const LIKERT = ['#c9503c', '#e6a48a', '#d9d4c7', '#7fbfb3', '#1f8a8a'];
 
-/* ---------- 분석 문구 (집계 결과를 보고 작성) ---------- */
-const BLOCKS = [];
-function block(no, title, meta, chart, analysis){
-  BLOCKS.push(`<section class="q"><h2>${title}</h2><div class="meta">${meta}</div>${chart}<div class="analysis">${analysis}</div></section>`);
+function hbar(items, opt = {}) {
+  const max = Math.max(1, ...items.map(i => i.n));
+  return '<div class="hbar">' + items.map(i =>
+    `<div class="lab">${esc(opt.shorten ? short(i.label) : i.label)}</div>
+     <div class="track"><div class="fill ${opt.sea ? 'sea' : ''}" style="width:${i.n / max * 100}%"></div>
+     <span class="val">${i.n}명 (${P(i.n)}%)</span></div>`).join('') + '</div>';
 }
-
-// Q1
-{ const c = countSingle(0, OPT.q1);
-  block(1,'Q1. 연령대','단일 선택 · 응답 50명', vbar(OPT.q1,c),
-  '<b>20대·30대가 각 12명(24%)으로 가장 많고</b>, 40대 10명, 50대 9명, 60대 이상 6명 순입니다. 20~40대가 68%로 중심이며 10대는 1명뿐이라 청소년 의견은 거의 반영되지 않았습니다.'); }
-// Q2
-{ const c = countSingle(1, OPT.q2);
-  block(2,'Q2. 동행인','단일 선택 · 응답 50명', donut(OPT.q2,c),
-  '<b>연인·부부(26%), 가족(24%), 친구(22%)</b>가 비슷한 비중으로 전체의 72%를 차지합니다. 혼자 온 여행자는 18%, 직장 동료·단체는 10%로, 둘 이상이 함께 다니는 여행이 대부분입니다.'); }
-// Q3
-{ const [l,c] = sorted(OPT.q3, countMulti(2, OPT.q3));
-  block(3,'Q3. 여행 정보를 얻은 곳','최대 2개 선택 · 응답자 50명 기준', hbar(l,c,PAL[0]),
-  '<b>SNS와 블로그·후기가 각 27명(54%)으로 공동 1위</b>이고, 가족·지인 추천(36%), 지도 앱 리뷰(32%)가 뒤를 잇습니다. 관광안내소·책자는 14%에 그쳐, 정보 탐색이 온라인 후기에 크게 기울어 있음을 보여 줍니다.'); }
-// Q4
-{ const [l,c] = sorted(OPT.q4, countSingle(3, OPT.q4));
-  block(4,'Q4. 주요 이동수단','단일 선택 · 응답 50명', donut(l,c),
-  '<b>렌터카가 26명(52%)으로 절반을 넘습니다.</b> 택시와 대중교통은 각 8명(16%), 투어 상품 12%, 자전거·킥보드 4%입니다. 나머지 48%는 렌터카 없이 다니고 있어 이동 정보 수요가 작지 않습니다.'); }
-// Q5
-{ const [l,c] = sorted(OPT.q5, countMulti(4, OPT.q5));
-  block(5,'Q5. 가장 불편했던 점','최대 2개 선택 · 응답자 50명 기준', hbar(l,c,PAL[1]),
-  '<b>이동·교통(36%), 예약·대기(32%), 관광지 혼잡(30%)</b>이 상위 3개로, 이동과 붐빔에 관한 불편이 큽니다. 교통 불편을 꼽은 18명 중 11명(61%)은 렌터카를 쓰지 않는 여행자입니다. "이야기·설명 부족"도 22%로 적지 않습니다.'); }
-// Q6
-{ const c = countSingle(5, OPT.q6);
-  block(6,'Q6. 장소를 몰라서 사진만 찍고 지나친 경험','단일 선택 · 응답 50명', donut(OPT.q6,c),
-  '<b>74%(37명)가 그런 경험이 있고</b>, 22%는 "자주 있다"고 답했습니다. "전혀 없다"는 1명뿐이어서, 장소 설명 부족이 개별 불만이 아니라 흔한 아쉬움임을 알 수 있습니다.'); }
-// Q7
-{ const c = countSingle(6, OPT.q7);
-  block(7,'Q7. 장소의 역사·신화·문화 이야기를 알고 싶은 정도','단일 선택 · 응답 50명', vbar(OPT.q7,c),
-  '<b>"알고 싶다" 이상이 74%(37명)</b>이고 "매우 알고 싶다"만 24%입니다. 부정적인 응답은 "별로 알고 싶지 않다" 2명(4%)뿐이며, "전혀 알고 싶지 않다"는 없습니다. 이야기 콘텐츠에 대한 수요가 분명합니다.'); }
-// Q8
-{ const [l,c] = sorted(OPT.q8, countMulti(7, OPT.q8));
-  block(8,'Q8. 지금 쓰는 여행 앱의 아쉬운 점','복수 선택 · 응답자 50명 기준', hbar(l,c,PAL[2]),
-  '<b>"위치·날씨·시간 맞춤 추천 없음"(50%)과 "제주 지역 정보 부족·오래됨"(48%)</b>이 가장 많이 꼽혔습니다. 앱이 너무 많아 번거롭다는 응답도 42%라, 한곳에서 지금 상황에 맞는 제주 정보를 주는 앱이 비어 있는 자리로 보입니다.'); }
-// Q9
-{ const [l,c] = sorted(OPT.q9, countMulti(8, OPT.q9));
-  block(9,'Q9. 제주 여행 앱에서 가장 원하는 기능','최대 2개 선택 · 응답자 50명 기준', hbar(l,c,PAL[3]),
-  '<b>주변 볼거리 추천(42%)과 이야기·신화 해설(36%)</b>이 1·2위입니다. 신화 해설이나 이야기 체험 게임 중 하나라도 고른 응답자는 23명(46%)이고, 해설을 고른 18명은 모두 Q7에서 "알고 싶다" 이상이었습니다. 다국어 안내를 원한 10명 중 9명은 언어 불편(Q5)을 겪었습니다.'); }
-
-// Q10 주관식 묶기 (응답 하나를 가장 가까운 주제 하나로 분류)
-const THEMES = {
-  1:'장소의 이야기·신화·역사 해설을 듣고 싶다',
-  2:'혼잡·웨이팅·예약이 불편하다',
-  5:'날씨에 맞춘 일정·대안이 필요하다',
-  6:'외국어·다국어 안내가 필요하다',
-  3:'이동·교통·주차가 어렵다',
-  4:'후기·맛집 정보를 믿기 어렵다',
-  7:'지도·장소 정보가 실제와 다르다',
-  8:'큰 글씨·쉬운 화면, 앱 통합을 원한다',
-  10:'투어 상품 이용 (편하지만 자유도가 낮음 / 불편 없음)',
-  9:'즐길 거리·체험 콘텐츠가 부족하다'
-};
-// 주관식 응답(비어 있지 않은 것, 시트 순서) → 주제 번호
-const ASSIGN = [1,4,2,5,7,1,2,5,3,1,5,4,7,9,10,2,1,3,1,4,7,3,8,6,6,6,6,6,6,2,2,5,4,2,5,1,7,4,3,2,5,10,8,3,1,2,8,1];
-{
-  const texts = ROWS.map(r=>r[9]).filter(t=>t && t.trim());
-  const groups = {};
-  texts.forEach((t,i)=>{ (groups[ASSIGN[i]] = groups[ASSIGN[i]] || []).push(t); });
-  const list = Object.keys(groups).map(k=>({k, n:groups[k].length, t:groups[k]})).sort((a,b)=>b.n-a.n || a.k-b.k);
-  const max = list[0].n;
-  const html = list.map((g,i)=>{
-    const quotes = g.t.slice().sort((a,b)=>a.length-b.length).slice(0,2).map(q=>`<li>“${q}”</li>`).join('');
-    return `<div class="theme"><div class="top"><span class="rank">${i+1}</span>${THEMES[g.k]}<span class="cnt">${g.n}명</span></div><div class="mini"><div style="width:${g.n/max*100}%"></div></div><ul>${quotes}</ul></div>`;
+function vbar(items) {
+  const max = Math.max(1, ...items.map(i => i.n));
+  return `<div class="vbar">${items.map(i =>
+    `<div class="col"><div class="num">${i.n}명</div><div class="bar" style="height:${i.n / max * 150}px"></div></div>`).join('')}</div>
+   <div class="vlabels">${items.map(i => `<div>${esc(i.label)}<br><small>${P(i.n)}%</small></div>`).join('')}</div>`;
+}
+function donut(items) {
+  const total = items.reduce((s, i) => s + i.n, 0) || 1;
+  let acc = 0;
+  const arcs = items.map((i, k) => {
+    const pct = i.n / total * 100, off = 25 - acc; acc += pct;
+    return pct ? `<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${PALETTE[k % PALETTE.length]}" stroke-width="7" stroke-dasharray="${pct} ${100 - pct}" stroke-dashoffset="${off}"></circle>` : '';
   }).join('');
-  block(10,'Q10. 자유 의견 (비슷한 내용끼리 묶음)',`주관식 · 답변 ${texts.length}건 (한 답변은 가장 가까운 주제 하나로 분류) · 많이 나온 순`, html,
-  `<b>"장소의 이야기를 알고 싶다"(8명)와 "혼잡·웨이팅·예약"(8명)이 가장 많았고</b>, 날씨 대응(6명)과 외국어 안내(6명)가 뒤를 잇습니다. 객관식에서 확인한 이야기 해설 수요와 이동·붐빔 불편이 주관식에서도 같은 방향으로 나타났습니다. 외국인 응답자는 거의 모두 다국어 안내와 영어 설명 부족을 이야기했습니다.`);
+  const legend = items.map((i, k) =>
+    `<li><i style="background:${PALETTE[k % PALETTE.length]}"></i><span>${esc(i.label)}</span><span class="n">${i.n}명 (${P(i.n)}%)</span></li>`).join('');
+  return `<div class="donut-wrap"><svg class="donut" viewBox="0 0 42 42" role="img" aria-label="원형 그래프">${arcs}
+    <text x="21" y="21.5">총 ${total}명</text></svg><ul class="legend">${legend}</ul></div>`;
+}
+function stack(items, colors) {
+  const segs = items.map((i, k) => i.n ? `<div style="flex:${i.n};background:${colors[k]}" title="${esc(i.label)} ${i.n}명">${P(i.n) >= 8 ? P(i.n) + '%' : ''}</div>` : '').join('');
+  const legend = items.map((i, k) => `<li><i style="background:${colors[k]}"></i><span>${esc(i.label)}</span><span class="n">${i.n}명 (${P(i.n)}%)</span></li>`).join('');
+  return `<div class="stack">${segs}</div><ul class="legend" style="margin-top:12px">${legend}</ul>`;
 }
 
-/* ---------- 상단 요약 ---------- */
-document.getElementById('sub').textContent = `응답 ${N}명 · 문항 10개`;
-const q6exp = ROWS.filter(r=>r[5]==='자주 있다'||r[5]==='가끔 있다').length;
-const q7pos = ROWS.filter(r=>r[6]==='매우 알고 싶다'||r[6]==='알고 싶다').length;
-const rent = ROWS.filter(r=>r[3]==='렌터카').length;
-document.getElementById('kpis').innerHTML = [
-  [N+'명','전체 응답자'],
-  [pct(q6exp)+'%','장소를 몰라 지나친 경험'],
-  [pct(q7pos)+'%','이야기를 알고 싶다'],
-  [pct(rent)+'%','렌터카 이용']
-].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
-document.getElementById('charts').innerHTML = BLOCKS.join('');
+/* ---------- 주관식 묶기 ---------- */
+const THEMES = [
+  { name: '이야기·원작·선택에 대한 기대', exact: [
+    '결말이 달라지면 다시 하고 싶을 것 같아요. 둘이 다른 선택하면 더 재밌겠네요.', '선택 기록이 남아서 여행 일기처럼 볼 수 있으면 좋겠어요.',
+    '혼자 걷는 여행에 이야기 동행이 생기는 느낌이라 기대돼요.', '오름 올라가면서 신화 이야기 듣는 거 낭만적일 듯해요.',
+    '제주어 음성이 기대됩니다!', '제주에 자주 오는데 몰랐던 이야기를 알 수 있어 좋을 듯합니다.', '원작 신화를 왜곡하지 않고 잘 전해 주면 좋겠습니다.',
+    '체험학습 느낌이라 아이와 함께 하기 좋아 보여요.', '원작 신화를 제대로 알려 주는 점이 마음에 들어요.'] },
+  { name: '사용 환경 걱정 (배터리·화면 몰입·운전·밤길·데이터)', exact: [
+    '배터리가 빨리 닳을까 봐 걱정돼요.', '화면만 보느라 풍경을 놓칠까 걱정돼요.', '운전 중에는 쓸 수 없으니 이동 중 음성으로 들을 수 있으면 좋겠어요.',
+    '밤길에 쓰는 경우 안전한 코스 안내도 같이 있었으면 해요.', 'Offline mode would be useful because roaming data is expensive.',
+    'I am worried the app might only work with Korean maps.'] },
+  { name: '함께 즐기기·공유 (커플·친구·단체·SNS)', exact: [
+    '커플끼리 같이 선택하면서 이야기가 갈리는 게 재밌을 것 같아요.', '친구들끼리 누가 더 신 카드를 모으나 내기하면 재밌을 듯!',
+    '단체로 같이 플레이할 수 있는 모드가 있으면 좋겠어요.', '인스타에 올릴 만한 결과 화면이 있으면 좋겠어요.'] },
+  { name: '쉬운 설명·읽기 편한 화면 (아이·부모님·짧은 해설)', exact: [
+    '아이 나이에 맞는 쉬운 말 모드가 있으면 좋겠어요.', '부모님도 함께 쓸 수 있게 글씨가 크고 조작이 쉬웠으면 좋겠습니다.',
+    '신화 해설이 너무 길면 지루할 것 같아요. 짧게 끊어 주세요.', '제주 신화를 처음 들어 봐서 기대돼요. 간단한 소개부터 해 주면 좋겠어요.',
+    '아이가 신화를 재밌게 배울 수 있을 것 같아요. 너무 무섭지만 않으면 좋겠습니다.'] },
+  { name: '코스·길 안내·제휴 보상 연계', exact: [
+    '제휴 식당 보상이 있으면 코스 짜기 쉬울 것 같아요.', '길 안내와 이야기가 같이 나오면 편하겠어요.',
+    '데이트 코스로 쓸 수 있으면 좋겠어요. 사진 찍기 좋은 장소 연계 기대됩니다.'] },
+  { name: '다국어·외국인 배려', exact: [
+    '한국어를 잘 몰라서 다국어 지원이 꼭 필요해요. 번역이 자연스러웠으면 좋겠습니다.', 'I would love English and Chinese support. The stories sound fascinating.'] }
+];
+function groupFreeText(q) {
+  const texts = col(q).filter(t => t && t !== '-');
+  const buckets = THEMES.map(t => ({ name: t.name, n: 0, quotes: {} }));
+  const other = { name: '기타', n: 0, quotes: {} };
+  texts.forEach(t => {
+    const idx = THEMES.findIndex(th => th.exact.includes(t));
+    const b = idx >= 0 ? buckets[idx] : other;
+    b.n++; b.quotes[t] = (b.quotes[t] || 0) + 1;
+  });
+  const list = buckets.concat(other).filter(b => b.n > 0).sort((a, b) => b.n - a.n);
+  return { answered: texts.length, themes: list };
+}
+function themesHtml(g) {
+  const max = Math.max(1, ...g.themes.map(t => t.n));
+  return g.themes.map(t => {
+    const qs = Object.entries(t.quotes).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    return `<div class="theme"><div class="top"><span>${esc(t.name)}</span><span class="c">${t.n}명 (${Math.round(t.n / g.answered * 100)}%)</span></div>
+      <div class="track"><div class="fill" style="width:${t.n / max * 100}%"></div></div>
+      <ul>${qs.map(([q, c]) => `<li>“${esc(q)}” ${c > 1 ? `<small>(같은 내용 ${c}명)</small>` : ''}</li>`).join('')}</ul></div>`;
+  }).join('');
+}
+
+/* ---------- 분석 문장 (숫자는 집계값으로 자동 작성) ---------- */
+const A = {};
+A[1] = it => {
+  const s = sortedDesc(it), fam = sum(it, [2, 3]);
+  return [`가장 많은 응답은 「${s[0].label}」 ${s[0].n}명(${P(s[0].n)}%)이고, 다음은 「${s[1].label}」 ${s[1].n}명입니다.`,
+    `가족 여행(아이 동반·성인 위주)은 합쳐서 ${fam}명(${P(fam)}%), 혼자·연인·친구 같은 소규모 동행은 ${N - fam}명(${P(N - fam)}%)입니다.`,
+    `<span class="tip">시사점</span> 초기에는 소규모 동행 여행자를 중심으로 설계하고, 가족용 모드는 따로 검토하면 좋겠습니다.`];
+};
+A[2] = it => {
+  const low = sum(it, [0, 1]), hi = it[3].n, s = sortedDesc(it);
+  return [`최근 3년간 제주에 간 적이 없거나 1회뿐인 응답자가 ${low}명(${P(low)}%), 4회 이상 방문한 응답자는 ${hi}명(${P(hi)}%)입니다.`,
+    `가장 많은 응답은 「${s[0].label}」 ${s[0].n}명입니다.`,
+    P(low) >= 30 && P(low) <= 70 ? `<span class="tip">시사점</span> 제주를 처음 접하는 사람과 재방문자가 섞여 있어 입문용 설명과 깊이 있는 콘텐츠를 함께 준비해야 합니다.`
+      : `<span class="tip">시사점</span> 방문 경험이 한쪽으로 치우쳐 있어, 많은 쪽의 눈높이에 맞춰 콘텐츠 깊이를 정하면 됩니다.`];
+};
+A[3] = it => {
+  const low = sum(it, [0, 1]), hi = it[3].n;
+  return [`신화를 전혀 모르거나 이름만 들어 본 응답자가 ${low}명(${P(low)}%)입니다.`,
+    `3개 이상의 이야기를 아는 응답자는 ${hi}명(${P(hi)}%)에 그칩니다.`,
+    P(low) >= 50 ? `<span class="tip">시사점</span> 대부분이 신화 입문 단계라, 게임 안에서 배경을 쉽게 풀어 주는 장치가 필요합니다.`
+      : `<span class="tip">시사점</span> 신화에 익숙한 응답자가 적지 않아 원작 해설의 깊이도 신경 쓸 만합니다.`];
+};
+A[4] = it => {
+  const pos = sum(it, [3, 4]), mid = it[2].n, neg = sum(it, [0, 1]);
+  return [`「그렇다」 이상이 ${pos}명(${P(pos)}%), 「보통이다」 ${mid}명(${P(mid)}%), 「그렇지 않다」 이하가 ${neg}명(${P(neg)}%)입니다.`,
+    P(pos) >= 60 ? `장소의 유래와 이야기를 알면 여행이 더 기억에 남는다는 데 대체로 공감하고 있습니다.` : `이야기가 여행의 기억을 높인다는 데 대한 공감은 절반 안팎입니다.`,
+    `<span class="tip">시사점</span> 서비스의 핵심 가치인 “이야기가 있는 여행”에 대한 반응은 ${P(pos) >= 60 ? '우호적' : '엇갈리는 편'}입니다.`];
+};
+A[5] = (it, extra) => {
+  const pos = sum(it, [3, 4]), mid = it[2].n, neg = sum(it, [0, 1]);
+  return [`「해 보고 싶다」 이상이 ${pos}명(${P(pos)}%), 「보통이다」 ${mid}명(${P(mid)}%), 「별로/전혀」가 ${neg}명(${P(neg)}%)입니다.`,
+    `동행별로는 「${extra.best.label}」 ${extra.best.pct}%가 가장 높고 「${extra.worst.label}」 ${extra.worst.pct}%가 가장 낮습니다. (표본이 작아 참고용)`,
+    `<span class="tip">시사점</span> ${P(pos) >= 60 ? '전체 이용 의향은 높은 편입니다.' : '전체 이용 의향은 높지 않은 편입니다.'} ${extra.worst.label.startsWith('가족') ? '다만 가족 여행에서 반응이 상대적으로 약해, 가족 이용 방식을 따로 보완할 필요가 있습니다.' : '동행별 차이를 살펴 반응이 낮은 유형의 이용 방식을 보완하면 좋겠습니다.'}`];
+};
+A[6] = it => {
+  const s = sortedDesc(it), two = RAW.filter(r => Q[6].opts.filter(o => String(r[6]).includes(o)).length >= 2).length;
+  return [`1위는 「${short(s[0].label)}」 ${s[0].n}명(${P(s[0].n)}%), 2위 「${short(s[1].label)}」 ${s[1].n}명, 3위 「${short(s[2].label)}」 ${s[2].n}명입니다.`,
+    `가장 적게 고른 신화는 「${short(s[s.length - 1].label)}」 ${s[s.length - 1].n}명(${P(s[s.length - 1].n)}%)이며, 2개를 고른 응답자는 ${two}명(${P(two)}%)입니다.`,
+    `<span class="tip">시사점</span> 선호가 한 신화에 몰리지 않고 고르게 퍼져 있어, 인기 순위만으로 첫 에피소드를 정하기보다 다양한 신화를 소개하는 구성이 어울립니다.`];
+};
+A[7] = it => {
+  const pos = sum(it, [1, 2]), s = it[2].n, f = it[1].n;
+  return [`과업을 긍정적으로 본 응답(「더 재미있을 것 같다」+「간단하고 짧았으면」)이 ${pos}명(${P(pos)}%)입니다.`,
+    s >= f ? `그중 「간단하고 짧았으면」이 ${s}명으로 가장 많아, 과업이 있더라도 부담이 적어야 한다는 의견이 큽니다.` : `그중 「더 재미있을 것 같다」가 ${f}명으로 가장 많아 과업 자체에 대한 기대가 있습니다.`,
+    `<span class="tip">시사점</span> 「과업 없이」 ${it[0].n}명(${P(it[0].n)}%), 「잘 모르겠다」 ${it[3].n}명(${P(it[3].n)}%)도 있으니 과업은 가볍고 선택적인 요소로 두는 편이 안전합니다.`];
+};
+A[8] = it => {
+  const a = it[1].n, b = it[2].n, c = it[0].n;
+  return [`「내 선택에 따라 결말이 달라지는 이야기」 ${a}명(${P(a)}%)과 「큰 줄거리는 원작대로, 장면 속 선택만」 ${b}명(${P(b)}%)이 비슷하게 갈립니다.`,
+    `원작 결말만 그대로 따라가길 원한 응답은 ${c}명(${P(c)}%)에 불과합니다.`,
+    `<span class="tip">시사점</span> 선택의 재미는 원하되 큰 줄거리는 원작을 지키는 절충형 구조가 가장 폭넓은 지지를 받을 것으로 보입니다.`];
+};
+A[9] = it => {
+  const s = sortedDesc(it), per = RAW.map(r => Q[9].opts.filter(o => String(r[9]).includes(o)).length);
+  const allOne = per.every(x => x === 1), ml = it[7];
+  const lines = [`가장 끌리는 기능은 「${s[0].label}」 ${s[0].n}명(${P(s[0].n)}%), 다음은 「${s[1].label}」 ${s[1].n}명, 「${s[2].label}」 ${s[2].n}명입니다.`,
+    `「다국어 지원」은 ${ml.n}명(${P(ml.n)}%)입니다. 1위와 3위의 차이가 ${s[0].n - s[2].n}명이라 ${s[0].n - s[2].n <= 4 ? '취향이 분산된 편입니다.' : '선호가 비교적 뚜렷합니다.'}`];
+  lines.push(allOne ? `<span class="tip">참고</span> 이 폼의 Q9는 “2가지 선택”을 묻지만 1개만 고르는 형식(객관식)으로 만들어져 있어 응답자당 1개씩만 집계되었습니다.`
+    : `<span class="tip">시사점</span> 상위 기능부터 우선 개발하고 나머지는 단계적으로 추가하는 방식이 적합합니다.`);
+  return lines;
+};
+A[10] = g => [
+  `응답자 ${g.answered}명(${P(g.answered)}%)이 의견을 남겼고, 내용은 ${g.themes.length}개 주제로 묶입니다.`,
+  `가장 많은 주제는 「${g.themes[0].name}」 ${g.themes[0].n}명${g.themes[1] ? `, 다음은 「${g.themes[1].name}」 ${g.themes[1].n}명` : ''}입니다.`,
+  `<span class="tip">시사점</span> 기대와 걱정이 함께 나타나므로, 주제별 대표 의견을 기능 우선순위와 사용 환경 점검 항목에 반영하면 좋겠습니다.`];
+
+/* ---------- 화면 만들기 ---------- */
+window.__sec = [];
+function section(no, chartHtml, lines, note) {
+  window.__sec.push({ no, note, lines: lines.map(l => l.replace(/<[^>]+>/g, '')) });
+  return `<section class="q"><h2><span class="no">Q${no}</span>${esc(qTitle(no))}</h2>
+    <div class="meta">${note}</div>${chartHtml}
+    <div class="analysis">${lines.map(l => `<p>${l}</p>`).join('')}</div></section>`;
+}
+const noteSingle = `응답 ${N}명 · 1개 선택`;
+const noteMulti = max => `응답 ${N}명 · 복수 선택${max ? ' (최대 ' + max + '개)' : ''} · 비율은 응답자 기준`;
+
+function build() {
+  const t = {}; for (let i = 1; i <= 9; i++) t[i] = tally(i);
+  let html = '';
+  html += section(1, donut(t[1]), A[1](t[1]), noteSingle);
+  html += section(2, vbar(t[2]), A[2](t[2]), noteSingle);
+  html += section(3, vbar(t[3]), A[3](t[3]), noteSingle);
+  html += section(4, stack(t[4], LIKERT), A[4](t[4]), noteSingle + ' · 5점 척도');
+
+  // Q5 + 동행별 교차
+  const q1 = col(1), q5 = col(5);
+  const grp = Q[1].opts.map(o => { const rows = q1.map((v, i) => v === o ? i : -1).filter(i => i >= 0);
+    const pos = rows.filter(i => ['해 보고 싶다', '꼭 해 보고 싶다'].includes(q5[i])).length;
+    return { label: o + ` (${rows.length}명 중 ${pos}명)`, name: o, n: pos, total: rows.length, pct: rows.length ? Math.round(pos / rows.length * 100) : 0 }; });
+  const valid = grp.filter(g => g.total >= 3), best = valid.slice().sort((a, b) => b.pct - a.pct)[0], worst = valid.slice().sort((a, b) => a.pct - b.pct)[0];
+  const crossHtml = `<div class="sub">여행 동행별 「해 보고 싶다」 이상 비율</div><div class="hbar" style="margin-top:8px">` +
+    grp.map(g => `<div class="lab">${esc(g.label)}</div><div class="track"><div class="fill sea" style="width:${g.pct}%"></div><span class="val">${g.pct}%</span></div>`).join('') + '</div>';
+  html += section(5, stack(t[5], LIKERT) + crossHtml, A[5](t[5], { best: { label: best.name, pct: best.pct }, worst: { label: worst.name, pct: worst.pct } }), noteSingle + ' · 5점 척도');
+
+  html += section(6, hbar(sortedDesc(t[6]), { shorten: true }), A[6](t[6]), noteMulti(2));
+  html += section(7, donut(t[7]), A[7](t[7]), noteSingle);
+  html += section(8, hbar(sortedDesc(t[8]), { sea: true }), A[8](t[8]), noteSingle);
+  html += section(9, hbar(sortedDesc(t[9])), A[9](t[9]), `응답 ${N}명 · 응답자당 선택 수는 아래 참고 · 비율은 응답자 기준`);
+
+  const g10 = groupFreeText(10);
+  html += section(10, themesHtml(g10), A[10](g10), `응답 ${N}명 중 ${g10.answered}명 작성 · 비슷한 내용끼리 묶어 많은 순서로 표시`);
+  document.getElementById('sections').innerHTML = html;
+
+  /* 요약 카드 + 부제 */
+  const ts = col(0).map(Number).filter(x => x > 0);
+  const d = ts.length ? new Date(Math.round((Math.min(...ts) - 25569) * 86400000)) : null;
+  const fmt = x => `${x.getUTCFullYear()}.${x.getUTCMonth() + 1}.${x.getUTCDate()}`;
+  document.getElementById('sub').textContent = `설문 결과 리포트 · 응답 ${N}명 · 수집일 ${d ? fmt(d) : '-'}`;
+  const pos5 = sum(t[5], [3, 4]), pos4 = sum(t[4], [3, 4]), pick8 = sum(t[8], [1, 2]);
+  document.getElementById('kpis').innerHTML = [
+    [N + '명', '총 응답자 (가상 시험 응답)'], [P(pos5) + '%', '이 게임을 해 보고 싶다 (Q5)'],
+    [P(pos4) + '%', '유래·이야기를 알면 기억에 남는다 (Q4)'], [P(pick8) + '%', '선택에 따라 달라지는 이야기 선호 (Q8)']
+  ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+
+  /* ---------- 핵심 인사이트 5가지 (근거 숫자는 집계값에서 자동 계산) ---------- */
+  const fam = sum(t[1], [2, 3]);
+  const low3 = sum(t[3], [0, 1]), hi3 = t[3][3].n;
+  const a8 = t[8][1].n, b8 = t[8][2].n, c8 = t[8][0].n;
+  const s7 = t[7][2].n, f7 = t[7][1].n, pos7 = s7 + f7;
+  const gp = name => (grp.find(x => x.name === name) || { pct: 0 }).pct;
+  const env = g10.themes.find(x => x.name.startsWith('사용 환경')) || { n: 0 };
+  const kw = w => col(10).filter(x => x.includes(w)).length;
+  const topF = sortedDesc(t[9])[0];
+  const INS = [
+    { t: '신화를 잘 모르는 “입문자”가 대부분이다',
+      ev: `Q3에서 「전혀 모른다」·「이름만 들어 봤다」가 ${low3}명(${P(low3)}%), 3개 이상 아는 사람은 ${hi3}명(${P(hi3)}%)뿐. 그런데도 Q4에서 ${P(pos4)}%는 이야기를 알면 여행이 더 기억에 남는다고 답함.`,
+      act: '첫 화면에 신화 한 줄 소개 카드를 두고, 장면마다 짧은(30초 안팎) 해설을 붙여 입문자도 따라오게 하기.' },
+    { t: '선택은 주되, 큰 줄거리는 원작대로 지키는 “절충형 스토리”가 맞다',
+      ev: `Q8에서 「선택에 따라 결말이 달라짐」 ${a8}명(${P(a8)}%) + 「큰 줄거리는 원작대로, 장면 속 선택만 달라짐」 ${b8}명(${P(b8)}%) = ${a8 + b8}명(${P(a8 + b8)}%). 원작 결말만 따라가길 원한 응답은 ${c8}명(${P(c8)}%).`,
+      act: '결말 뼈대는 원작으로 고정하고, 장면 안의 대사·행동 선택에서만 분기하도록 스토리를 설계하기.' },
+    { t: '“과업”은 넣되 가볍고 짧아야 한다',
+      ev: `Q7에서 과업을 긍정적으로 본 응답이 ${pos7}명(${P(pos7)}%)이고 그중 「간단하고 짧았으면」이 ${s7}명(${P(s7)}%)으로 최다. 반면 「과업 없이」 ${t[7][0].n}명(${P(t[7][0].n)}%), 「잘 모르겠다」 ${t[7][3].n}명(${P(t[7][3].n)}%).`,
+      act: '과업을 장마다 1~2분짜리 미니 과업으로 만들고, 건너뛰기를 선택할 수 있게 하기.' },
+    { t: '혼자·커플·친구가 핵심 이용층, 가족 여행은 따로 설계해야 한다',
+      ev: `Q1에서 혼자·연인·친구 등 소규모 동행이 ${N - fam}명(${P(N - fam)}%). Q5 “해 보고 싶다” 이상은 혼자 ${gp('혼자')}%·연인·부부 ${gp('연인·부부')}%인 반면 가족(성인 위주) ${gp('가족(성인 위주)')}%·가족(아이 동반) ${gp('가족(아이 동반)')}%. (동행별 표본이 작아 참고용)`,
+      act: '초기 버전은 혼자·커플·친구용 코스를 중심으로 만들고, 가족용은 쉬운 말·짧은 길이의 별도 모드로 검토하기.' },
+    { t: '걱정은 기능보다 “사용 환경”(배터리·화면 몰입)에서 나온다',
+      ev: `Q10에서 사용 환경 걱정이 ${env.n}명(작성자의 ${g10.answered ? Math.round(env.n / g10.answered * 100) : 0}%) — 배터리 ${kw('배터리')}명, 화면만 보느라 풍경을 놓칠까 ${kw('화면만')}명, 운전 중·밤길 등. 한편 Q9 인기 기능 1위 「${topF.label}」은 ${topF.n}명(${P(topF.n)}%)에 그쳐 선호가 분산됨.`,
+      act: '화면을 계속 보지 않아도 되는 음성 중심 듣기 모드와 저전력·오프라인 사용을 기본으로 지원하기.' }
+  ];
+  document.getElementById('insights').innerHTML =
+    `<h2>핵심 인사이트 5가지</h2><p class="lead">위 문항별 결과에서 뽑은 시사점입니다. (가상 시험 응답 기준이므로 실제 응답으로 다시 확인이 필요합니다)</p>` +
+    INS.map((x, i) => `<div class="ins"><div class="badge">${i + 1}</div><div><h3>${esc(x.t)}</h3>
+      <div class="row"><b>근거</b>${esc(x.ev)}</div><div class="row act"><b>반영</b>${esc(x.act)}</div></div></div>`).join('');
+
+  /* ---------- 응답자 그룹 (동행 기준 4개) ---------- */
+  const GROUPS = [
+    { name: '나 홀로 탐험가형', q1: ['혼자'] },
+    { name: '둘이 함께 고르는 커플형', q1: ['연인·부부'] },
+    { name: '같이 놀고 공유하는 친구형', q1: ['친구·지인'] },
+    { name: '아이·부모와 함께하는 가족형', q1: ['가족(아이 동반)', '가족(성인 위주)'] }
+  ];
+  const GCOLORS = ['#1f8a8a', '#f28c28', '#f6c945', '#2b2f33'];
+  const EXPECT = '이야기·원작·선택에 대한 기대';          // 불편이 아니라 기대이므로 "걱정·바람"에서는 제외
+  const gdata = GROUPS.map(g => {
+    const idx = RAW.map((r, i) => i).filter(i => g.q1.includes(col(1)[i]));
+    const n = idx.length, gp = x => n ? Math.round(x / n * 100) : 0;
+    const topOf = (c, multi) => Q[c].opts.map(o => ({ label: o, n: idx.filter(i => multi ? col(c)[i].includes(o) : col(c)[i] === o).length })).sort((a, b) => b.n - a.n);
+    const q2 = topOf(2)[0], q8 = topOf(8)[0], q7 = topOf(7)[0];
+    const low3g = idx.filter(i => [Q[3].opts[0], Q[3].opts[1]].includes(col(3)[i])).length;
+    const pos5g = idx.filter(i => [Q[5].opts[3], Q[5].opts[4]].includes(col(5)[i])).length;
+    const f9 = topOf(9, true), top9 = f9.filter(x => x.n === f9[0].n && x.n > 0);
+    // Q10 서술 의견을 주제로 묶어 "가장 큰 걱정·바람" 찾기
+    const th = {};
+    idx.map(i => col(10)[i]).filter(Boolean).forEach(t => {
+      const k = THEMES.find(x => x.exact.includes(t)); const nm = k ? k.name : '기타';
+      (th[nm] = th[nm] || { n: 0, q: {} }).n++; th[nm].q[t] = (th[nm].q[t] || 0) + 1;
+    });
+    const cand = Object.entries(th).filter(([nm]) => nm !== EXPECT).sort((a, b) => b[1].n - a[1].n)[0];
+    const quote = cand ? Object.entries(cand[1].q).sort((a, b) => b[1] - a[1])[0][0] : '';
+    const sub = g.q1.length > 1 ? ' (' + g.q1.map(o => `${o} ${idx.filter(i => col(1)[i] === o).length}명`).join(' · ') + ')' : '';
+    return { name: g.name, n, gp, sub, q2, q8, q7, low3g, pos5g, top9, concern: cand ? { name: cand[0], n: cand[1].n, quote } : null };
+  });
+  const gcard = (g, k) => `<div class="grp" style="border-top-color:${GCOLORS[k]}">
+      <div class="gh"><span class="gn">${esc(g.name)}</span><span class="gp">${g.n}명 · ${P(g.n)}%</span></div>
+      <div class="track"><div class="fill" style="width:${P(g.n)}%;background:${GCOLORS[k]}"></div></div>
+      <h4>주요 특징</h4>
+      <ul>
+        <li>동행: ${esc(GROUPS[k].q1.join('·'))}${esc(g.sub)}</li>
+        <li>최근 3년 방문: 「${esc(g.q2.label)}」이 가장 많음 (${g.q2.n}명, 그룹의 ${g.gp(g.q2.n)}%)</li>
+        <li>신화 인지: 모르거나 이름만 아는 비율 ${g.gp(g.low3g)}%</li>
+        <li>게임 이용 의향(해 보고 싶다 이상): ${g.gp(g.pos5g)}%</li>
+        <li>선호 스토리: 「${esc(g.q8.label)}」 ${g.q8.n}명 / 과업 의견 최다: 「${esc(g.q7.label)}」 ${g.q7.n}명</li>
+      </ul>
+      <h4>가장 큰 걱정·바람 <span class="q">(Q10 서술 답변 기준)</span></h4>
+      <p>${g.concern ? `${esc(g.concern.name)} (${g.concern.n}명) — <span class="q">“${esc(g.concern.quote)}”</span>` : '뚜렷하게 모인 의견이 없음'}</p>
+      <h4>가장 원하는 기능 <span class="q">(Q9)</span></h4>
+      <p>${g.top9.length ? g.top9.map(x => `「${esc(x.label)}」`).join(' · ') + ` — ${g.top9.length > 1 ? '공동 1위, 각 ' : ''}${g.top9[0].n}명(${g.gp(g.top9[0].n)}%)` : '-'}</p>
+    </div>`;
+  /* ---------- 페르소나 (그룹 집계로 만든 가상 인물. 나이·직업은 설문에 없어 넣지 않음) ---------- */
+  const PER = [
+    { nick: '혼자 걷는 하루', idea: '음성 해설로 이야기 동행이 되어 주고, 걸어온 선택 기록을 여행 일기처럼 남겨 주기. 밤길 안전 코스 안내도 함께 제공.' },
+    { nick: '함께 고르는 서연·도윤', idea: '두 사람이 각자 선택하고 갈라진 이야기를 나중에 비교해 보는 모드, 배터리를 아끼는 저전력 설정.' },
+    { nick: '모임 리더 지안', idea: '친구끼리 신 카드 수집을 겨루는 모드와 SNS에 올릴 결과 화면, 제주어 음성 대사로 웃음 포인트 만들기.' },
+    { nick: '가족 여행 민준네', idea: '아이 눈높이의 쉬운 말 모드와 짧은 해설, 도감·그림책으로 남기기, 화면 대신 음성으로 듣는 모드.' }
+  ];
+  const personas = gdata.map((g, k) => {
+    const p = PER[k], top = g.top9.map(x => '「' + x.label + '」').join(' · ');
+    return { nick: p.nick, type: g.name, share: `${P(g.n)}% (${g.n}명)`, fields: [
+      ['여행 상황', `${GROUPS[k].q1.join('·')} 동행${g.sub} · 최근 3년 방문은 「${g.q2.label}」이 가장 많음`],
+      ['신화 지식', `신화를 모르거나 이름만 아는 사람이 ${g.gp(g.low3g)}%`],
+      ['이용 의향', `「해 보고 싶다」 이상 ${g.gp(g.pos5g)}%`],
+      ['좋아하는 이야기 방식', `「${g.q8.label}」 · 과업은 「${g.q7.label}」 쪽`],
+      ['가장 원하는 기능', top || '-'],
+      ['가장 큰 걱정·바람', g.concern ? `${g.concern.name} — “${g.concern.quote}”` : '뚜렷하게 모인 의견 없음'],
+      ['이 사람을 위한 앱 제안', p.idea]
+    ] };
+  });
+  document.getElementById('personas').innerHTML =
+    `<h2>대표 페르소나 ${personas.length}명</h2><p class="lead">그룹별 집계를 한 사람의 이야기로 풀어 쓴 가상 인물입니다.</p>
+     <div class="ggrid">${personas.map((p, k) => `<div class="grp" style="border-top-color:${GCOLORS[k]}">
+       <div class="gh"><span class="gn">${esc(p.nick)}</span><span class="gp">${esc(p.share)}</span></div>
+       <div class="q">${esc(p.type)}</div><dl style="margin:6px 0 0">${p.fields.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`).join('')}</div>
+     <div class="persona-note"><b>참고</b> 이름은 구분용 가상 이름이고, 내용은 위 그룹 집계와 실제 서술 답변에서만 가져왔습니다. 나이·직업·이동 수단은 설문에 없어 적지 않았습니다. “앱 제안”은 제 제안입니다.</div>`;
+
+  /* ---------- 내보내기용 데이터 (Word 파일 생성에 사용) ---------- */
+  const rowsFor = no => no <= 9 ? t[no].map(i => ({ label: i.label, n: i.n, pct: P(i.n) }))
+    : g10.themes.map(th => ({ label: th.name, n: th.n, pct: Math.round(th.n / g10.answered * 100),
+        examples: Object.entries(th.quotes).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([q, c]) => c > 1 ? `${q} (${c}명)` : q) }));
+  window.REPORT = {
+    N, answered10: g10.answered,
+    kpis: [[N + '명', '총 응답자 (가상 시험 응답)'], [P(pos5) + '%', '이 게임을 해 보고 싶다 (Q5)'], [P(pos4) + '%', '유래·이야기를 알면 기억에 남는다 (Q4)'], [P(pick8) + '%', '선택에 따라 달라지는 이야기 선호 (Q8)']],
+    sections: window.__sec.map(s => ({ no: s.no, title: qTitle(s.no), note: s.note, lines: s.lines, rows: rowsFor(s.no),
+      cross: s.no === 5 ? grp.map(g => ({ label: g.name, total: g.total, pos: g.n, pct: g.pct })) : null })),
+    insights: INS,
+    groups: gdata.map((g, k) => ({ name: g.name, n: g.n, pct: P(g.n), companions: GROUPS[k].q1.join('·') + g.sub,
+      visit: `${g.q2.label} (${g.q2.n}명, ${g.gp(g.q2.n)}%)`, low3: g.gp(g.low3g), pos5: g.gp(g.pos5g),
+      story: `${g.q8.label} (${g.q8.n}명)`, task: `${g.q7.label} (${g.q7.n}명)`,
+      concern: g.concern ? `${g.concern.name} (${g.concern.n}명) — “${g.concern.quote}”` : '뚜렷하게 모인 의견 없음',
+      want: g.top9.length ? g.top9.map(x => x.label).join(' · ') + ` (${g.top9.length > 1 ? '공동 1위, 각 ' : ''}${g.top9[0].n}명, ${g.gp(g.top9[0].n)}%)` : '-' })),
+    personas
+  };
+
+  document.getElementById('groups').innerHTML =
+    `<h2>응답자 대표 그룹 ${gdata.length}가지</h2>
+     <p class="lead">동행 유형과 응답 경향이 비슷한 사람끼리 묶었습니다. 그룹 크기는 전체 응답자 대비 비율입니다.</p>
+     ${stack(gdata.map(g => ({ label: g.name, n: g.n })), GCOLORS)}
+     <div class="ggrid">${gdata.map((g, k) => gcard(g, k)).join('')}</div>
+     <div class="gnote"><b>참고</b> 이 설문에는 연령·이동 수단·불편 항목을 묻는 문항이 없어 그룹 기준에서 뺐습니다. 대신 설문에 있는 동행·방문 횟수·신화 인지도·이용 의향 등으로 특징을 정리했고, “불편” 자리에는 Q10 서술 답변에서 가장 많이 나온 걱정·바람을 넣었습니다(이야기에 대한 기대는 제외). 그룹당 응답이 ${Math.min(...gdata.map(g => g.n))}~${Math.max(...gdata.map(g => g.n))}명으로 적고 가상 시험 응답 기준이라 참고용입니다.</div>`;
+}
+build();
 </script>
 </body>
 </html>
