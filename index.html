@@ -760,7 +760,7 @@ function cardHtml(o){
 }
 function drawHome(){
   $("wx").textContent = S.rain ? "🌧️ 비 · 18도 ▾" : "☀️ 맑음 · 24도 ▾";
-  $("legend").textContent = S.rain ? "회색 점은 비 오는 날 비추천이쿠다. 주황 점을 눌러 보라." : "점을 누르면 그 오름 이야기가 열려요. 날씨 칩을 누르면 날씨가 바뀌어요.";
+  $("legend").textContent = S.rain ? "회색 점은 비 오는 날엔 피하는 게 좋은 곳이쿠다. 주황 점을 눌러 보라." : "점을 누르면 그 오름 이야기가 열리져. 날씨 칩을 누르면 날씨도 바뀌져.";
   $("greet").textContent = S.moving ? "길 안내 중이져. 천천히 걸으라." : (S.rain ? "오늘은 비가 오니 숲길 오름이 좋쿠다." : "아이고, 오느라 고생했져. 이리 와서 앉아 보라.");
   const b = $("banner");
   const show = (S.rain || S.lowPowerHint) && !S.lowPower && !S.bannerOff;
