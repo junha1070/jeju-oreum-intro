@@ -19,7 +19,7 @@ New-Item -ItemType Directory -Force -Path $queue | Out-Null
 Get-ChildItem $queue -File -ErrorAction SilentlyContinue | Remove-Item -Force
 $timeoutSec = 170
 $maxPending = 2
-$types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.json'='application/json; charset=utf-8'; '.md'='text/markdown; charset=utf-8'; '.css'='text/css; charset=utf-8' }
+$types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.json'='application/json; charset=utf-8'; '.md'='text/markdown; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.png'='image/png'; '.jpg'='image/jpeg'; '.svg'='image/svg+xml' }
 $testConfig = 'window.TAMRA_CONFIG = { ai: { enabled: true, provider: "proxy", endpoint: "http://localhost:' + $Port + '/recommend", model: "", systemPromptPath: "prompts/system-prompt.md", timeoutMs: 180000 } };'
 
 function SendBytes($ctx, [int]$code, [string]$type, [byte[]]$bytes) {

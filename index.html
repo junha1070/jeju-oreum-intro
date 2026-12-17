@@ -35,6 +35,10 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
 .cards{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
 .card{flex:none;width:236px;scroll-snap-align:start;background:#fffdf7;border:2px solid var(--line);border-radius:16px;padding:12px 13px}
 .card.sel{border-color:var(--tan)}
+.thumb{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#fff3df}
+.thumb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 55%}
+.thumb figcaption{font-size:13px;line-height:1.4;color:#5f6468;text-align:right;padding:3px 8px 4px;background:#fffdf7}
+.thumb.noai figcaption{display:none}
 .card h3{margin:0;font-size:17px;color:var(--basalt)}
 .meta{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
 .chip{padding:2px 9px;border-radius:99px;font-size:13px;background:#eef0f1;white-space:nowrap}
@@ -209,7 +213,8 @@ const DATA = {
                        "rainOk":  true,
                        "rainNote":  "계단이라 걸을 수는 있지만 젖으면 미끄럽고, 비바람이 세면 입장을 막을 수 있음",
                        "intro":  "바다에서 솟은 분화구 위로 해가 뜨는 제주의 대표 일출 명소.",
-                       "needsCheck":  false
+                       "needsCheck":  false,
+                       "image":  "images/oreums/seongsan-ilchulbong.png"
                    },
                    {
                        "id":  2,
@@ -230,7 +235,8 @@ const DATA = {
                        "rainOk":  false,
                        "rainNote":  "그늘 없는 열린 능선이라 비바람이 그대로 맞고 흙길이 미끄러움",
                        "intro":  "저녁 하늘에 샛별처럼 뜬 오름으로, 가을 억새와 노을이 좋다.",
-                       "needsCheck":  false
+                       "needsCheck":  false,
+                       "image":  "images/oreums/saebyeol-oreum.png"
                    },
                    {
                        "id":  3,
@@ -252,7 +258,8 @@ const DATA = {
                        "rainNote":  "흙길이 질척이고 바람이 강해 비 오는 날은 비추천",
                        "intro":  "둥근 달 같은 깊은 분화구와 가을 은빛 억새로 유명한 동쪽 오름.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 소개의 '오름의 여왕' 표현은 따라비오름에 붙는 별칭이라 잘못 붙였을 수 있어 삭제함. 시간은 오름소개.txt(편도 20~30분)와 맞음"
+                       "checkReason":  "확인 필요: 소개의 '오름의 여왕' 표현은 따라비오름에 붙는 별칭이라 잘못 붙였을 수 있어 삭제함. 시간은 오름소개.txt(편도 20~30분)와 맞음",
+                       "image":  "images/oreums/darangswi-oreum.png"
                    },
                    {
                        "id":  4,
@@ -274,7 +281,8 @@ const DATA = {
                        "rainOk":  false,
                        "rainNote":  "완만하지만 능선이 훼손되기 쉬워 젖은 날은 탐방을 피하는 편이 좋음",
                        "intro":  "부드러운 능선이 이어져 처음 오르는 사람에게 좋은 오름.",
-                       "needsCheck":  false
+                       "needsCheck":  false,
+                       "image":  "images/oreums/yongnuni-oreum.png"
                    },
                    {
                        "id":  5,
@@ -295,7 +303,8 @@ const DATA = {
                        "rainOk":  false,
                        "rainNote":  "풀 사이 흙길이 젖으면 미끄러워 비 오는 날은 비추천",
                        "intro":  "세 개의 분화구와 굽이치는 능선이 어우러진 가을 억새 명소.",
-                       "needsCheck":  false
+                       "needsCheck":  false,
+                       "image":  "images/oreums/ttarabi-oreum.png"
                    },
                    {
                        "id":  6,
@@ -316,7 +325,8 @@ const DATA = {
                        "rainOk":  true,
                        "rainNote":  "짧고 완만해 가벼운 비에도 걸을 수 있으나 정상 풀길은 미끄러울 수 있음",
                        "intro":  "정상까지 짧게 걸으면 둥근 분화구와 삼나무 띠가 한눈에 들어온다.",
-                       "needsCheck":  false
+                       "needsCheck":  false,
+                       "image":  "images/oreums/abu-oreum.png"
                    },
                    {
                        "id":  7,
@@ -337,7 +347,8 @@ const DATA = {
                        "rainNote":  "숲길이 많아 가벼운 비에는 비교적 걸을 만함",
                        "intro":  "송당 일대의 작고 조용한 오름으로 숲길 산책 느낌이 난다.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 소재지(송당 일대)와 오르는 시간(15분)이 불확실"
+                       "checkReason":  "확인 필요: 소재지(송당 일대)와 오르는 시간(15분)이 불확실",
+                       "image":  "images/oreums/sonji-oreum.png"
                    },
                    {
                        "id":  8,
@@ -360,7 +371,8 @@ const DATA = {
                        "rainNote":  "탐방로가 정비돼 있지만 사전 예약제이고 기상에 따라 통제될 수 있음",
                        "intro":  "용암 동굴과 원시림을 걷는 세계자연유산 탐방 코스.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 90분은 코스 전체 추정값이며 코스별 시간이 다름. 예약제·통제 여부는 공식 안내 확인"
+                       "checkReason":  "확인 필요: 90분은 코스 전체 추정값이며 코스별 시간이 다름. 예약제·통제 여부는 공식 안내 확인",
+                       "image":  "images/oreums/geomun-oreum.png"
                    },
                    {
                        "id":  9,
@@ -382,7 +394,8 @@ const DATA = {
                        "rainNote":  "계단과 데크가 있어 비교적 걸을 만하지만 젖은 계단은 조심",
                        "intro":  "정상 분화구에 습지가 있어 물을 품은 오름으로 알려져 있다.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 오르는 시간(20분)과 계단·데크 구간 여부가 불확실"
+                       "checkReason":  "확인 필요: 오르는 시간(20분)과 계단·데크 구간 여부가 불확실",
+                       "image":  "images/oreums/mulyeongari-oreum.png"
                    },
                    {
                        "id":  10,
@@ -405,7 +418,8 @@ const DATA = {
                        "rainNote":  "탐방로 외 풀밭이 미끄럽고 바람이 센 편이라 비 오는 날은 비추천",
                        "intro":  "능선에서 주변 오름이 사방으로 겹겹이 보이는 전망이 좋다.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 소재지와 오르는 시간(15분)이 불확실"
+                       "checkReason":  "확인 필요: 소재지와 오르는 시간(15분)이 불확실",
+                       "image":  "images/oreums/baegyagi-oreum.png"
                    },
                    {
                        "id":  11,
@@ -427,7 +441,8 @@ const DATA = {
                        "rainNote":  "탁 트인 능선이라 비바람에 약함",
                        "intro":  "송당 일대에서 비교적 높아 주변 오름을 내려다보기 좋다.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 오르는 시간(25분)과 '송당 일대에서 비교적 높다'는 설명이 불확실"
+                       "checkReason":  "확인 필요: 오르는 시간(25분)과 '송당 일대에서 비교적 높다'는 설명이 불확실",
+                       "image":  "images/oreums/nopeun-oreum.png"
                    },
                    {
                        "id":  12,
@@ -450,7 +465,8 @@ const DATA = {
                        "rainNote":  "시야가 열린 정상이라 비바람이 강하고 시야도 가림",
                        "intro":  "정상 분화구의 물과 비양도 방향 노을 풍경으로 유명하다.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 분화구 물은 계절·강수에 따라 마를 수 있음"
+                       "checkReason":  "확인 필요: 분화구 물은 계절·강수에 따라 마를 수 있음",
+                       "image":  "images/oreums/geum-oreum.png"
                    },
                    {
                        "id":  13,
@@ -473,7 +489,8 @@ const DATA = {
                        "rainNote":  "배편이 기상에 좌우되고 비가 오면 결항 가능성이 큼",
                        "intro":  "배를 타고 들어가는 비양도의 작은 봉우리로 바다 전망이 좋다.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 배 운항 시간·결항, 섬 안 소요 시간(30분)이 불확실"
+                       "checkReason":  "확인 필요: 배 운항 시간·결항, 섬 안 소요 시간(30분)이 불확실",
+                       "image":  "images/oreums/biyang-bong.png"
                    },
                    {
                        "id":  14,
@@ -495,7 +512,8 @@ const DATA = {
                        "rainOk":  false,
                        "rainNote":  "바람이 강한 해안 언덕이라 비바람에는 비추천",
                        "intro":  "마라도와 산방산이 보이는 해안 오름으로 둘레길이 잘 되어 있다.",
-                       "needsCheck":  false
+                       "needsCheck":  false,
+                       "image":  "images/oreums/songaksan.png"
                    },
                    {
                        "id":  15,
@@ -517,7 +535,8 @@ const DATA = {
                        "rainNote":  "정상 부근 바위와 흙길이 젖으면 미끄러움",
                        "intro":  "남쪽 바다와 산방산, 한라산을 함께 보는 전망 오름.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 일출 명소라는 설명과 오르는 시간(20분)이 불확실"
+                       "checkReason":  "확인 필요: 일출 명소라는 설명과 오르는 시간(20분)이 불확실",
+                       "image":  "images/oreums/gunsan-oreum.png"
                    },
                    {
                        "id":  16,
@@ -539,7 +558,8 @@ const DATA = {
                        "rainNote":  "가파른 구간이 많아 젖으면 위험",
                        "intro":  "박쥐 모양이라 이름 붙었다고 전해지며 오르막이 가파르다.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 난이도(어려움)와 오르는 시간(35분)이 불확실"
+                       "checkReason":  "확인 필요: 난이도(어려움)와 오르는 시간(35분)이 불확실",
+                       "image":  "images/oreums/dansan.png"
                    },
                    {
                        "id":  17,
@@ -561,7 +581,8 @@ const DATA = {
                        "rainNote":  "풀길과 계단이 젖으면 미끄러워 비 오는 날은 비추천",
                        "intro":  "성읍민속마을 근처에서 한라산과 동쪽 오름군이 보이는 오름.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 소재지·오르는 시간(20분)과 전망 설명이 불확실"
+                       "checkReason":  "확인 필요: 소재지·오르는 시간(20분)과 전망 설명이 불확실",
+                       "image":  "images/oreums/yeongjusan.png"
                    },
                    {
                        "id":  18,
@@ -583,7 +604,8 @@ const DATA = {
                        "rainOk":  true,
                        "rainNote":  "짧고 길이 정비돼 있어 가벼운 비에도 걸을 만함",
                        "intro":  "공항 근처의 낮은 봉우리로, 오르는 시간이 짧아 일정이 빠듯할 때 좋다.",
-                       "needsCheck":  false
+                       "needsCheck":  false,
+                       "image":  "images/oreums/dodubong.png"
                    },
                    {
                        "id":  19,
@@ -605,7 +627,8 @@ const DATA = {
                        "rainOk":  true,
                        "rainNote":  "포장·정비된 산책로가 많아 비교적 걷기 편함",
                        "intro":  "제주항과 바다가 내려다보이는 시내 가까운 노을 명소.",
-                       "needsCheck":  false
+                       "needsCheck":  false,
+                       "image":  "images/oreums/sarabong.png"
                    },
                    {
                        "id":  20,
@@ -626,7 +649,8 @@ const DATA = {
                        "rainOk":  true,
                        "rainNote":  "해안 산책로가 정비돼 있으나 바람이 강한 날은 주의",
                        "intro":  "사라봉 옆 해안 절벽을 따라 걷는 산책 코스.",
-                       "needsCheck":  false
+                       "needsCheck":  false,
+                       "image":  "images/oreums/byeoldobong.png"
                    },
                    {
                        "id":  21,
@@ -649,7 +673,8 @@ const DATA = {
                        "rainNote":  "정비된 탐방로와 숲 그늘이 있어 비교적 걸을 만하나 안개가 짙을 수 있음",
                        "intro":  "한라산 자락에서 정상 전망과 숲을 함께 즐기는 오름.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 오르는 시간(30분)과 탐방로 개방 상태가 불확실"
+                       "checkReason":  "확인 필요: 오르는 시간(30분)과 탐방로 개방 상태가 불확실",
+                       "image":  "images/oreums/eoseungsaengak.png"
                    },
                    {
                        "id":  22,
@@ -671,7 +696,8 @@ const DATA = {
                        "rainNote":  "숲과 열린 능선이 섞여 있고 젖으면 미끄러운 구간이 있음",
                        "intro":  "큰 노꼬메와 작은 노꼬메가 나란히 선 서쪽 중산간 오름.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 큰·작은 노꼬메 구분과 오르는 시간(25분)이 불확실(더 걸릴 수 있음)"
+                       "checkReason":  "확인 필요: 큰·작은 노꼬메 구분과 오르는 시간(25분)이 불확실(더 걸릴 수 있음)",
+                       "image":  "images/oreums/nokkome-oreum.png"
                    },
                    {
                        "id":  23,
@@ -693,7 +719,8 @@ const DATA = {
                        "rainNote":  "풀길과 흙길이 젖으면 미끄럽고 바람이 셈",
                        "intro":  "성산일출봉과 우도가 보이는 가벼운 전망 오름.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 소재지와 오르는 시간(15분)이 불확실"
+                       "checkReason":  "확인 필요: 소재지와 오르는 시간(15분)이 불확실",
+                       "image":  "images/oreums/malmi-oreum.png"
                    },
                    {
                        "id":  24,
@@ -715,7 +742,8 @@ const DATA = {
                        "rainNote":  "계단과 흙길이 가파르고 젖으면 미끄러움",
                        "intro":  "제주 동쪽 끝에서 일출과 우도 풍경을 보기 좋은 오름.",
                        "needsCheck":  true,
-                       "checkReason":  "확인 필요: 오르는 시간(15분)과 난이도가 불확실"
+                       "checkReason":  "확인 필요: 오르는 시간(15분)과 난이도가 불확실",
+                       "image":  "images/oreums/jimibong.png"
                    }
                ]
 };
@@ -749,9 +777,16 @@ function drawMap(){
   $("map").querySelectorAll(".pin").forEach(p => p.addEventListener("click", () => openStory(+p.dataset.id, "half")));
 }
 function diffCls(d){ return d==="쉬움"?"ok":d==="보통"?"mid":"hard"; }
-function cardHtml(o){
+/* 이미지가 없거나 못 불러올 때 보여 줄 기본 그림 — 콘셉트 색(현무암·귤색·바다 청록·유채 노랑)으로 그린 오름 */
+const DEFAULT_ART = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#FFF3DF"/><circle cx="238" cy="62" r="26" fill="#F6D65A"/><rect y="150" width="320" height="50" fill="#2F8F8A"/><path d="M0 150 Q70 150 100 108 Q118 86 142 88 Q160 98 178 88 Q202 86 222 108 Q252 150 320 150Z" fill="#3B4147"/><path d="M0 150 Q40 150 62 128 Q86 104 120 150Z" fill="#4d555c"/><path d="M0 172 Q40 166 80 172 T160 172 T240 172 T320 172" stroke="#BFE3DF" stroke-width="3" fill="none"/><rect x="0" y="146" width="320" height="5" fill="#F2992E"/></svg>');
+function thumbHtml(o){
+  const has = !!o.image;
+  return `<figure class="thumb${has ? "" : " noai"}"><img src="${has ? esc(o.image) : DEFAULT_ART}" alt="${esc(o.name)} 그림${has ? " (AI로 만든 이미지)" : ""}" loading="lazy" onerror="this.onerror=null;this.src=DEFAULT_ART;this.alt='기본 그림';this.parentNode.classList.add('noai')"><figcaption>AI로 만든 이미지</figcaption></figure>`;
+}
+function cardHtml(o, withImg){
   const inPlan = S.plan.includes(o.id);
   return `<div class="card ${S.cur===o.id?"sel":""}" data-id="${o.id}">
+   ${withImg ? thumbHtml(o) : ""}
    <h3>${esc(o.name)}</h3>
    <div class="meta"><span class="chip ${diffCls(o.difficulty)}">${o.difficulty}</span><span class="chip">약 ${o.climbMinutes}분</span><span class="chip ${o.rainOk?"rain":"norain"}">${o.rainOk?"비 와도 괜찮음":"비 오는 날 비추천"}</span>${o.needsCheck?'<span class="chip warn">확인 필요</span>':""}</div>
    <div class="meta">${o.moodTags.slice(0,3).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>
@@ -768,7 +803,7 @@ function drawHome(){
   b.innerHTML = `<span>${S.rain ? "비 오는 날이져. 저전력으로 바꿀까?" : "배터리가 얼마 안 남았져. 저전력으로 바꿀까?"}</span><button class="b2" id="bn">그래, 바꿔 줘</button>`;
   const bn = $("bn"); if (bn) bn.onclick = () => { S.lowPower = true; drawSet(); drawHome(); toast("불을 조금 낮췄져. 오래 걸을 수 있쿠다."); };
   $("cardTitle").textContent = S.rain ? "비 와도 걷기 좋은 이야기 카드" : "근처 이야기 카드";
-  $("cards").innerHTML = ranked().map(cardHtml).join("");
+  $("cards").innerHTML = ranked().map(o => cardHtml(o)).join("");
   $("planCnt").textContent = S.plan.length;
   drawMap();
 }
@@ -1048,10 +1083,10 @@ function drawRec0(){
   $("recSub").textContent = `${a.who} · ${a.walk} · ${a.time} · ${a.view}${S.rain ? " · 비 오는 날" : ""}`;
   drawAiBox();
   if (S.ai.status === "ok") {
-    $("recList").innerHTML = S.ai.data.recommendations.map((x,i) => cardHtml(byId(x.id)).replace('<div class="row">', `<div class="why ai"><b>${i+1}번 · AI 추천</b><br>${esc(x.reason)}${byId(x.id).needsCheck ? " (시간·난이도는 확인 필요)" : ""}</div><div class="course">🧭 <b>코스</b> ${esc(x.course)}</div><div class="row">`)).join("");
+    $("recList").innerHTML = S.ai.data.recommendations.map((x,i) => cardHtml(byId(x.id), true).replace('<div class="row">', `<div class="why ai"><b>${i+1}번 · AI 추천</b><br>${esc(x.reason)}${byId(x.id).needsCheck ? " (시간·난이도는 확인 필요)" : ""}</div><div class="course">🧭 <b>코스</b> ${esc(x.course)}</div><div class="row">`)).join("");
     return;
   }
-  $("recList").innerHTML = r.length ? `<p class="sub" style="margin:0 0 6px">규칙 추천 결과예요.</p>` + r.map((x,i) => cardHtml(x.o).replace('<div class="row">', `<div class="why"><b>${i+1}위 · ${x.s}/${RULE.max}점</b><br>${esc(x.why)}${x.o.needsCheck ? " (시간·난이도는 확인 필요)" : ""}</div><div class="row">`)).join("") : `<div class="empty">점수가 5점을 넘는 오름이 없었져.<br>걷는 시간이나 풍경을 조금 넓혀 보라.<button class="b1 big" id="recAgain" style="margin-top:14px">취향 다시 고르기</button></div>`;
+  $("recList").innerHTML = r.length ? `<p class="sub" style="margin:0 0 6px">규칙 추천 결과예요.</p>` + r.map((x,i) => cardHtml(x.o, true).replace('<div class="row">', `<div class="why"><b>${i+1}위 · ${x.s}/${RULE.max}점</b><br>${esc(x.why)}${x.o.needsCheck ? " (시간·난이도는 확인 필요)" : ""}</div><div class="row">`)).join("") : `<div class="empty">점수가 5점을 넘는 오름이 없었져.<br>걷는 시간이나 풍경을 조금 넓혀 보라.<button class="b1 big" id="recAgain" style="margin-top:14px">취향 다시 고르기</button></div>`;
 }
 
 $("pDone").onclick = () => { aiSeq++; S.ai = {status:"idle", data:null, msg:""}; go("rec"); drawRec(); };
