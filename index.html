@@ -95,6 +95,13 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
 .opt{background:#fff;color:var(--basalt);border:2px solid var(--line);text-align:left;padding:16px;font-size:18px;box-shadow:0 3px 0 var(--line)}
 #pDone{position:sticky;bottom:76px;z-index:5}
 .why{background:#fff3df;border-left:4px solid var(--tan);border-radius:8px;padding:8px 10px;margin:4px 0 10px;font-size:14px;line-height:1.5;color:var(--basalt)}
+.aibox{background:#eef8f6;border:2px solid #b7dcd5;border-radius:16px;padding:12px 14px;margin:6px 0 12px}
+#recList .card{width:100%}
+.aibox.off{background:#f3f1ea;border-color:var(--line)}
+.aibox p{margin:4px 0 10px;font-size:14px;line-height:1.5;color:#3b4147}
+.aibox button{width:100%}
+.course{background:#eef8f6;border-radius:8px;padding:8px 10px;margin:-4px 0 10px;font-size:14px;line-height:1.5;color:var(--basalt)}
+.why.ai{background:#e3f3f0;border-left-color:var(--sea)}
 .opt small{display:block;font-size:14px;font-weight:400;color:#5f6468;margin-top:2px}
 .opt.sel{border-color:var(--tan);background:#fff3df;box-shadow:0 3px 0 var(--tan-d)}
 .toast{position:absolute;box-shadow:0 4px 14px #0004;left:16px;right:16px;bottom:140px;background:var(--basalt);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;z-index:50;display:none;line-height:1.5}
@@ -150,6 +157,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
   <button class="b3" id="recBack" style="padding:7px 12px;font-size:14px;margin-bottom:8px">← 취향 다시 고르기</button>
   <h1>할망이 골라 봤져</h1>
   <p class="sub" id="recSub"></p>
+  <div id="aiBox"></div>
   <div id="recList"></div>
  </section>
 
@@ -169,6 +177,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
  <div class="toast" id="toast"></div>
 </div>
 
+<script src="config.js"></script>
 <script>
 const DATA = {
     "title":  "제주 오름 데이터",
@@ -930,7 +939,84 @@ function recommend(){
   cand.forEach(x => { if (pick.length < 3 && (cnt[x.o.region]||0) < 2) { pick.push(x); cnt[x.o.region] = (cnt[x.o.region]||0)+1; } });
   cand.forEach(x => { if (pick.length < 3 && !pick.includes(x)) pick.push(x); });
   return pick;
-}$("pDone").onclick = () => { go("rec"); drawRec(); };
+}
+
+/* ===== AI 추천 자리 (설정은 config.js, 고정 지시는 prompts/system-prompt.md) ===== */
+S.ai = {status:"idle", data:null, msg:""};
+let aiSeq = 0;
+const aiCfg = () => ((window.TAMRA_CONFIG || {}).ai) || {};
+const AI_FIELDS = o => ({id:o.id, name:o.name, region:o.region, climbMinutes:o.climbMinutes, difficulty:o.difficulty, companions:o.companions, moodTags:o.moodTags, rainOk:o.rainOk, intro:o.intro, needsCheck:!!o.needsCheck});
+/* 보낼 요청의 모양: {system, model, input:{preferences, weather, oreums}} */
+function buildAiRequest(system){
+  const a = P.a, c = aiCfg();
+  return {system, model:c.model || "", input:{preferences:{who:a.who, condition:a.walk, time:a.time, view:a.view}, weather:{rain:!!S.rain}, oreums:O.map(AI_FIELDS)}};
+}
+/* 받을 답의 모양: {recommendations:[{id,name,reason,course}]} — 맞지 않으면 버리고 규칙 추천으로 대신함 */
+function validateAi(body){
+  if (typeof body === "string") { try { body = JSON.parse(body.trim().replace(/^```(?:json)?|```$/g, "")); } catch(e) { throw new Error("JSON이 아님"); } }
+  const r = body && body.recommendations;
+  if (!Array.isArray(r) || r.length < 1 || r.length > 3) throw new Error("추천 개수가 맞지 않음");
+  const seen = new Set();
+  r.forEach(x => {
+    const o = x && byId(x.id);
+    if (!o || o.name !== x.name) throw new Error("목록에 없는 오름");
+    if (seen.has(x.id)) throw new Error("같은 오름이 겹침"); seen.add(x.id);
+    if (S.rain && !o.rainOk) throw new Error("비 오는 날 비추천 오름");
+    if (typeof x.reason !== "string" || !x.reason.trim() || x.reason.length > 120) throw new Error("이유 형식 오류");
+    if (typeof x.course !== "string" || !x.course.trim() || x.course.length > 300) throw new Error("코스 설명 형식 오류");
+  });
+  return {recommendations: r.map(x => ({id:x.id, name:x.name, reason:x.reason.trim(), course:x.course.trim()}))};
+}
+async function askAi(){
+  const c = aiCfg();
+  if (!c.enabled || !c.provider || c.provider === "none") throw new Error("연결 안 함");
+  if (c.provider === "mock") {
+    await new Promise(r => setTimeout(r, 600));
+    return validateAi({recommendations: recommend().map(x => ({id:x.o.id, name:x.o.name, reason:x.why.replace(/ 골랐져\.?.*$/, "").slice(0,100) + " (시험용 답)", course:`${x.o.name}은 약 ${x.o.climbMinutes}분 걸으면 되더라. 천천히 올라가서 풍경을 보고 내려오라. (시험용 답)`}))});
+  }
+  if (c.provider !== "proxy" || !c.endpoint) throw new Error("endpoint가 비어 있음");
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), c.timeoutMs || 15000);
+  try {
+    const sp = await fetch(c.systemPromptPath || "prompts/system-prompt.md", {signal:ctrl.signal});
+    if (!sp.ok) throw new Error("시스템 프롬프트를 못 읽음");
+    const text = await sp.text(), i = text.indexOf("\n---\n");
+    const system = (i >= 0 ? text.slice(i + 5) : text).trim();
+    const res = await fetch(c.endpoint, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(buildAiRequest(system)), signal:ctrl.signal});
+    if (!res.ok) throw new Error("서버 오류 " + res.status);
+    return validateAi(await res.json());
+  } finally { clearTimeout(timer); }
+}
+function drawAiBox(){
+  const c = aiCfg(), on = c.enabled && c.provider && c.provider !== "none", s = S.ai.status, b = $("aiBox");
+  let h = `<b>✨ AI 할망에게 물어보기</b>`;
+  if (!on) h += `<p>AI 연결은 꺼져 있져. 지금은 규칙으로 고른 결과를 보여 주고 있쿠다.</p><button class="b3" disabled style="opacity:.6">AI 연결 안 함</button>`;
+  else if (s === "loading") h += `<p>할망이 생각하는 중이쿠다… 조금만 기다리라.</p><button class="b3" disabled>생각 중…</button>`;
+  else if (s === "ok") h += `<p>AI 할망이 고른 결과예요. 아래 카드에 이유와 코스가 있져.</p><button class="b3" id="aiRule">규칙 추천으로 보기</button>`;
+  else if (s === "fail") h += `<p>${esc(S.ai.msg)}</p><button class="b3" id="aiAsk">다시 물어보기</button>`;
+  else h += `<p>취향과 오름 목록을 보내서 할망이 직접 골라 주게 해 볼까?</p><button class="b1" id="aiAsk">AI 할망에게 물어보기</button>`;
+  b.className = "aibox" + (on ? "" : " off"); b.innerHTML = h;
+}
+$("aiBox").addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t || t.disabled) return;
+  if (t.id === "aiRule") { S.ai = {status:"idle", data:null, msg:""}; drawRec(); return; }
+  if (t.id !== "aiAsk") return;
+  const my = ++aiSeq; S.ai = {status:"loading", data:null, msg:""}; drawRec();
+  try { const d = await askAi(); if (my !== aiSeq) return; S.ai = {status:"ok", data:d, msg:""}; }
+  catch (err) { if (my !== aiSeq) return; S.ai = {status:"fail", data:null, msg:"AI 할망이 답을 못 했져. 규칙으로 고른 추천을 대신 보여 줄게. (" + (err.name === "AbortError" ? "시간이 너무 걸림" : err.message) + ")"}; }
+  drawRec();
+});
+function drawRec(){
+  const a = P.a, r = recommend();
+  $("recSub").textContent = `${a.who} · ${a.walk} · ${a.time} · ${a.view}${S.rain ? " · 비 오는 날" : ""}`;
+  drawAiBox();
+  if (S.ai.status === "ok") {
+    $("recList").innerHTML = S.ai.data.recommendations.map((x,i) => cardHtml(byId(x.id)).replace('<div class="row">', `<div class="why ai"><b>${i+1}번 · AI 추천</b><br>${esc(x.reason)}${byId(x.id).needsCheck ? " (시간·난이도는 확인 필요)" : ""}</div><div class="course">🧭 <b>코스</b> ${esc(x.course)}</div><div class="row">`)).join("");
+    return;
+  }
+  $("recList").innerHTML = r.length ? `<p class="sub" style="margin:0 0 6px">규칙 추천 결과예요.</p>` + r.map((x,i) => cardHtml(x.o).replace('<div class="row">', `<div class="why"><b>${i+1}위 · ${x.s}/${RULE.max}점</b><br>${esc(x.why)}${x.o.needsCheck ? " (시간·난이도는 확인 필요)" : ""}</div><div class="row">`)).join("") : `<div class="empty">점수가 5점을 넘는 오름이 없었져.<br>걷는 시간이나 풍경을 조금 넓혀 보라.<button class="b1 big" id="recAgain" style="margin-top:14px">취향 다시 고르기</button></div>`;
+}
+
+$("pDone").onclick = () => { aiSeq++; S.ai = {status:"idle", data:null, msg:""}; go("rec"); drawRec(); };
 $("recBack").onclick = () => { go("pref"); drawPref(); };
 $("recList").addEventListener("click", e => {
   const t = e.target.closest("button"), card = e.target.closest(".card");
