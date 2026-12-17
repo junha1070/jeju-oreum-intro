@@ -903,11 +903,11 @@ $("pOpts").addEventListener("click", e => {
 $("pPrev").onclick = () => { if (P.i === 0) go("home"); else { P.i--; drawPref(); } };
 $("prefGo").onclick = () => { P.i = 0; go("pref"); drawPref(); };
 const TAGS = {"일출·노을":["일출","노을"],"억새·능선":["억새","능선"],"숲길":["숲길","숲","삼나무 숲"],"바다 전망":["바다 전망","바다","해안"]};
-const RULE = {who:3, view:3, viewBonus:1, walk:2, time:2, max:11, min:5};
+const RULE = {who:3, view:3, viewBonus:1, walk:2, time:2, max:11, min:5, checkPenalty:1};
 function recommend(){
   const a = P.a, want = TAGS[a.view] || [];
   const longFirst = a.time === "하루 종일" || a.walk === "가뿐해요";
-  const cand = O.filter(o => !(S.rain && !o.rainOk)).map(o => {
+  const cand = O.filter(o => !(S.rain && !o.rainOk) && !(a.walk === "좀 피곤해요" && o.difficulty !== "쉬움") && !(a.walk === "보통이에요" && o.difficulty === "어려움")).map(o => {
     const m = o.climbMinutes, d = o.difficulty;
     const hits = o.moodTags.filter(t => want.some(w => t.includes(w)));
     const sc = {who:o.companions.includes(a.who) ? RULE.who : 0, walk:0, time:0, view:0};
@@ -921,7 +921,7 @@ function recommend(){
     else sc.time = m >= 25 ? 2 : 1;
     // 풍경: 맞으면 3점, 태그가 2개 이상 맞으면 +1, 아무거나는 모두 1점
     sc.view = !want.length ? 1 : hits.length ? RULE.view + (hits.length > 1 ? RULE.viewBonus : 0) : 0;
-    const s = sc.who + sc.walk + sc.time + sc.view;
+    const s = sc.who + sc.walk + sc.time + sc.view - (o.needsCheck ? RULE.checkPenalty : 0);
     const parts = [];
     if (sc.who) parts.push({"혼자":"혼자 걷기 좋고","커플":"둘이 가기 좋고","가족":"가족과 가기 좋고","친구":"친구와 가기 좋고"}[a.who]);
     if (sc.walk === 2 || (sc.walk === 1 && a.walk !== "가뿐해요")) parts.push(a.walk === "좀 피곤해요" ? `${d} 길이라 오늘 몸에 부담이 적고` : a.walk === "보통이에요" ? `${d} 길이라 무리 없고` : "");
