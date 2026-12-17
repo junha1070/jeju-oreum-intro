@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탐라길 메뉴 구조도 — 두 가지 안</title>
+<style>
+  :root { --teal:#1f8a8a; --orange:#f28c28; --ink:#2b2f33; --muted:#6b7177; --line:#b9c2c7; --bg:#faf7f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  main { max-width:1440px; margin:0 auto; padding:28px 20px 48px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 14px; }
+  .top { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; margin:0 0 14px; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; align-items:center; flex:1; }
+  .legend i { display:inline-block; width:26px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:6px; }
+  .motion { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; font:inherit; font-size:13px; cursor:pointer; }
+  .motion[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .pair { display:grid; grid-template-columns:1fr; gap:18px; align-items:start; }
+  @media (min-width: 1100px) { .pair { grid-template-columns:1fr 1fr; } }
+  .col h2 { font-size:18px; margin:0 0 2px; }
+  .col .tag { color:var(--muted); font-size:13px; margin:0 0 8px; }
+  .card { background:#fff; border-radius:14px; padding:10px; box-shadow:0 1px 6px rgba(0,0,0,.08); }
+  svg { width:100%; height:auto; display:block; }
+  svg text { font-family:inherit; }
+  .why { background:#fff; border-radius:14px; padding:14px 18px; margin-top:12px; box-shadow:0 1px 6px rgba(0,0,0,.08); line-height:1.7; font-size:14.5px; }
+  .why h3 { font-size:15px; margin:0 0 6px; }
+  .why p { margin:0 0 4px; }
+
+  /* ---------- B안 동적 표현 ---------- */
+  #mapB .node { cursor:pointer; outline:none; transition:opacity .25s; }
+  #mapB .node:focus-visible rect, #mapB .node:focus-visible circle.body { stroke:#2b2f33; stroke-width:3; }
+  #mapB .link { transition:opacity .25s; }
+  #mapB.focus .node:not(.on), #mapB.focus .link:not(.on) { opacity:.22; }
+  #mapB .flow { stroke-dasharray:2 10; animation:flow 1.6s linear infinite; }
+  #mapB .flow.soft { animation-duration:2.6s; }
+  @keyframes flow { to { stroke-dashoffset:-24; } }
+  #mapB .bob { animation:bob 4.2s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+  #mapB .pulse { transform-box:fill-box; transform-origin:center; animation:pulse 3s ease-out infinite; }
+  @keyframes pulse { 0% { transform:scale(.92); opacity:.55; } 100% { transform:scale(1.35); opacity:0; } }
+  #mapB .node:hover .body, #mapB .node.on .body { filter:drop-shadow(0 3px 6px rgba(0,0,0,.25)); }
+  body.still #mapB .flow, body.still #mapB .bob, body.still #mapB .pulse { animation:none; }
+  @media (prefers-reduced-motion: reduce) { #mapB .flow, #mapB .bob, #mapB .pulse { animation:none; } }
+  .detail { min-height:3.4em; margin:8px 4px 2px; font-size:14px; line-height:1.6; padding:8px 12px; background:#f3f6f7; border-radius:10px; }
+  .detail b { color:var(--teal); }
+
+  /* ---------- 비교표 ---------- */
+  .cmp { background:#fff; border-radius:14px; padding:16px 18px; margin-top:20px; box-shadow:0 1px 6px rgba(0,0,0,.08); }
+  .cmp h2 { font-size:18px; margin:0 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; line-height:1.6; }
+  th, td { border:1px solid #dfe5e8; padding:9px 12px; vertical-align:top; text-align:left; }
+  th { background:#f3f6f7; width:16%; }
+  thead th { text-align:center; width:auto; }
+  td.pro::before { content:"＋ "; color:var(--teal); font-weight:700; }
+  td.con::before { content:"－ "; color:#c9503c; font-weight:700; }
+  td ul { margin:0; padding-left:0; list-style:none; }
+  td li { margin:0 0 4px; }
+  .rec { margin-top:14px; background:#fff4cc; border-radius:10px; padding:12px 16px; font-size:14.5px; line-height:1.7; color:#4d3d00; }
+  .note { margin-top:10px; font-size:12.5px; color:var(--muted); }
+  .decision { background:#e3f3f1; border-left:5px solid var(--teal); border-radius:10px; padding:10px 14px; font-size:14px; line-height:1.7; margin:0 0 14px; }
+  .chosen.part { background:#7c868c; }
+  .chosen { display:inline-block; background:var(--teal); color:#fff; font-size:12px; border-radius:999px; padding:2px 10px; margin-left:8px; vertical-align:2px; }
+
+  /* ---------- 이용 흐름도 ---------- */
+  .flowsec { margin-top:22px; }
+  .flowsec h2 { font-size:20px; margin:0 0 2px; }
+  .scene { background:#eaf4f7; border-radius:12px; padding:10px 14px; font-size:14px; line-height:1.65; margin:8px 0 10px; }
+  .flowlegend { display:flex; flex-wrap:wrap; gap:6px 20px; font-size:13px; margin:0 0 8px; align-items:center; }
+  .flowlegend svg { width:26px; height:16px; display:inline-block; vertical-align:-3px; margin-right:6px; }
+  #flow .redpulse { transform-box:fill-box; transform-origin:center; animation:rp 1.8s ease-out infinite; }
+  @keyframes rp { 0% { transform:scale(.9); opacity:.7; } 100% { transform:scale(1.9); opacity:0; } }
+  #flow .go { stroke-dasharray:6 8; animation:flow 1.4s linear infinite; }
+  body.still #flow .redpulse, body.still #flow .go { animation:none; }
+  @media (prefers-reduced-motion: reduce) { #flow .redpulse, #flow .go { animation:none; } }
+  .issues { display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; }
+  @media (min-width: 900px) { .issues { grid-template-columns:1fr 1fr; } }
+  .issue { background:#fff; border-left:5px solid #d33; border-radius:10px; padding:10px 14px; box-shadow:0 1px 6px rgba(0,0,0,.08); font-size:14px; line-height:1.6; }
+  .issue h3 { font-size:14.5px; margin:0 0 4px; color:#b02222; }
+  .issue h3 span { display:inline-block; background:#d33; color:#fff; border-radius:50%; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px; margin-right:6px; }
+  .issue p { margin:0 0 3px; }
+  .issue b { color:var(--ink); }
+  /* ---------- 제주 배경 ---------- */
+  .bg { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .bg svg { width:100%; height:100%; display:block; }
+  main { position:relative; z-index:1; padding-bottom:300px; }
+  .card, .why, .cmp, .issue { background-color:rgba(255,255,255,.94); }
+  .bg .cloud { animation:drift 26s ease-in-out infinite alternate; }
+  .bg .cloud.c2 { animation-duration:34s; animation-delay:-8s; }
+  .bg .cloud.c3 { animation-duration:30s; animation-delay:-15s; }
+  @keyframes drift { from { transform:translateX(-40px); } to { transform:translateX(70px); } }
+  .bg .wave { animation:sway 5s linear infinite; }
+  .bg .wave.w2 { animation-duration:7s; animation-direction:reverse; }
+  @keyframes sway { from { transform:translateX(0); } to { transform:translateX(-100px); } }
+  .bg .gyul { animation:hop 3.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center bottom; }
+  .bg .gyul.g2 { animation-delay:-1.2s; } .bg .gyul.g3 { animation-delay:-2.4s; }
+  @keyframes hop { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+  body.still .bg .cloud, body.still .bg .wave, body.still .bg .gyul { animation:none; }
+  @media (prefers-reduced-motion: reduce) { .bg .cloud, .bg .wave, .bg .gyul { animation:none; } }
+  .solotbl th { width:auto; background:#efe9fb; color:#4b2c93; }
+  .solotbl td:first-child { white-space:nowrap; font-weight:700; color:#6a3fc4; }
+  .solotbl .addm { background:#f6f1ff; }
+  .solotbl .addm b { color:#6a3fc4; }
+  .sbadge { display:inline-block; background:#7a4fd0; color:#fff; border-radius:999px; padding:1px 9px; font-size:12.5px; margin-right:4px; }
+  .biggest { margin-top:12px; background:#fdeaea; border-radius:10px; padding:12px 16px; font-size:14.5px; line-height:1.7; color:#6e1414; }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" id="bgsvg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#cdeef1"/><stop offset=".65" stop-color="#fdf3dc"/><stop offset="1" stop-color="#fbf5e6"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <!-- 해 -->
+    <circle cx="1260" cy="120" r="74" fill="#ffe7a8" opacity=".55"/>
+    <circle cx="1260" cy="120" r="46" fill="#ffd166"/>
+    <!-- 구름 -->
+    <g class="cloud c1" fill="#fff" opacity=".9"><ellipse cx="240" cy="130" rx="72" ry="24"/><ellipse cx="200" cy="116" rx="36" ry="22"/><ellipse cx="282" cy="112" rx="42" ry="27"/></g>
+    <g class="cloud c2" fill="#fff" opacity=".85"><ellipse cx="760" cy="80" rx="60" ry="20"/><ellipse cx="730" cy="68" rx="30" ry="18"/><ellipse cx="788" cy="66" rx="34" ry="22"/></g>
+    <g class="cloud c3" fill="#fff" opacity=".8"><ellipse cx="1030" cy="230" rx="56" ry="18"/><ellipse cx="1004" cy="220" rx="26" ry="16"/><ellipse cx="1060" cy="216" rx="30" ry="20"/></g>
+    <!-- 한라산 (웃는 얼굴) -->
+    <path d="M-80,900 C100,770 230,650 330,610 Q420,580 510,610 C640,660 770,790 920,900 Z" fill="#b6dcc8"/>
+    <ellipse cx="420" cy="598" rx="50" ry="11" fill="#e3f4fa"/>
+    <g fill="#4b6b5b"><circle cx="385" cy="712" r="6"/><circle cx="455" cy="712" r="6"/></g>
+    <g fill="#ffb3b3" opacity=".7"><ellipse cx="360" cy="732" rx="14" ry="8"/><ellipse cx="480" cy="732" rx="14" ry="8"/></g>
+    <path d="M404,726 q16,16 32,0" fill="none" stroke="#4b6b5b" stroke-width="4" stroke-linecap="round"/>
+    <!-- 오름과 들판 -->
+    <ellipse cx="930" cy="905" rx="270" ry="112" fill="#a6d8b2"/>
+    <ellipse cx="1180" cy="915" rx="320" ry="92" fill="#94cca4"/>
+    <ellipse cx="110" cy="925" rx="250" ry="92" fill="#9fd4ae"/>
+    <!-- 유채꽃 -->
+    <g id="yuchae"></g>
+    <!-- 돌하르방 -->
+    <g transform="translate(1235,770) scale(1.25)">
+      <ellipse cx="0" cy="70" rx="44" ry="8" fill="#000" opacity=".08"/>
+      <rect x="-30" y="-4" width="60" height="72" rx="24" fill="#a7aeb5"/>
+      <ellipse cx="-8" cy="30" rx="9" ry="6" fill="#8c949b"/><ellipse cx="9" cy="24" rx="9" ry="6" fill="#8c949b"/>
+      <ellipse cx="0" cy="-30" rx="27" ry="29" fill="#a7aeb5"/>
+      <ellipse cx="0" cy="-54" rx="36" ry="9" fill="#8c949b"/>
+      <path d="M-25,-54 Q-25,-88 0,-88 Q25,-88 25,-54 Z" fill="#949ba2"/>
+      <ellipse cx="-10" cy="-34" rx="5" ry="3.3" fill="#4a4f55"/><ellipse cx="10" cy="-34" rx="5" ry="3.3" fill="#4a4f55"/>
+      <ellipse cx="0" cy="-24" rx="7" ry="9" fill="#8c949b"/>
+      <path d="M-8,-10 q8,7 16,0" fill="none" stroke="#4a4f55" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#ffb3b3" opacity=".6"><ellipse cx="-19" cy="-22" rx="5" ry="3"/><ellipse cx="19" cy="-22" rx="5" ry="3"/></g>
+      <g fill="#7f868d" opacity=".55"><circle cx="-14" cy="48" r="1.6"/><circle cx="12" cy="44" r="1.6"/><circle cx="-4" cy="56" r="1.6"/><circle cx="16" cy="58" r="1.6"/></g>
+    </g>
+    <!-- 귤 -->
+    <g id="gyuls"></g>
+    <!-- 바다 -->
+    <g class="wave w2" opacity=".75"><path id="wv2" fill="#a9dce3"/></g>
+    <g class="wave"><path id="wv1" fill="#80cbd6"/></g>
+  </svg>
+</div>
+<main>
+  <h1>탐라길 메뉴 구조도 — 두 가지 안</h1>
+  <p class="sub">「꼭 필요」 기능 4개로 만든 1단계 앱의 메뉴 · 핵심 페르소나: 오지훈·정다은(커플형) · 같은 기능, 다른 메뉴 구성</p>
+  <div class="decision"><b>결정:</b> 첫 버전은 <b>A안(하단 탭 메뉴)</b>으로 시작하고, <b>이야기 화면만 B안처럼 홈 위로 올라오는 시트</b>로 만듭니다. 걷는 중 홈과 이야기를 탭으로 오가는 A안의 약점을 시트와 미니 플레이어로 줄이려는 절충입니다. 화면별 설명은 <a href="docs/화면목록.md">화면목록.md</a>를 보세요. 아래 B안 그림과 이용 흐름도는 이 결정 전에 그린 것이라 "지금 여기"는 절충안의 "오늘의 길"과 같은 화면으로 읽으면 됩니다.</div>
+  <div class="top">
+    <div class="legend">
+      <span><i style="background:#1f8a8a"></i>꼭 필요 (번호는 기능목록.md 순서)</span>
+      <span><i style="background:#fff;border:2px dashed #f28c28"></i>있으면 좋음 (나중에 붙이는 자리)</span>
+      <span><i style="background:#e9eef0;border:1px solid #c4ced3"></i>화면 구성 (기능이 아닌 기본 화면)</span>
+      <span><i style="background:#fff;border:2px dashed #7a4fd0"></i>혼자 여행자(서윤) 때문에 추가한 메뉴</span>
+    </div>
+    <button class="motion" id="motionBtn" aria-pressed="false">움직임 끄기</button>
+  </div>
+
+  <div class="pair">
+    <!-- A안 -->
+    <section class="col">
+      <h2>A안 · 여행 순서로 나눈 탭 메뉴<span class="chosen">첫 버전 기반</span></h2>
+      <p class="tag">모양: 길 따라 갈라지는 나무 (뿌리 → 메뉴 4개 → 기능) · 「② 이야기」는 시트로 열림, 「③ 내 여행」은 첫 버전에서 숨김</p>
+      <div class="card"><svg id="mapA" viewBox="0 0 960 700" role="img" aria-label="A안 메뉴 구조도"></svg></div>
+      <div class="why">
+        <h3>왜 이렇게 구성했나</h3>
+        <p>첫 화면이 "오늘의 길"인 이유는, 커플이 여행 중 가장 자주 하는 질문이 "지금 어디로 가지?"와 "여기 이야기 들려줘"이기 때문입니다. 메뉴는 오늘의 길 → 이야기 → 내 여행으로 여행 순서대로 놓았습니다.</p>
+        <p>핵심 기능 4개를 각각 한 자리에 고정했습니다. 오늘 담기는 홈, 이야기 카드와 선택지는 한 화면, 저전력·오프라인은 출발 전에 켜는 「준비·설정」입니다. 점선 기능은 비워 둔 자리라 나중에 붙여도 메뉴가 바뀌지 않습니다.</p>
+        <p><b>절충:</b> 「이야기」 탭은 새 화면이 아니라 홈 위로 올라오는 시트입니다. 지도를 가리지 않고, 시트를 내려도 미니 플레이어가 남아 걷는 중에도 이어서 들을 수 있습니다. 「내 여행」 탭은 안의 기능이 모두 점선이라 첫 버전에서는 숨깁니다.</p>
+      </div>
+    </section>
+
+    <!-- B안 -->
+    <section class="col">
+      <h2>B안 · 탭 없이 "지금 여기" 한 화면 + 겹쳐 올라오는 기능<span class="chosen part">이야기 시트만 가져옴</span></h2>
+      <p class="tag">모양: 지금 여기를 중심으로 퍼지는 방사형 (점을 누르거나 올려 보세요)</p>
+      <div class="card"><svg id="mapB" viewBox="0 0 760 520" role="group" aria-label="B안 메뉴 구조도"></svg></div>
+      <div class="detail" id="detail" aria-live="polite">점을 누르거나 올려 보면 그 기능과 이어진 줄기만 밝게 보입니다. 알갱이가 흘러가는 방향은 "화면 → 기능"입니다.</div>
+      <div class="why">
+        <h3>왜 이렇게 구성했나</h3>
+        <p>걷는 중에 메뉴를 옮겨 다니지 않도록 하단 탭을 없애고, 현재 위치의 지도·날씨·이야기가 모두 「지금 여기」 한 화면에 들어오게 했습니다. 기능은 화면 위로 올라오는 시트(카드)로 겹칩니다.</p>
+        <p>방사형은 "한가운데에서 모든 게 시작된다"는 생각을 그대로 보여 줍니다. 있으면 좋음 기능은 관련된 시트 바깥에 점선 위성으로 매달려 있어서, 나중에 해당 시트에 한 칸 추가하는 방식으로 붙입니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="flowsec">
+    <div class="card" style="padding:16px 18px">
+      <h2>이용 흐름 — 둘째 날 아침, 비 오는 날 오늘 일정을 정하기까지</h2>
+      <div class="scene"><b>상황:</b> 오지훈·정다은 부부가 제주 둘째 날 아침, 숙소에서 창밖의 비를 보고 있습니다. 어제 계획했던 야외 일정이 애매해져 오늘 어디를 갈지 새로 정해야 합니다. 두 사람은 앱을 열어 이야기가 있는 곳 중에서 고르려 합니다.<br><b>읽는 법:</b> 화살표를 따라가면 되고, 주황 마름모는 선택 지점, 빨간 번호는 헤맬 만한 지점입니다. 보라색 S1~S5는 같은 흐름을 혼자 여행자(서윤)가 따라갈 때 막히는 지점이고, 아래 표에서 설명합니다.</div>
+      <div class="flowlegend">
+        <span><svg viewBox="0 0 26 16"><rect x="1" y="1" width="24" height="14" rx="4" fill="#fff" stroke="#1f8a8a" stroke-width="2"/></svg>화면</span>
+        <span><svg viewBox="0 0 26 16"><path d="M13 1 L25 8 L13 15 L1 8Z" fill="#fff4cc" stroke="#f28c28" stroke-width="2"/></svg>선택 지점</span>
+        <span><svg viewBox="0 0 26 16"><rect x="1" y="1" width="24" height="14" rx="4" fill="#fff" stroke="#d33" stroke-width="3"/></svg><span style="color:#b02222">헤맬 만한 지점 (빨간 번호)</span></span>
+        <span><svg viewBox="0 0 26 16"><rect x="1" y="1" width="24" height="14" rx="4" fill="#fff" stroke="#f28c28" stroke-width="2" stroke-dasharray="4 3"/></svg>있으면 좋음 기능</span>
+      </div>
+      <svg id="flow" viewBox="0 0 1100 800" role="img" aria-label="비 오는 둘째 날 아침 이용 흐름도"></svg>
+      <div class="issues" id="issues"></div>
+      <div class="biggest"><b>반영한 것:</b> 처음 그린 흐름은 끝까지 가도 일정이 앱에 남지 않는 구멍(오늘 갈 곳을 저장하는 기능 없음)이 가장 컸습니다. 그래서 <b>오늘 담기</b>를 「꼭 필요」 4번으로 넣고, 4개 제한을 지키려고 날씨·시간대 장면은 「있으면 좋음」 9번으로 내렸습니다. 4번 지점은 이제 "구멍"이 아니라 "담기 버튼과 공유 목록이 헷갈리지 않게 설계해야 하는 곳"입니다.</div>
+      <p class="note">빨간 지점은 설계를 따라가며 제가 추정한 것입니다. 설문에는 비 오는 날이나 일정 짜기를 묻는 문항이 없고, 실제 사용 테스트도 하지 않았습니다. 5개 모두 사용자 테스트로 확인이 필요합니다. 흐름도는 오늘 담기를 반영한 모습입니다.</p>
+    </div>
+  </section>
+
+  <section class="flowsec">
+    <div class="card" style="padding:16px 18px">
+      <h2>같은 흐름을 혼자 여행자(한서윤)가 따라가면</h2>
+      <div class="scene"><b>인물:</b> 한서윤(29세, 웹 콘텐츠 에디터, 혼자 2박 3일 첫 제주 여행, 오름·해안 도보 계획) — 이름·직업은 <a href="docs/페르소나.md">페르소나.md</a>의 가상 설정입니다. <b>같은 상황:</b> 둘째 날 아침, 비. 위 흐름도에서 <span class="sbadge">S1</span>~<span class="sbadge">S5</span> 보라색 번호가 서윤이 막히는 지점입니다. 커플 기준으로 그린 흐름이라 "둘이"가 나오는 곳에서 어긋납니다.</div>
+      <table class="solotbl">
+        <thead><tr><th>지점</th><th>서윤이 하려는 일</th><th>막히는 이유</th><th>근거</th><th class="addm">추가·고친 것</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sbadge">S1</span> 「지금 여기」 열림</td>
+            <td>어제 듣던 이야기를 이어 가거나, 비 오는 날 갈 곳을 고른다.</td>
+            <td>첫 방문이라 근처 카드 중 비에 괜찮은 곳을 스스로 가리기 어렵고, 어제 이야기를 이어 듣는 입구도 없다.</td>
+            <td>혼자 그룹: 제주 첫 방문 6명(60%), 선택 기록을 일기처럼 보고 싶다 3명(30%)</td>
+            <td class="addm"><b>⑫ 오늘 추천</b>(날씨 맞춤 코스 1~2개) + <b>⑥ 선택 기록</b>의 "어제 이어서"</td></tr>
+          <tr><td><span class="sbadge">S2</span> 이야기 카드 열림</td>
+            <td>카드 몇 개를 빨리 훑어 비교한다.</td>
+            <td>카드마다 30초~1분 해설을 들어야 비교가 되어 느리고 지루해진다.</td>
+            <td>혼자 그룹 Q10: "신화 해설이 너무 길면 지루할 것 같아요. 짧게 끊어 주세요."(2명)</td>
+            <td class="addm">새 메뉴 없음. <b>① 이야기 카드</b>에 한 줄 요약과 길이 선택(요약·30초·1분) 추가</td></tr>
+          <tr><td><span class="sbadge">S3</span> 여기로 갈까?</td>
+            <td>혼자 결정한다.</td>
+            <td>같이 판단할 사람이 없는데 화면 문구는 "둘이 같이 판단"이고, 판단할 근거(실내 여부·걷는 시간)가 카드에 없다.</td>
+            <td>혼자 20%(10명) · 흐름도 빨간 1·3번과 같은 문제</td>
+            <td class="addm"><b>⑫ 오늘 추천</b> 카드에 추천 이유 한 줄, 문구는 <b>⑭ 동행 설정</b>에 맞춰 바뀜</td></tr>
+          <tr><td><span class="sbadge">S4</span> 비 오는데 걸어도 될까?</td>
+            <td>비 오는 오름·해안 길을 혼자 걸어도 되는지 판단한다.</td>
+            <td>미끄러움·시야·해 지는 시각 같은 안전 정보가 없어서 혼자 위험을 가늠해야 한다.</td>
+            <td>혼자 Q10: "밤길에 쓰는 경우 안전한 코스 안내도 같이 있었으면 해요."(1명, 근거 약함)</td>
+            <td class="addm"><b>⑬ 걷기 안전 표시</b>(비·밤길 주의를 카드와 지도에)</td></tr>
+          <tr><td><span class="sbadge">S5</span> 둘 다 같은 곳?</td>
+            <td>(해당 없음) 그냥 정한다.</td>
+            <td>혼자인데 "두 사람 의견" 단계와 커플 선택 비교가 계속 나온다.</td>
+            <td>이 흐름이 커플(핵심 페르소나) 기준이라서</td>
+            <td class="addm"><b>⑭ 동행 설정</b>(혼자·커플·친구·가족). 혼자면 이 단계와 ⑤를 숨김</td></tr>
+        </tbody>
+      </table>
+      <div class="biggest" style="background:#f6f1ff;color:#3b2275"><b>서윤에게 그대로 통하는 곳:</b> 「지금 여기」의 비 오는 배경, 이야기 카드 열기, 오늘 담기(혼자라 공유 목록 문제도 없음), 저전력 모드. <b>가장 크게 막히는 곳은 S1·S3</b>입니다. 일정을 정하는 단계에서 "무엇을 고를지"를 도와주는 장치(오늘 추천)가 없기 때문입니다. 서윤을 핵심 페르소나로 봤다면 ⑫는 「꼭 필요」였을 것입니다.</div>
+      <p class="note">막히는 지점은 서윤의 가상 설정과 설문(혼자 10명)을 바탕으로 한 제 추정이고, 사용자 테스트는 하지 않았습니다. 특히 S4는 근거가 응답 1건뿐입니다. 추가한 메뉴는 A안 나무(⑫·⑬은 오늘의 길 아래, ⑭는 준비·설정 아래)와 B안 방사형 그림(⑫ 위쪽, ⑬ 아래쪽, ⑭ 오른쪽 아래)에 보라색 점선으로 그렸습니다.</p>
+    </div>
+  </section>
+
+  <section class="cmp">
+    <h2>두 구성 비교</h2>
+    <table>
+      <thead><tr><th></th><th>A안 · 여행 순서 탭 메뉴 (나무)</th><th>B안 · 지금 여기 한 화면 (방사형)</th></tr></thead>
+      <tbody>
+        <tr><th>장점</th>
+          <td class="pro"><ul>
+            <li>메뉴 이름(오늘의 길·이야기·내 여행·준비)만 보고 어디에 무엇이 있는지 짐작할 수 있다.</li>
+            <li>익숙한 탭 구조라 성호네 같은 가족·부모 세대도 헤매지 않고, 화면 설계와 개발이 단순하다.</li>
+            <li>점선 기능이 들어갈 자리가 이미 정해져 있어 기능을 더해도 메뉴가 안 바뀐다.</li>
+            <li>돌아보기(내 여행)와 설정(준비)이 따로 있어 기록·설정 기능을 두기 쉽다.</li>
+          </ul></td>
+          <td class="pro"><ul>
+            <li>걷는 중에는 화면 하나로 끝난다. 탭 이동이 없어 한 손·이어폰 사용에 유리하다.</li>
+            <li>장소·날씨·이야기·선택이 한 화면에 이어져 "지금 이 자리" 몰입이 크다. 앱의 차별점(이야기)이 전면에 선다.</li>
+            <li>중심에서 퍼지는 구조라 앱이 무엇을 하는지 한 장으로 설명된다.</li>
+          </ul></td></tr>
+        <tr><th>단점</th>
+          <td class="con"><ul>
+            <li>걷는 중에도 홈(오늘의 길)과 이야기 사이를 탭으로 오가야 한다.</li>
+            <li>다른 지도·여행 앱과 비슷한 모양이라 이야기 중심 앱이라는 정체성이 메뉴에서는 약하게 보인다.</li>
+            <li>기능이 탭으로 나뉘어 "지금 이 순간" 느낌이 덜하다.</li>
+          </ul></td>
+          <td class="con"><ul>
+            <li>점선 기능 4개까지 붙이면 한 화면의 시트가 많아져 복잡해질 수 있다.</li>
+            <li>기록·설정처럼 "돌아보는" 기능이 들어갈 자리가 애매하다(서랍을 따로 만들어야 함).</li>
+            <li>시트·제스처 학습이 필요하고, 위치·날씨·오프라인 상태가 한 화면에 얽혀 구현이 더 까다롭다.</li>
+          </ul></td></tr>
+        <tr><th>잘 맞는 상황</th>
+          <td>여행 전 코스 확인, 여행 후 기록 보기처럼 앱을 "열어서 보는" 순간이 많을 때</td>
+          <td>걸으면서 이어폰으로 듣고 가끔 선택하는 "걷는 중 사용"이 대부분일 때</td></tr>
+        <tr><th>핵심 기능 4개와의 궁합</th>
+          <td>저전력·오프라인(3)을 설정 탭에 두기 자연스럽다. 오늘 담기(4)는 홈의 지도·카드에 붙어 일정 확인이 쉽지만, 이야기 화면에서 담으려면 탭을 오가야 한다.</td>
+          <td>이야기(1)·선택(2)·오늘 담기(4)가 한 화면에서 이어져 가장 잘 산다. 저전력(3)은 상단 스위치로 켜야 해서 찾기 어려울 수 있다.</td></tr>
+      </tbody>
+    </table>
+    <div class="rec"><b>결정된 방향(추천을 따름):</b> 첫 버전은 A안으로 시작하고, 이야기 화면만 B안처럼 홈 위로 올라오는 시트로 만듭니다. 설문에서 많이 나온 걱정이 "화면 몰입·배터리"여서 걷는 중 사용성이 중요하지만, 메뉴 전체를 B안으로 바꾸는 것은 실제 걷기 테스트에서 탭 이동이 불편하다고 확인된 뒤에 해도 늦지 않습니다.</div>
+    <p class="note">두 안의 장단점은 설문 숫자가 아니라 제 설계 판단입니다. 설문에는 메뉴 구조를 묻는 문항이 없습니다. 실제 사용자 테스트로 확인해야 합니다.</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (svg) => (n, a = {}, p = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const txt = (el, svgEl, x, y, s, size, fill, weight = 400, anchor = 'start') => { const t = el('text', { x, y, 'font-size': size, fill, 'font-weight': weight, 'text-anchor': anchor }, svgEl); t.textContent = s; return t; };
+
+  /* ================= A안: 나무 ================= */
+  (() => {
+    const svg = document.getElementById('mapA'), el = mk(svg);
+    const MENUS = [
+      { name: '① 오늘의 길', note: '홈 · 앱을 열면 처음 보이는 화면', leaves: [
+        { t: '근처 이야기 장소 지도·카드', s: '지금 갈 만한 오름·마을을 지도와 카드로', type: 'base' },
+        { t: '오늘 담기 (일정 저장)', s: '정한 곳을 오늘 일정 목록으로 저장', type: 'must', no: 4 },
+        { t: '날씨·시간대에 따라 달라지는 장면', s: '노을·안개·바람에 따라 장면이 바뀜', type: 'nice', no: 9 },
+        { t: '오늘 추천 (날씨 맞춤 코스)', s: '혼자 여행자용 · 추천 이유 한 줄', type: 'nice', solo: true, no: 12 },
+        { t: '걷기 안전 표시 (비·밤길 주의)', s: '혼자 여행자용 · 카드와 지도에 표시', type: 'nice', solo: true, no: 13 } ] },
+      { name: '② 이야기', note: '홈 위로 올라오는 시트', leaves: [
+        { t: '짧은 이야기 카드 + 음성 해설', s: '30초~1분, 할망이 들려주는 신화', type: 'must', no: 1 },
+        { t: '선택지 고르기 (절충형 분기)', s: '결말은 원작대로, 장면 선택만 갈라짐', type: 'must', no: 2 },
+        { t: '미니 과업 (건너뛰기 가능)', s: '장마다 1~2분짜리 가벼운 과업', type: 'nice', no: 7 },
+        { t: '음성 중심 듣기 모드', s: '화면 없이 이어폰·차량으로 듣기', type: 'nice', no: 8 } ] },
+      { name: '③ 내 여행', note: '첫 버전에서는 숨김', leaves: [
+        { t: '선택 기록 타임라인 (여행 일기)', s: '걸어온 장소와 내 선택이 쌓임', type: 'nice', no: 6 },
+        { t: '커플 선택 비교', s: '둘이 갈라진 이야기를 나란히 보기', type: 'nice', no: 5 } ] },
+      { name: '④ 준비·설정', note: '출발 전에 켜 두는 화면', leaves: [
+        { t: '저전력·오프라인 모드', s: '밝기·위치 갱신 줄이기, 카드 미리 받기', type: 'must', no: 3 },
+        { t: '동행 설정 (혼자·커플·친구·가족)', s: '혼자 여행자용 · 동행에 맞게 단계 숨김', type: 'nice', solo: true, no: 14 } ] }
+    ];
+    const X_ROOT = 20, W_ROOT = 120, X_MENU = 215, W_MENU = 200, X_LEAF = 520, W_LEAF = 420;
+    const H_LEAF = 54, GAP = 12, GROUP_GAP = 26, TOP = 22;
+    let y = TOP; const mc = [];
+    MENUS.forEach(m => {
+      m.leaves.forEach(l => { l.y = y; y += H_LEAF + GAP; });
+      y += GROUP_GAP - GAP;
+      m.cy = (m.leaves[0].y + m.leaves[m.leaves.length - 1].y + H_LEAF) / 2; mc.push(m.cy);
+    });
+    svg.setAttribute('viewBox', `0 0 960 ${Math.ceil(y)}`);
+    const rootCy = (mc[0] + mc[mc.length - 1]) / 2;
+    const curve = (x1, y1, x2, y2, dash) => {
+      const mx = (x1 + x2) / 2;
+      el('path', { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, fill: 'none', stroke: dash ? '#f0b27a' : '#b9c2c7', 'stroke-width': 3, 'stroke-linecap': 'round', ...(dash ? { 'stroke-dasharray': '6 6' } : {}) });
+    };
+    MENUS.forEach(m => {
+      curve(X_ROOT + W_ROOT, rootCy, X_MENU, m.cy, false);
+      m.leaves.forEach(l => curve(X_MENU + W_MENU, m.cy, X_LEAF, l.y + H_LEAF / 2, l.type === 'nice'));
+    });
+    const rh = 90;
+    el('rect', { x: X_ROOT, y: rootCy - rh / 2, width: W_ROOT, height: rh, rx: 16, fill: '#f28c28' });
+    txt(el, svg, X_ROOT + W_ROOT / 2, rootCy - 6, '탐라길', 22, '#fff', 700, 'middle');
+    txt(el, svg, X_ROOT + W_ROOT / 2, rootCy + 18, '설문대할망과 걷는 길', 11, '#fff', 400, 'middle');
+    MENUS.forEach(m => {
+      el('rect', { x: X_MENU, y: m.cy - 32, width: W_MENU, height: 64, rx: 14, fill: '#2b2f33' });
+      txt(el, svg, X_MENU + 16, m.cy - 4, m.name, 18, '#fff', 700);
+      txt(el, svg, X_MENU + 16, m.cy + 17, m.note, 11.5, '#c9d1d6');
+    });
+    MENUS.forEach(m => m.leaves.forEach(l => {
+      const must = l.type === 'must', nice = l.type === 'nice';
+      el('rect', { x: X_LEAF, y: l.y, width: W_LEAF, height: H_LEAF, rx: 12,
+        fill: must ? '#1f8a8a' : l.solo ? '#f6f1ff' : nice ? '#fff' : '#e9eef0', stroke: must ? '#1f8a8a' : l.solo ? '#7a4fd0' : nice ? '#f28c28' : '#c4ced3',
+        'stroke-width': nice ? 2.5 : 1.5, ...(nice ? { 'stroke-dasharray': '7 5' } : {}) });
+      const tx = l.no ? X_LEAF + 46 : X_LEAF + 16;
+      if (l.no) {
+        el('circle', { cx: X_LEAF + 24, cy: l.y + H_LEAF / 2, r: 13, fill: must ? '#fff' : l.solo ? '#7a4fd0' : '#f28c28' });
+        txt(el, svg, X_LEAF + 24, l.y + H_LEAF / 2 + 5, String(l.no), 14, must ? '#1f8a8a' : '#fff', 700, 'middle');
+      }
+      txt(el, svg, tx, l.y + 23, l.t, 15, must ? '#fff' : '#2b2f33', 700);
+      txt(el, svg, tx, l.y + 42, l.s, 12, must ? '#d7f0ee' : '#6b7177');
+    }));
+  })();
+
+  /* ================= B안: 방사형 + 움직임 ================= */
+  (() => {
+    const svg = document.getElementById('mapB'), el = mk(svg), detail = document.getElementById('detail');
+    const C = { x: 380, y: 250 };
+    const NODES = [
+      { id: 'n1', no: 1, type: 'must', t: '짧은 이야기 카드+음성', s: '장소에 가까워지면 올라옴', x: 250, y: 130, w: 210,
+        d: '장소에 가까워지면 카드가 화면 아래에서 올라오고, 할망이 30초~1분 동안 들려줍니다. 근거: 신화를 모르거나 이름만 아는 응답 78%.' },
+      { id: 'n2', no: 2, type: 'must', t: '선택지 고르기', s: '결말은 원작, 장면만 분기', x: 510, y: 130, w: 210,
+        d: '이야기 카드 안에서 대사·행동을 고르면 장면이 갈라지지만 결말의 뼈대는 원작입니다. 근거: 선택형·절충형 선호 78%, 원작 그대로 4%.' },
+      { id: 'n4', no: 4, type: 'must', t: '오늘 담기', s: '갈 곳을 담아 일정으로 저장', x: 250, y: 370, w: 210,
+        d: '카드에서 "오늘 갈래요"를 누르면 오늘 일정 목록에 담깁니다. 두 사람이 같은 목록을 봅니다. 근거: 이용 흐름도 4번 지점(일정 저장 없음, 설문 근거는 없는 설계 판단).' },
+      { id: 'n3', no: 3, type: 'must', t: '저전력·오프라인 모드', s: '상단 스위치 · 카드 미리 받기', x: 510, y: 370, w: 210,
+        d: '화면 위쪽 스위치로 켜면 밝기와 위치 갱신이 줄고, 미리 받은 카드로 데이터 없이 씁니다. 근거: 사용 환경 걱정 9명(21%), 커플의 배터리 걱정 3명.' },
+      { id: 'n9', no: 9, type: 'nice', t: '날씨·시간대 장면', x: 85, y: 440, w: 150, parent: 'n4',
+        d: '노을·안개·바람에 따라 화면 배경과 대사가 바뀝니다. 지금은 오늘 담기 카드에 "비 와도 괜찮음" 표시만 붙입니다. (있으면 좋음 9)' },
+      { id: 'n8', no: 8, type: 'nice', t: '음성 중심 듣기', x: 85, y: 50, w: 150, parent: 'n1',
+        d: '이야기 시트를 내리면 화면 없이 이어폰·차량으로 듣기만 하는 모드. (있으면 좋음 8)' },
+      { id: 'n7', no: 7, type: 'nice', t: '미니 과업', x: 85, y: 210, w: 150, parent: 'n1',
+        d: '이야기 시트 끝에 붙는 1~2분 과업. 언제든 건너뛸 수 있습니다. (있으면 좋음 7)' },
+      { id: 'n6', no: 6, type: 'nice', t: '선택 기록', x: 675, y: 50, w: 150, parent: 'n2',
+        d: '고른 선택이 쌓여 여행 일기가 되는 기록. 선택 시트 위쪽 서랍에서 엽니다. (있으면 좋음 6)' },
+      { id: 'n5', no: 5, type: 'nice', t: '커플 선택 비교', x: 675, y: 210, w: 150, parent: 'n2',
+        d: '둘이 갈라진 선택을 나란히 비교. 선택 시트에서 상대 선택을 겹쳐 봅니다. 동행 설정이 "혼자"이면 숨깁니다. (있으면 좋음 5)' },
+      { id: 'n12', no: 12, type: 'nice', solo: true, t: '오늘 추천', x: 380, y: 45, w: 150, parent: 'hub',
+        d: '「지금 여기」 맨 위에 날씨에 맞는 코스 1~2개를 이유 한 줄과 함께 올려 줍니다. 혼자 여행자 서윤이 첫 방문이라 비 오는 날 갈 곳을 못 고르는 문제(S1·S3)를 줄입니다. 근거: 혼자 그룹 첫 방문 60%. (혼자 여행자 때문에 추가, 12)' },
+      { id: 'n13', no: 13, type: 'nice', solo: true, t: '걷기 안전 표시', x: 380, y: 455, w: 150, parent: 'hub',
+        d: '비 오는 날 미끄러움, 해 지는 시각, 밤길 주의를 카드와 지도에 표시합니다. 혼자 걷는 서윤의 S4를 줄입니다. 근거는 혼자 그룹 응답 1건("밤길 … 안전한 코스 안내")뿐이라 약합니다. (혼자 여행자 때문에 추가, 13)' },
+      { id: 'n14', no: 14, type: 'nice', solo: true, t: '동행 설정', x: 675, y: 440, w: 150, parent: 'n3',
+        d: '서랍(저전력 스위치와 같은 곳)에서 혼자·커플·친구·가족을 고릅니다. 혼자이면 "두 사람 의견" 단계와 커플 비교를 숨기고 문구를 바꿉니다. 서윤의 S5를 줄입니다. (혼자 여행자 때문에 추가, 14)' }
+    ];
+    const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+    const defaultDetail = detail.textContent;
+
+    // 연결선 (허브 → 꼭 필요, 꼭 필요 → 점선 위성)
+    const links = [];
+    const link = (a, b, dash, id1, id2) => {
+      const p = el('path', { d: `M${a.x},${a.y} L${b.x},${b.y}`, fill: 'none', 'stroke-width': dash ? 2.5 : 3.5, 'stroke-linecap': 'round',
+        stroke: dash ? '#f0b27a' : '#7fbfb3', class: 'link flow' + (dash ? ' soft' : '') });
+      links.push({ el: p, ids: [id1, id2] });
+    };
+    NODES.filter(n => n.type === 'must').forEach(n => link(C, n, false, 'hub', n.id));
+    NODES.filter(n => n.parent).forEach(n => link(n.parent === 'hub' ? C : byId[n.parent], n, true, n.parent, n.id));
+
+    // 허브
+    const hub = el('g', { class: 'node', tabindex: 0, 'data-id': 'hub', role: 'button', 'aria-label': '지금 여기 화면' });
+    el('circle', { cx: C.x, cy: C.y, r: 64, fill: '#f28c28', class: 'pulse', opacity: .5 }, hub);
+    el('circle', { cx: C.x, cy: C.y, r: 64, fill: '#f28c28', class: 'body' }, hub);
+    txt(el, hub, C.x, C.y - 6, '지금 여기', 21, '#fff', 700, 'middle');
+    txt(el, hub, C.x, C.y + 14, '메인 화면 한 장', 12, '#fff', 400, 'middle');
+    txt(el, hub, C.x, C.y + 30, '지도 · 내 위치', 11, '#fff', 400, 'middle');
+    const hubInfo = { d: '하단 탭이 없습니다. 지도, 내 위치, 날씨가 있는 이 화면 하나가 앱의 전부이고, 기능은 이 위로 겹쳐 올라옵니다. (회색 "화면 구성")', ids: new Set(['hub']) };
+
+    // 노드
+    const groups = {};
+    NODES.forEach((n, i) => {
+      const must = n.type === 'must', h = must ? 54 : 40;
+      const g = el('g', { class: 'node', tabindex: 0, 'data-id': n.id, role: 'button', 'aria-label': n.t });
+      const b = el('g', { class: 'bob', style: `animation-delay:${(i * 0.55).toFixed(2)}s` }, g);
+      el('rect', { x: n.x - n.w / 2, y: n.y - h / 2, width: n.w, height: h, rx: 12, class: 'body',
+        fill: must ? '#1f8a8a' : n.solo ? '#f6f1ff' : '#fff', stroke: must ? '#1f8a8a' : n.solo ? '#7a4fd0' : '#f28c28', 'stroke-width': must ? 1.5 : 2.5, ...(must ? {} : { 'stroke-dasharray': '7 5' }) }, b);
+      el('circle', { cx: n.x - n.w / 2 + 20, cy: n.y, r: 12, fill: must ? '#fff' : n.solo ? '#7a4fd0' : '#f28c28' }, b);
+      txt(el, b, n.x - n.w / 2 + 20, n.y + 5, String(n.no), 13, must ? '#1f8a8a' : '#fff', 700, 'middle');
+      txt(el, b, n.x - n.w / 2 + 40, must ? n.y - 3 : n.y + 5, n.t, must ? 14.5 : 12.5, must ? '#fff' : '#2b2f33', 700);
+      if (must) txt(el, b, n.x - n.w / 2 + 40, n.y + 15, n.s, 11, '#d7f0ee');
+      groups[n.id] = g;
+    });
+    groups.hub = hub;
+
+    // 관련 요소 집합 (자기 자신 + 연결된 줄기와 이웃)
+    const related = id => {
+      const s = new Set([id]);
+      links.forEach(l => { if (l.ids.includes(id)) l.ids.forEach(x => s.add(x)); });
+      return s;
+    };
+    let pinned = null;
+    const show = id => {
+      const rel = related(id);
+      svg.classList.add('focus');
+      Object.entries(groups).forEach(([k, g]) => g.classList.toggle('on', rel.has(k)));
+      links.forEach(l => l.el.classList.toggle('on', l.ids.every(x => rel.has(x)) && l.ids.includes(id)));
+      const n = id === 'hub' ? hubInfo : byId[id];
+      detail.innerHTML = id === 'hub' ? `<b>지금 여기</b> — ${n.d}` : `<b>${n.no}. ${n.t}</b> — ${n.d}`;
+    };
+    const clear = () => {
+      if (pinned) return show(pinned);
+      svg.classList.remove('focus');
+      Object.values(groups).forEach(g => g.classList.remove('on'));
+      links.forEach(l => l.el.classList.remove('on'));
+      detail.textContent = defaultDetail;
+    };
+    Object.entries(groups).forEach(([id, g]) => {
+      g.addEventListener('pointerenter', () => show(id));
+      g.addEventListener('pointerleave', clear);
+      g.addEventListener('focus', () => show(id));
+      g.addEventListener('blur', clear);
+      const toggle = () => { pinned = pinned === id ? null : id; pinned ? show(id) : clear(); };
+      g.addEventListener('click', toggle);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+
+    txt(el, svg, 380, 498, '하단 탭 없음 — 기능은 지금 보고 있는 화면 위로 겹쳐 올라옵니다', 13, '#6b7177', 400, 'middle');
+  })();
+
+  /* ================= 이용 흐름도 (B안, 비 오는 둘째 날 아침) ================= */
+  (() => {
+    const svg = document.getElementById('flow'), el = mk(svg);
+    const defs = el('defs');
+    [['ar', '#7c868c'], ['arr', '#d33']].forEach(([id, c]) => {
+      const m = el('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse' }, defs);
+      el('path', { d: 'M0,0 L10,5 L0,10 z', fill: c }, m);
+    });
+    const RED = '#d33';
+    // 노드: kind = start | screen | decide | end | action | ghost(없는 기능) | nice
+    const N = {
+      A: { k: 'pill', x: 120, y: 70, w: 190, h: 60, l: ['둘째 날 아침', '비 오는 숙소'] },
+      B: { k: 'screen', x: 400, y: 70, w: 240, h: 86, l: ['「지금 여기」 열림', '비 오는 배경 · 내 위치 · 근처 카드'], chip: '⑨ 날씨 장면 (있으면 좋음)', chipNice: 1, red: 1 },
+      C: { k: 'decide', x: 680, y: 70, w: 230, h: 112, l: ['어떤 곳이 좋을까?', '카드 넘겨 보기'], sel: true },
+      D: { k: 'screen', x: 960, y: 70, w: 240, h: 86, l: ['이야기 카드 열림', '30초 해설 · 장소 소개'], chip: '① 이야기 카드+음성', red: 2 },
+      E: { k: 'decide', x: 960, y: 235, w: 230, h: 112, l: ['여기로 갈까?', '둘이 같이 판단'], sel: true },
+      F: { k: 'action', x: 680, y: 235, w: 210, h: 60, l: ['다른 카드 보기', '카드를 닫고 돌아감'] },
+      H: { k: 'decide', x: 960, y: 400, w: 230, h: 112, l: ['비 오는데', '걸어도 될까?'], sel: true, red: 3 },
+      L: { k: 'decide', x: 960, y: 565, w: 230, h: 112, l: ['둘 다 같은 곳?', '두 사람 의견'], sel: true },
+      M: { k: 'nice', x: 680, y: 565, w: 230, h: 76, l: ['커플 선택 비교', '서로 고른 곳 나란히 보기'], chip: '⑤ 있으면 좋음 · 지금은 없음' },
+      G: { k: 'screen', x: 960, y: 730, w: 240, h: 86, l: ['오늘 담기', '담은 곳이 오늘 일정 목록으로'], chip: '④ 오늘 담기', red: 4 },
+      I: { k: 'screen', x: 680, y: 730, w: 240, h: 86, l: ['저전력·오프라인 켜기', '배터리·통신이 걱정될 때'], chip: '③ 저전력·오프라인', red: 5 },
+      K: { k: 'end', x: 400, y: 730, w: 230, h: 64, l: ['오늘 일정 정함', '길 안내 시작'] }
+    };
+    const t = (p, x, y, s, size, fill, w = 400, a = 'middle') => txt(el, p, x, y, s, size, fill, w, a);
+    const isRed = {};
+
+    // 연결선
+    const halo = { 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4, 'stroke-linejoin': 'round' };
+    const edge = (d, opt = {}) => {
+      el('path', { d, fill: 'none', stroke: opt.red ? RED : '#7c868c', 'stroke-width': opt.red ? 2.8 : 2.4, 'stroke-linecap': 'round',
+        'marker-end': `url(#${opt.red ? 'arr' : 'ar'})`, ...(opt.dash ? { 'stroke-dasharray': '6 5' } : {}), ...(opt.go ? { class: 'go' } : {}),
+        ...(opt.both ? { 'marker-start': 'url(#ar)' } : {}) });
+      if (opt.label) { const l = t(svg, opt.lx, opt.ly, opt.label, 12, opt.red ? RED : '#4d565c', 700); Object.entries(halo).forEach(([k, v]) => l.setAttribute(k, v)); }
+    };
+    edge('M215,70 L282,70', { go: 1 });
+    edge('M520,70 L565,70', { go: 1 });
+    edge('M795,70 L840,70', { go: 1, label: '카드 탭', lx: 818, ly: 58 });
+    edge('M960,113 L960,177', { go: 1 });
+    edge('M845,235 L785,235', { label: '아니요', lx: 815, ly: 224 });
+    edge('M680,205 L680,126');
+    edge('M960,291 L960,344', { go: 1, label: '예', lx: 976, ly: 322 });
+    edge('M845,400 L680,400 L680,266', { red: 1, label: '걱정돼요', lx: 762, ly: 389 });
+    edge('M960,456 L960,509', { go: 1, label: '괜찮아요', lx: 1010, ly: 488 });
+    edge('M845,565 L797,565', { dash: 1, both: 1 });
+    edge('M960,621 L960,686', { go: 1, label: '정했어요', lx: 1008, ly: 658 });
+    edge('M840,730 L802,730', { label: '출발 전', lx: 821, ly: 718 });
+    edge('M560,730 L517,730');
+    // 둘이 의견이 다를 때 (비교)
+    t(svg, 821, 553, '달라요', 12, '#4d565c', 700);
+
+    // 노드 그리기
+    Object.entries(N).forEach(([id, n]) => {
+      const g = el('g', { 'data-node': id });
+      const x0 = n.x - n.w / 2, y0 = n.y - n.h / 2;
+      const red = !!n.red;
+      if (n.k === 'decide') {
+        el('path', { d: `M${n.x},${y0} L${n.x + n.w / 2},${n.y} L${n.x},${y0 + n.h} L${x0},${n.y} Z`, fill: '#fff4cc', stroke: red ? RED : '#f28c28', 'stroke-width': red ? 3.5 : 2.5 }, g);
+        t(g, n.x, n.y - 3, n.l[0], 14, '#2b2f33', 700);
+        t(g, n.x, n.y + 16, n.l[1], 11.5, '#6b7177');
+      } else if (n.k === 'pill' || n.k === 'end') {
+        el('rect', { x: x0, y: y0, width: n.w, height: n.h, rx: n.h / 2, fill: n.k === 'pill' ? '#2b2f33' : '#f28c28' }, g);
+        t(g, n.x, n.y - 3, n.l[0], 15, '#fff', 700);
+        t(g, n.x, n.y + 16, n.l[1], 12, '#f1f1f1');
+      } else if (n.k === 'action') {
+        el('rect', { x: x0, y: y0, width: n.w, height: n.h, rx: 12, fill: '#e9eef0', stroke: '#c4ced3', 'stroke-width': 1.5 }, g);
+        t(g, n.x, n.y - 3, n.l[0], 14, '#2b2f33', 700);
+        t(g, n.x, n.y + 16, n.l[1], 11.5, '#6b7177');
+      } else {
+        const nice = n.k === 'nice', ghost = n.k === 'ghost';
+        el('rect', { x: x0, y: y0, width: n.w, height: n.h, rx: 12, fill: ghost ? '#fff5f5' : '#fff',
+          stroke: red ? RED : nice ? '#f28c28' : '#1f8a8a', 'stroke-width': red ? 3.5 : 2.5,
+          ...((nice || ghost) ? { 'stroke-dasharray': '7 5' } : {}) }, g);
+        t(g, n.x, y0 + 27, n.l[0], 14.5, '#2b2f33', 700);
+        t(g, n.x, y0 + 46, n.l[1], 11.5, '#6b7177');
+        if (n.chip) t(g, n.x, y0 + 68, n.chip, 11.5, ghost ? RED : (nice || n.chipNice) ? '#c46d0e' : '#1f8a8a', 700);
+      }
+      if (red) {
+        // 번호 배지 (노드 오른쪽 위 모서리)
+        const bx = n.k === 'decide' ? n.x + n.w / 4 + 6 : x0 + n.w - 4, by = n.k === 'decide' ? y0 + n.h / 4 - 8 : y0 + 2;
+        el('circle', { cx: bx, cy: by, r: 13, fill: RED, class: 'redpulse', opacity: .5 }, g);
+        el('circle', { cx: bx, cy: by, r: 13, fill: RED }, g);
+        t(g, bx, by + 5, String(n.red), 14, '#fff', 700);
+      }
+      // 혼자 여행자(서윤)가 막히는 지점: 노드 왼쪽 위 보라색 배지
+      const S = { B: 'S1', D: 'S2', E: 'S3', H: 'S4', L: 'S5' }[id];
+      if (S) {
+        const sx = n.k === 'decide' ? n.x - n.w / 4 - 6 : x0 + 4, sy = n.k === 'decide' ? y0 + n.h / 4 - 8 : y0 + 2;
+        el('rect', { x: sx - 17, y: sy - 11, width: 34, height: 22, rx: 11, fill: '#7a4fd0' }, g);
+        t(g, sx, sy + 5, S, 13, '#fff', 700);
+      }
+    });
+
+    // 헤맬 만한 지점 목록
+    const ISS = [
+      { n: 1, at: '「지금 여기」 열림', p: '비 오는 날 갈 만한 곳이 한눈에 안 보인다.', why: '근처 카드가 거리순으로만 나오면 야외 오름이 먼저 나오고, 실내·짧게 걷는 곳을 찾으려고 카드를 계속 넘기게 된다.', fix: '카드에 "비 와도 괜찮음·걷는 시간"을 표시하고, 비 오는 날에는 그런 곳을 앞에 세운다.' },
+      { n: 2, at: '이야기 카드 열림', p: '숙소에서 카드를 미리 열어 볼 수 있는지 모른다.', why: '기능 정의가 "장소에 가까워지면 카드가 올라온다"여서, 도착 전에는 안 열린다면 일정을 정하는 데 쓸 수 없다.', fix: '지도에서 카드를 탭하면 도착 전에도 미리듣기를 열 수 있게 한다.' },
+      { n: 3, at: '비 오는데 걸어도 될까?', p: '비 때문에 걸어도 될지 알려 주는 곳이 없다.', why: '날씨·시간대 장면(있으면 좋음 9)은 이야기 배경을 바꿀 뿐이라, 우산·젖은 길·이동 시간 같은 판단 정보가 없다. 그러면 사용자가 앱 밖(날씨 앱, 지도)으로 나가 비교하고 다시 돌아온다.', fix: '카드에 실내 여부·도보 분을 넣거나, "비 오는 날 코스" 묶음 카드를 만든다.' },
+      { n: 4, at: '오늘 담기', p: '담기 버튼이 어디 있고, 누구 폰에 저장되는지 헷갈린다.', why: '일정 저장 기능은 꼭 필요에 넣었지만, 카드 안에서 담기 버튼이 눈에 띄지 않거나 담은 목록을 두 사람이 따로 갖게 되면 "우리 오늘 일정"이 둘로 갈라진다. 커플 선택 비교는 아직 없다.', fix: '카드 아래 큰 "오늘 갈래요" 버튼 하나로 담고, 목록은 한 계정으로 같이 보게 한다.' },
+      { n: 5, at: '저전력·오프라인 켜기', p: '상단 스위치를 못 찾는다.', why: '비 오는 날은 휴대폰을 오래 쓰고 통신도 약한데, 스위치가 화면 위쪽에 작게 있으면 필요한 순간에 눈에 안 띈다.', fix: '배터리가 낮아지거나 비 오는 날 첫 진입 때 안내 문구로 먼저 권한다.' }
+    ];
+    document.getElementById('issues').innerHTML = ISS.map(i => `<div class="issue"><h3><span>${i.n}</span>${i.at} — ${i.p}</h3>
+      <p><b>왜 헤매나:</b> ${i.why}</p><p><b>고친다면:</b> ${i.fix}</p></div>`).join('');
+  })();
+
+  /* ================= 제주 배경: 파도·귤·유채꽃 ================= */
+  (() => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const wave = (id, y) => document.getElementById(id).setAttribute('d', `M-100,${y} q25,-14 50,0 ${'t50,0 '.repeat(32)} L1600,900 L-100,900 Z`);
+    wave('wv1', 862); wave('wv2', 846);
+    // 귤 (웃는 얼굴)
+    const gy = document.getElementById('gyuls');
+    [[120, 800, 1.25, ''], [1345, 790, 1, 'g2'], [585, 832, .8, 'g3'], [1005, 826, .72, '']].forEach(([x, y, s, c]) => {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('transform', `translate(${x},${y}) scale(${s})`);
+      g.innerHTML = `<g class="gyul ${c}">
+        <ellipse cx="0" cy="30" rx="26" ry="5" fill="#000" opacity=".08"/>
+        <circle cx="0" cy="0" r="27" fill="#ff9f1c"/><ellipse cx="-10" cy="-10" rx="8" ry="5" fill="#ffd08a" opacity=".7" transform="rotate(-30 -10 -10)"/>
+        <path d="M0,-27 q-2,-9 4,-13" fill="none" stroke="#6b8e23" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="12" cy="-34" rx="13" ry="6" fill="#5fb760" transform="rotate(-25 12 -34)"/>
+        <circle cx="-9" cy="2" r="3" fill="#5a3a1a"/><circle cx="9" cy="2" r="3" fill="#5a3a1a"/>
+        <ellipse cx="-16" cy="10" rx="5" ry="3" fill="#ff6b6b" opacity=".5"/><ellipse cx="16" cy="10" rx="5" ry="3" fill="#ff6b6b" opacity=".5"/>
+        <path d="M-6,10 q6,6 12,0" fill="none" stroke="#5a3a1a" stroke-width="2.4" stroke-linecap="round"/></g>`;
+      gy.appendChild(g);
+    });
+    // 유채꽃 (작은 노란 꽃)
+    const yc = document.getElementById('yuchae');
+    [[880, 838], [915, 852], [960, 840], [1010, 860], [1075, 842], [1120, 858], [1170, 846], [1300, 850], [40, 850], [95, 868], [170, 846], [235, 862], [690, 850], [740, 866]].forEach(([x, y]) => {
+      const f = document.createElementNS(NS, 'g');
+      f.setAttribute('transform', `translate(${x},${y})`);
+      f.innerHTML = '<g fill="#ffd23f"><circle cx="0" cy="-4" r="3.6"/><circle cx="0" cy="4" r="3.6"/><circle cx="-4" cy="0" r="3.6"/><circle cx="4" cy="0" r="3.6"/></g><circle r="2.2" fill="#f28c28"/>';
+      yc.appendChild(f);
+    });
+  })();
+
+  /* 움직임 끄기 */
+  const btn = document.getElementById('motionBtn');
+  btn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('still');
+    btn.setAttribute('aria-pressed', on); btn.textContent = on ? '움직임 켜기' : '움직임 끄기';
+  });
+})();
+</script>
+</body>
+</html>
