@@ -89,6 +89,12 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
 .sw.on{background:var(--sea)}.sw.on::after{left:27px}
 .bar{height:10px;background:#e6e1d0;border-radius:99px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--sea);width:0;transition:width .3s}
+.pbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.pbar b{font-size:18px;color:var(--basalt);min-width:44px}.pbar .bar{flex:1;margin:0}.pbar .bar i{background:var(--tan)}
+.opts{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.opt{background:#fff;color:var(--basalt);border:2px solid var(--line);text-align:left;padding:16px;font-size:18px;box-shadow:0 3px 0 var(--line)}
+#pDone{position:sticky;bottom:76px;z-index:5}
+.opt small{display:block;font-size:14px;font-weight:400;color:#5f6468;margin-top:2px}
+.opt.sel{border-color:var(--tan);background:#fff3df;box-shadow:0 3px 0 var(--tan-d)}
 .toast{position:absolute;box-shadow:0 4px 14px #0004;left:16px;right:16px;bottom:140px;background:var(--basalt);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;z-index:50;display:none;line-height:1.5}
 .toast.on{display:block}
 </style>
@@ -100,6 +106,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
   <div class="top"><h1>오늘은<br>어디로 가쿠과?</h1><button class="wx" id="wx"></button></div>
   <div class="say" style="margin:8px 0"><div class="av">👵</div><div class="bub2" id="greet"></div></div>
   <button class="plan-btn" id="planGo">오늘 일정 <span id="planCnt">0</span></button>
+  <button class="b3 big" id="prefGo" style="margin-bottom:6px">🧭 내 취향 알려 주기 <span style="font-weight:400;font-size:14px">· 4가지만</span></button>
   <div class="banner" id="banner"></div>
   <div class="map"><svg id="map" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice"></svg></div>
   <p class="sub" id="legend" style="margin:4px 0 8px"></p>
@@ -127,6 +134,21 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
   </div>
   <div class="set"><div><b>배터리</b><small id="batTxt"></small></div><b id="batNum" style="color:var(--sea-d)"></b></div>
   <button class="b1 big" id="setDone" style="margin-top:8px">다 챙겼져</button>
+ </section>
+
+  <!-- 취향 입력 -->
+ <section class="view" id="v-pref">
+  <div class="pbar"><button class="b3" id="pPrev" style="padding:8px 14px;min-width:84px">← 이전</button><b id="pNo"></b><div class="bar"><i id="pBar"></i></div></div>
+  <div class="say" style="margin:6px 0"><div class="av">👵</div><div class="bub2"><b id="pQ" style="font-size:19px"></b><div id="pHint" style="font-size:14px;color:#5f6468;margin-top:4px"></div></div></div>
+  <div class="opts" id="pOpts"></div>
+  <button class="b1 big" id="pDone" style="display:none">추천 받기</button>
+ </section>
+ <!-- 추천 결과 -->
+ <section class="view" id="v-rec">
+  <button class="b3" id="recBack" style="padding:7px 12px;font-size:14px;margin-bottom:8px">← 취향 다시 고르기</button>
+  <h1>할망이 골라 봤져</h1>
+  <p class="sub" id="recSub"></p>
+  <div id="recList"></div>
  </section>
 
  <div class="mini" id="mini"><div class="t"><span id="miniT"></span><small id="miniS"></small></div><button id="miniP">⏸</button></div>
@@ -848,12 +870,56 @@ $("offBtn").onclick = () => {
 };
 $("setDone").onclick = () => go("home");
 $("offGo").onclick = () => go("home");
+/* 취향 입력 */
+const Q = [
+ {q:"누구와 가나요?", h:"같이 가는 사람에 따라 길이 달라지져.", k:"who", o:[["혼자","혼자 천천히"],["커플","둘이서"],["가족","아이·부모와 함께"],["친구","친구들과"]]},
+ {q:"얼마나 걸을 수 있나요?", h:"무리하지 말고 편한 만큼만 골라 보라.", k:"walk", o:[["가볍게","쉬운 길, 15분 안쪽"],["적당히","30분쯤은 괜찮아요"],["잘 걸어요","가파른 길도 좋아요"]]},
+ {q:"시간은 얼마나 있나요?", h:"오르는 시간 기준으로 맞춰 줄게.", k:"time", o:[["1시간 이내","짧게 다녀오기"],["반나절","여유 있게"],["하루 종일","길게 걸어도 좋아요"]]},
+ {q:"어떤 풍경을 보고 싶나요?", h:"마음 가는 걸로 하나만 고르라.", k:"view", o:[["일출·노을","해가 뜨고 지는 시간"],["억새·능선","바람 부는 탁 트인 길"],["숲길","그늘진 조용한 길"],["바다 전망","바다가 보이는 곳"],["아무거나","할망이 알아서"]]}
+];
+const P = {i:0, a:{}};
+function drawPref(){
+  const q = Q[P.i];
+  $("pNo").textContent = (P.i+1) + "/" + Q.length; $("pBar").style.width = ((P.i+1)/Q.length*100) + "%";
+  $("pQ").textContent = q.q; $("pHint").textContent = q.h;
+  $("pOpts").innerHTML = q.o.map(o => `<button class="opt ${P.a[q.k]===o[0]?"sel":""}" data-v="${esc(o[0])}">${esc(o[0])}<small>${esc(o[1])}</small></button>`).join("");
+  $("pDone").style.display = (P.i === Q.length-1 && P.a[q.k]) ? "block" : "none";
+}
+$("pOpts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return; const q = Q[P.i]; P.a[q.k] = b.dataset.v; drawPref();
+  if (P.i < Q.length-1) setTimeout(() => { P.i++; drawPref(); }, 220);
+});
+$("pPrev").onclick = () => { if (P.i === 0) go("home"); else { P.i--; drawPref(); } };
+$("prefGo").onclick = () => { P.i = 0; go("pref"); drawPref(); };
+const TAGS = {"일출·노을":["일출","노을"],"억새·능선":["억새","능선"],"숲길":["숲길","숲","삼나무 숲"],"바다 전망":["바다 전망","바다","해안"]};
+function recommend(){
+  const a = P.a, maxT = {"1시간 이내":20,"반나절":40,"하루 종일":999}[a.time], dOk = {"가볍게":["쉬움"],"적당히":["쉬움","보통"],"잘 걸어요":["쉬움","보통","어려움"]}[a.walk], lim = a.walk === "가볍게" ? 15 : a.walk === "적당히" ? 30 : 999;
+  const want = TAGS[a.view] || [];
+  return O.filter(o => o.companions.includes(a.who) && dOk.includes(o.difficulty) && o.climbMinutes <= Math.min(maxT, lim) && (!S.rain || o.rainOk))
+    .map(o => ({o, s: o.moodTags.filter(t => want.some(w => t.includes(w))).length}))
+    .filter(x => !want.length || x.s > 0)
+    .sort((x,y) => y.s - x.s || x.o.climbMinutes - y.o.climbMinutes).slice(0,3).map(x => x.o);
+}
+function drawRec(){
+  const a = P.a, r = recommend();
+  $("recSub").textContent = `${a.who} · ${a.walk} · ${a.time} · ${a.view}${S.rain ? " · 비 오는 날" : ""}`;
+  $("recList").innerHTML = r.length ? r.map(cardHtml).join("") : `<div class="empty">이 조건에 맞는 오름은 할망도 못 찾았져.<br>걷는 시간이나 풍경을 조금 넓혀 보라.<button class="b1 big" id="recAgain" style="margin-top:14px">취향 다시 고르기</button></div>`;
+}
+$("pDone").onclick = () => { go("rec"); drawRec(); };
+$("recBack").onclick = () => { go("pref"); drawPref(); };
+$("recList").addEventListener("click", e => {
+  const t = e.target.closest("button"), card = e.target.closest(".card");
+  if (t && t.id === "recAgain") { go("pref"); drawPref(); return; }
+  if (!card) return; const id = +card.dataset.id;
+  if (t && t.dataset.act === "add") { togglePlan(id); drawRec(); return; }
+  openStory(id, "half");
+});
 /* 탭 */
 function go(tab){
   S.tab = tab;
   document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
   $("v-" + tab).classList.add("on");
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === (tab==="plan"?"home":tab)));
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === (["plan","pref","rec"].includes(tab)?"home":tab)));
   if (tab === "plan") drawPlan();
   if (tab === "set") drawSet();
   if (tab === "home") drawHome();
