@@ -990,7 +990,7 @@ function drawAiBox(){
   const c = aiCfg(), on = c.enabled && c.provider && c.provider !== "none", s = S.ai.status, b = $("aiBox");
   let h = `<b>✨ AI 할망에게 물어보기</b>`;
   if (!on) h += `<p>AI 연결은 꺼져 있져. 지금은 규칙으로 고른 결과를 보여 주고 있쿠다.</p><button class="b3" disabled style="opacity:.6">AI 연결 안 함</button>`;
-  else if (s === "loading") h += `<p>할망이 생각하는 중이쿠다… 조금만 기다리라.</p><button class="b3" disabled>생각 중…</button>`;
+  else if (s === "loading") h += `<p>추천을 고르는 중…<br><span style="font-size:13px;color:#5f6468">AI가 답을 쓰는 동안 잠깐 기다려 주세요.</span></p><button class="b3" disabled>추천을 고르는 중…</button>`;
   else if (s === "ok") h += `<p>AI 할망이 고른 결과예요. 아래 카드에 이유와 코스가 있져.</p><button class="b3" id="aiRule">규칙 추천으로 보기</button>`;
   else if (s === "fail") h += `<p>${esc(S.ai.msg)}</p><button class="b3" id="aiAsk">다시 물어보기</button>`;
   else h += `<p>취향과 오름 목록을 보내서 할망이 직접 골라 주게 해 볼까?</p><button class="b1" id="aiAsk">AI 할망에게 물어보기</button>`;

@@ -34,3 +34,6 @@ desktop.ini
 
 # 참고: config.js는 일부러 올립니다. 공개 앱(GitHub Pages)이 읽어야 하고,
 # 키를 넣지 않는 설정(enabled, provider, endpoint 등)만 들어 있기 때문입니다.
+
+# AI 테스트 서버가 요청·답을 주고받는 임시 폴더
+.aitest/
