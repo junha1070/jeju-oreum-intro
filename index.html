@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>탐라길</title>
 <style>
-:root{--basalt:#3b4147;--tan:#f2992e;--tan-d:#c97612;--sea:#2a9d8f;--sea-d:#1d7167;--canola:#f6d65a;--cream:#fbf6ea;--line:#efe6cf;--ink:#2b2f33}
+:root{--basalt:#3b4147;--tan:#f2992e;--tan-d:#c97612;--sea:#1f7a6f;--sea-d:#155a51;--canola:#f6d65a;--cream:#fbf6ea;--line:#efe6cf;--ink:#2b2f33}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#e9e2cf;color:var(--ink);display:flex;justify-content:center;align-items:center}
@@ -15,19 +15,19 @@ body{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#e9
 .view.on{display:block}
 h1{margin:0;font-size:24px;color:var(--basalt);line-height:1.25}
 h2{margin:0 0 6px;font-size:18px;color:var(--basalt)}
-.sub{margin:2px 0 10px;font-size:14px;color:#6b6f73}
-button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18px;font-size:15px;cursor:pointer}
-.b1{background:var(--tan);color:#fff;box-shadow:0 3px 0 var(--tan-d)}
+.sub{margin:2px 0 10px;font-size:15px;color:#5f6468}.bub2{background:#fff;border:2px solid var(--line);border-radius:4px 16px 16px 16px;padding:9px 13px;font-size:15px;line-height:1.45;color:var(--basalt)}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18px;font-size:16px;min-height:44px;cursor:pointer}
+.b1{background:var(--tan);color:var(--ink);box-shadow:0 3px 0 var(--tan-d)}
 .b2{background:var(--sea);color:#fff;box-shadow:0 3px 0 var(--sea-d)}
 .b3{background:#fff;color:var(--basalt);border:2px solid var(--basalt)}
 .b1:active,.b2:active{transform:translateY(2px);box-shadow:none}
 .big{width:100%;font-size:17px;padding:15px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.wx{flex:none;background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--basalt)}
+.wx{flex:none;min-height:44px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--basalt)}
 .banner{display:flex;gap:10px;align-items:center;background:#fff3cf;border:2px solid #ecd48a;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:14px}
 .banner button{flex:none;padding:8px 12px;font-size:13px}
 .map{position:relative;background:#cfe9e5;border-radius:18px;overflow:hidden;border:2px solid var(--line);margin:8px 0 6px}
-.map svg{display:block;width:100%;height:auto}
+.map svg{display:block;width:100%;height:190px}
 .pin{cursor:pointer}
 .pin circle{stroke:#fff;stroke-width:2}
 .pin.sel circle{stroke:var(--basalt);stroke-width:3}
@@ -36,23 +36,23 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
 .card.sel{border-color:var(--tan)}
 .card h3{margin:0;font-size:17px;color:var(--basalt)}
 .meta{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
-.chip{padding:2px 9px;border-radius:99px;font-size:12px;background:#eef0f1;white-space:nowrap}
+.chip{padding:2px 9px;border-radius:99px;font-size:13px;background:#eef0f1;white-space:nowrap}
 .ok{background:#dff3e6;color:#1b6b42}.hard{background:#fbe0dc;color:#8a3a2c}.mid{background:#fff1d6;color:#7a5410}
 .rain{background:#dff1f5;color:#1d6a7a}.norain{background:#f3e3df;color:#8a3a2c}.warn{background:#ffe9a8;color:#6b4b00}
 .card p{margin:4px 0 8px;font-size:13px;line-height:1.45}
 .card .row{display:flex;gap:6px}
-.card button{padding:8px 12px;font-size:13px}
-.plan-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--basalt);color:#fff;border-radius:16px;padding:14px 16px;margin-top:6px;font-size:16px}
+.card button{padding:10px 14px;font-size:15px}
+.plan-btn{width:100%;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;background:var(--basalt);color:#fff;border-radius:16px;padding:14px 16px;margin-top:6px;font-size:16px}
 .plan-btn span{background:var(--canola);color:var(--ink);border-radius:99px;padding:1px 11px;font-size:14px}
 /* tab + mini */
 .tabs{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:2px solid var(--line);display:flex;z-index:30}
-.tabs button{flex:1;background:none;border-radius:0;color:#8a8f93;font-size:12px;padding:6px 0;box-shadow:none}
+.tabs button{flex:1;background:none;border-radius:0;color:#5f6468;font-size:13px;padding:6px 0;box-shadow:none}
 .tabs button b{display:block;font-size:20px;line-height:1.2}
-.tabs button.on{color:var(--tan-d)}
+.tabs button.on{color:#9a5a00}
 .mini{position:absolute;left:8px;right:8px;bottom:70px;background:var(--basalt);color:#fff;border-radius:16px;padding:9px 12px;display:none;align-items:center;gap:10px;z-index:25;font-size:14px;cursor:pointer}
 .mini.on{display:flex}
 .mini .t{flex:1;min-width:0}
-.mini small{display:block;color:#ffffffb0;font-size:11px}
+.mini small{display:block;color:#ffffffb0;font-size:12px}
 .mini button{flex:none;background:var(--canola);color:var(--ink);border-radius:99px;width:38px;height:38px;padding:0;font-size:15px}
 /* sheet */
 .sheet{position:absolute;left:0;right:0;bottom:62px;background:var(--basalt);color:#fff;border-radius:22px 22px 0 0;padding:8px 16px 16px;z-index:20;transform:translateY(105%);transition:transform .28s,height .28s;height:54%;overflow:hidden;display:flex;flex-direction:column}
@@ -66,20 +66,20 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
 .say{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
 .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--canola);display:grid;place-items:center;font-size:21px}
 .bub{background:#ffffff1c;border-radius:4px 16px 16px 16px;padding:10px 13px;font-size:15px;line-height:1.5}
-.bub small{display:block;color:#ffffffa8;font-size:12px;margin-top:4px}
+.bub small{display:block;color:#ffffffa8;font-size:13px;margin-top:4px}
 .srow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .srow button{flex:1;min-width:120px}
 .sheet .b3{background:transparent;color:#fff;border-color:#fff8}
 .choice{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .choice button{background:#ffffff1c;color:#fff;text-align:left;border:1.5px solid #fff5;padding:13px 14px;font-size:16px}
-.prog{font-size:12px;color:#ffffffb0;margin-bottom:4px}
+.prog{font-size:13px;color:#ffffffb0;margin-bottom:4px}
 .done{background:var(--sea)!important;box-shadow:0 3px 0 var(--sea-d)}
 /* plan */
-.li{display:flex;gap:10px;align-items:center;background:#fffdf7;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fffdf7;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
 .li .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tan);color:#fff;display:grid;place-items:center;font-weight:700}
 .li .t{flex:1;min-width:0}.li .t b{font-size:16px;color:var(--basalt)}
-.li .ctl{display:flex;gap:4px}
-.li .ctl button{padding:6px 9px;font-size:13px;background:#eef0f1;color:var(--basalt)}
+.li .ctl{display:flex;gap:6px;margin-left:auto}
+.li .ctl button{padding:8px 12px;min-width:44px;font-size:14px;background:#eef0f1;color:var(--basalt)}
 .empty{text-align:center;padding:30px 10px;color:#6b6f73}
 /* settings */
 .set{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin:10px 0}
@@ -89,7 +89,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
 .sw.on{background:var(--sea)}.sw.on::after{left:27px}
 .bar{height:10px;background:#e6e1d0;border-radius:99px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--sea);width:0;transition:width .3s}
-.toast{position:absolute;left:16px;right:16px;bottom:140px;background:var(--basalt);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;z-index:50;display:none;line-height:1.5}
+.toast{position:absolute;box-shadow:0 4px 14px #0004;left:16px;right:16px;bottom:140px;background:var(--basalt);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;z-index:50;display:none;line-height:1.5}
 .toast.on{display:block}
 </style>
 </head>
@@ -97,12 +97,14 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
 <div id="app">
  <!-- 1 오늘의 길 -->
  <section class="view on" id="v-home">
-  <div class="top"><div><h1>오늘은<br>어디로 가쿠과?</h1><p class="sub" id="greet"></p></div><button class="wx" id="wx"></button></div>
+  <div class="top"><h1>오늘은<br>어디로 가쿠과?</h1><button class="wx" id="wx"></button></div>
+  <div class="say" style="margin:8px 0"><div class="av">👵</div><div class="bub2" id="greet"></div></div>
+  <button class="plan-btn" id="planGo">오늘 일정 <span id="planCnt">0</span></button>
   <div class="banner" id="banner"></div>
-  <div class="map"><svg id="map" viewBox="0 0 300 190"></svg></div>
+  <div class="map"><svg id="map" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice"></svg></div>
+  <p class="sub" id="legend" style="margin:4px 0 8px"></p>
   <h2 id="cardTitle">근처 이야기 카드</h2>
   <div class="cards" id="cards"></div>
-  <button class="plan-btn" id="planGo">오늘 일정 <span id="planCnt">0</span></button>
  </section>
  <!-- 4 오늘 일정 -->
  <section class="view" id="v-plan">
@@ -121,6 +123,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18p
    <b>오프라인 미리 받기</b><small id="offTxt"></small>
    <div class="bar"><i id="offBar"></i></div>
    <button class="b2" id="offBtn" style="margin-top:10px;width:100%">미리 받기</button>
+   <button class="b3" id="offGo" style="display:none;margin-top:8px;width:100%">오늘의 길로 가기</button>
   </div>
   <div class="set"><div><b>배터리</b><small id="batTxt"></small></div><b id="batNum" style="color:var(--sea-d)"></b></div>
   <button class="b1 big" id="setDone" style="margin-top:8px">다 챙겼져</button>
@@ -681,7 +684,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const S = {rain:false, tab:"home", cur:null, sheet:"none", scene:0, plan:[], playing:false, lowPower:false, off:0, offDone:false, diary:[], moving:false, bannerOff:false};
 let tm;
-function toast(t){ const e=$("toast"); e.textContent=t; e.classList.add("on"); clearTimeout(tm); tm=setTimeout(()=>e.classList.remove("on"),2800); }
+function toast(t){ const e=$("toast"); e.textContent=t; e.classList.add("on"); clearTimeout(tm); tm=setTimeout(()=>e.classList.remove("on"),5000); }
 const byId = id => O.find(o => o.id === id);
 
 /* 추천 순서: 비 오는 날은 가능한 곳 먼저, 짧은 곳 먼저 */
@@ -699,9 +702,9 @@ function pos(o){
 }
 function drawMap(){
   const r = ranked();
-  let h = `<rect width="300" height="190" fill="#cfe9e5"/><path d="M40 105 C30 60 90 22 150 20 C215 20 275 50 268 100 C262 150 205 172 150 172 C90 172 48 150 40 105Z" fill="#e8dcb8" stroke="#bfae7a" stroke-width="2"/><path d="M118 98 C122 78 146 70 160 78 C176 86 178 108 156 114 C136 120 114 112 118 98Z" fill="#9fc79a" opacity=".8"/><text x="127" y="100" font-size="9" fill="#2f5a34" font-weight="700">한라산</text><circle cx="118" cy="44" r="7" fill="#2a9d8f" opacity=".25"/><circle cx="118" cy="44" r="3.5" fill="#2a9d8f"/><text x="124" y="40" font-size="8" fill="#1d7167" font-weight="700">내 위치</text>`;
-  r.forEach(o => { const [x,y] = pos(o); const dim = S.rain && !o.rainOk;
-    h += `<g class="pin ${S.cur===o.id?"sel":""}" data-id="${o.id}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${S.cur===o.id?7:5.5}" fill="${dim?"#b9bcbf":"#f2992e"}"/></g>`; });
+  let h = `<rect width="300" height="190" fill="#cfe9e5"/><path d="M40 105 C30 60 90 22 150 20 C215 20 275 50 268 100 C262 150 205 172 150 172 C90 172 48 150 40 105Z" fill="#e8dcb8" stroke="#bfae7a" stroke-width="2"/><path d="M118 98 C122 78 146 70 160 78 C176 86 178 108 156 114 C136 120 114 112 118 98Z" fill="#9fc79a" opacity=".8"/><text x="127" y="100" font-size="9" fill="#2f5a34" font-weight="700">한라산</text><circle cx="118" cy="44" r="7" fill="#2a9d8f" opacity=".25"/><circle cx="118" cy="44" r="3.5" fill="#2a9d8f"/><text x="124" y="40" font-size="8" fill="#1d7167" font-weight="700">내 위치</text><g font-size="11"><text x="68" y="156">🍊</text><text x="236" y="146">🍊</text><text x="52" y="52">🍊</text><text x="258" y="60">🌊</text><text x="30" y="132">🌊</text></g>`;
+  r.forEach((o,i) => { const [x,y] = pos(o); const dim = S.rain && !o.rainOk, lab = i < 3 || S.cur === o.id;
+    h += `<g class="pin ${S.cur===o.id?"sel":""}" data-id="${o.id}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="#fff" fill-opacity="0.01" stroke="none"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${S.cur===o.id?7:5.5}" fill="${dim?"#b9bcbf":"#f2992e"}"/>${lab?`<text x="${(x+8).toFixed(1)}" y="${(y+3).toFixed(1)}" font-size="9" font-weight="700" fill="#2b2f33" stroke="#fff" stroke-width="2.5" paint-order="stroke">${esc(o.name)}</text>`:""}</g>`; });
   $("map").innerHTML = h;
   $("map").querySelectorAll(".pin").forEach(p => p.addEventListener("click", () => openStory(+p.dataset.id, "half")));
 }
@@ -716,7 +719,8 @@ function cardHtml(o){
    <div class="row"><button class="b1" data-act="hear" data-id="${o.id}">이야기 듣기</button><button class="${inPlan?"b2 done":"b3"}" data-act="add" data-id="${o.id}">${inPlan?"담았져 ✓":"담기"}</button></div></div>`;
 }
 function drawHome(){
-  $("wx").textContent = S.rain ? "🌧️ 비 · 18도" : "☀️ 맑음 · 24도";
+  $("wx").textContent = S.rain ? "🌧️ 비 · 18도 ▾" : "☀️ 맑음 · 24도 ▾";
+  $("legend").textContent = S.rain ? "회색 점은 비 오는 날 비추천이쿠다. 주황 점을 눌러 보라." : "점을 누르면 그 오름 이야기가 열려요. 날씨 칩을 누르면 날씨가 바뀌어요.";
   $("greet").textContent = S.moving ? "길 안내 중이져. 천천히 걸으라." : (S.rain ? "오늘은 비가 오니 숲길 오름이 좋쿠다." : "아이고, 오느라 고생했져. 이리 와서 앉아 보라.");
   const b = $("banner");
   const show = (S.rain || S.lowPowerHint) && !S.lowPower && !S.bannerOff;
@@ -808,11 +812,11 @@ function drawPlan(){
   L.innerHTML = p.length ? p.map((o,i) => `<div class="li"><div class="n">${i+1}</div><div class="t"><b>${esc(o.name)}</b><div class="meta"><span class="chip">약 ${o.climbMinutes}분</span><span class="chip ${o.rainOk?"rain":"norain"}">${o.rainOk?"비 와도 괜찮음":"비 오는 날 비추천"}</span></div></div>
     <div class="ctl"><button data-m="up" data-i="${i}">▲</button><button data-m="dn" data-i="${i}">▼</button><button data-m="rm" data-i="${i}">빼기</button></div></div>`).join("")
     + (bad.length ? `<div class="banner">이 길은 젖으면 미끄러우니 우산보다 걷는 신발이 먼저쿠다. (${bad.map(o=>o.name).join(", ")})</div>` : "")
-    : `<div class="empty">아직 담은 곳이 없져.<br>카드에서 '오늘 갈래요'를 눌러 보라.</div>`;
+    : `<div class="empty">아직 담은 곳이 없져.<br>카드에서 '오늘 갈래요'를 눌러 보라.<br><button class="b1 big" id="emptyGo" style="margin-top:14px">카드 보러 가기</button></div>`;
   $("start").style.display = p.length ? "block" : "none";
 }
 $("planList").addEventListener("click", e => {
-  const t = e.target.closest("button"); if (!t) return; const i = +t.dataset.i, a = S.plan;
+  const t = e.target.closest("button"); if (!t) return; if (t.id === "emptyGo") { go("home"); return; } const i = +t.dataset.i, a = S.plan;
   if (t.dataset.m === "rm") a.splice(i,1);
   if (t.dataset.m === "up" && i > 0) [a[i-1],a[i]] = [a[i],a[i-1]];
   if (t.dataset.m === "dn" && i < a.length-1) [a[i+1],a[i]] = [a[i],a[i+1]];
@@ -829,16 +833,21 @@ function drawSet(){
   $("batTxt").textContent = S.lowPower ? "저전력이라 오늘 일정은 넉넉히 버티쿠다. (예시 수치)" : "지금처럼 쓰면 3시간쯤 쓴다. (예시 수치)";
   $("offBar").style.width = S.off + "%";
   const n = S.plan.length;
-  $("offTxt").textContent = S.offDone ? "다 받았져. 이제 마음 놓고 가라." : (S.off > 0 ? "받는 중이쿠다… 조금만." : `산에 들면 신호가 약하다. 오늘 담은 ${n}곳 이야기를 미리 받아 두라.`);
+  $("offGo").style.display = S.offErr === "empty" ? "block" : "none";
+  if (S.plan.length && S.offErr === "empty") S.offErr = null;
+  $("offTxt").textContent = S.offErr === "empty" ? "아직 담은 곳이 없져. 오늘의 길에서 '오늘 갈래요'를 먼저 눌러 보라." : S.offErr === "net" ? "신호가 없어서 못 받았져. 신호 있는 데서 다시 해 보라." : S.offDone ? "다 받았져. 이제 마음 놓고 가라." : (S.off > 0 ? "받는 중이쿠다… 조금만." : `산에 들면 신호가 약하다. 오늘 담은 ${n}곳 이야기를 미리 받아 두라.`);
   $("offBtn").textContent = S.offDone ? "다 받았져 ✓" : "미리 받기";
 }
 $("lp").onclick = () => { S.lowPower = !S.lowPower; drawSet(); drawHome(); };
 $("offBtn").onclick = () => {
   if (S.offDone || (S.off > 0 && S.off < 100)) return;
-  if (!S.plan.length) { toast("먼저 오늘 갈 곳을 담아 보라."); return; }
+  if (!S.plan.length) { S.offErr = "empty"; drawSet(); return; }
+  if (!navigator.onLine) { S.offErr = "net"; drawSet(); return; }
+  S.offErr = null;
   S.off = 1; const iv = setInterval(() => { S.off = Math.min(100, S.off + 9); if (S.off >= 100) { clearInterval(iv); S.offDone = true; } drawSet(); }, 220); drawSet();
 };
 $("setDone").onclick = () => go("home");
+$("offGo").onclick = () => go("home");
 /* 탭 */
 function go(tab){
   S.tab = tab;
