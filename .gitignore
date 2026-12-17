@@ -1,0 +1,36 @@
+# ── 키·비밀번호·토큰이 들어갈 수 있는 파일은 GitHub에 올리지 않는다 ──
+# (이 저장소는 공개입니다. 한 번 올라가면 지워도 기록에 남습니다.)
+
+# 환경변수 파일
+.env
+.env.*
+*.env
+
+# 키와 인증서
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+
+# 비밀 설정 파일 (AI 중계 서버 키 등은 여기에 두고 올리지 않는다)
+config.local.js
+config.secret.js
+config.private.js
+secrets/
+secret*.json
+credentials*.json
+*token*.json
+*apikey*
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 운영체제·편집기 잔여 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# 참고: config.js는 일부러 올립니다. 공개 앱(GitHub Pages)이 읽어야 하고,
+# 키를 넣지 않는 설정(enabled, provider, endpoint 등)만 들어 있기 때문입니다.
